@@ -1,0 +1,33 @@
+import { NavLink } from "react-router-dom";
+import { Pill, Truck, UserRound } from "lucide-react";
+
+const portals = [
+  { name: "Patient Portal", path: "/patient", icon: UserRound },
+  { name: "Pharmacy Portal", path: "/pharmacy", icon: Pill },
+  { name: "Supplier Portal", path: "/supplier", icon: Truck },
+];
+
+export default function PortalNavigation() {
+  return (
+    <nav aria-label="Switch portal" className="bg-white border-b border-[#E7EFEB] px-4 md:px-8 py-3">
+      <div className="flex items-center gap-2 overflow-x-auto">
+        {portals.map(({ name, path, icon: Icon }) => (
+          <NavLink
+            key={path}
+            to={path}
+            className={({ isActive }) =>
+              `flex items-center gap-2 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition ${
+                isActive
+                  ? "bg-[#E5F5EF] text-[#087F68]"
+                  : "text-gray-500 hover:bg-gray-50"
+              }`
+            }
+          >
+            <Icon size={17} />
+            {name}
+          </NavLink>
+        ))}
+      </div>
+    </nav>
+  );
+}

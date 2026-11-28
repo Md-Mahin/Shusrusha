@@ -9,9 +9,10 @@ import PharmacyDashboard from "./pages/PharmacyDashboard";
 import SettingsPage from "./pages/Settings";
 import SignedOut from "./pages/SignedOut";
 import PharmacyLayout from "./layouts/PharmacyLayout";
-import PharmacySectionPlaceholder from "./pages/PharmacySectionPlaceholder";
 import MedicineInventory from "./pages/MedicineInventory";
 import RestockRequests from "./pages/RestockRequests";
+import PharmacyOrders from "./pages/PharmacyOrders";
+import SupplierPortal from "./pages/SupplierPortal";
 
 function App() {
   return (
@@ -29,10 +30,11 @@ function App() {
           <Route index element={<PharmacyDashboard />} />
           <Route path="inventory" element={<MedicineInventory />} />
           <Route path="restock" element={<RestockRequests />} />
-          <Route path="orders" element={<PharmacySectionPlaceholder title="Orders" />} />
+          <Route path="orders" element={<PharmacyOrders />} />
           <Route path="settings" element={<SettingsPage accountType="Pharmacy" />} />
         </Route>
         <Route path="/signed-out" element={<SignedOut />} />
+        <Route path="/supplier" element={<SupplierPortal />} />
         <Route path="/" element={<Navigate to="/patient" replace />} />
         <Route path="*" element={<Navigate to="/patient" replace />} />
       </Routes>

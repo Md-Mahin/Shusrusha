@@ -2,6 +2,8 @@
 import { Outlet } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
+import PortalNavigation from "../components/PortalNavigation";
+import MobileNavigation from "../components/MobileNavigation";
 
 export default function PatientLayout() {
   return (
@@ -11,11 +13,14 @@ export default function PatientLayout() {
 
       <div className="flex-1 min-w-0">
         <Topbar />
+        <PortalNavigation />
 
-        <main className="p-5 md:p-8 max-w-[1600px] mx-auto">
+        <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
           <Outlet />
         </main>
       </div>
+
+      <MobileNavigation />
 
     </div>
   );

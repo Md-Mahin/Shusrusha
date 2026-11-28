@@ -8,6 +8,8 @@ import {
   Settings,
   ShoppingCart,
 } from "lucide-react";
+import PortalNavigation from "../components/PortalNavigation";
+import MobileNavigation from "../components/MobileNavigation";
 
 const links = [
   { name: "Dashboard", path: "/pharmacy", icon: LayoutDashboard },
@@ -77,6 +79,7 @@ export default function PharmacyLayout() {
       </aside>
 
       <div className="flex-1 min-w-0">
+        <PortalNavigation />
         <header className="h-16 bg-white border-b border-[#E7EFEB] flex items-center justify-between px-5 md:px-8">
           <div>
             <p className="font-semibold text-[#172D2A]">MediCare Pharmacy</p>
@@ -90,10 +93,11 @@ export default function PharmacyLayout() {
           </div>
         </header>
 
-        <main className="p-5 md:p-8 max-w-[1600px] mx-auto">
+        <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
           <Outlet />
         </main>
       </div>
+      <MobileNavigation />
     </div>
   );
 }
