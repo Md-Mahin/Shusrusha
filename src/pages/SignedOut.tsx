@@ -1,0 +1,18 @@
+import { Link } from "react-router-dom";
+import { HeartPulse, Store } from "lucide-react";
+
+export default function SignedOut() {
+  return (
+    <main className="min-h-screen bg-[#F5FAF8] flex items-center justify-center p-5">
+      <section className="w-full max-w-lg bg-white border border-[#E7EFEB] rounded-3xl p-8 text-center shadow-sm">
+        <div className="mx-auto w-fit rounded-2xl bg-[#E5F5EF] p-4 text-[#087F68]"><HeartPulse size={30} /></div>
+        <h1 className="mt-5 text-2xl font-bold text-[#172D2A]">You’re signed out</h1>
+        <p className="mt-2 text-sm text-gray-500">This prototype has no connected login session. You can return to either demo workspace.</p>
+        <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+          <Link to="/patient" className="rounded-xl bg-[#087F68] px-5 py-3 text-sm font-semibold text-white hover:bg-[#066b58]">Patient workspace</Link>
+          <Link to="/pharmacy" className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E7EFEB] px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50"><Store size={17} /> Pharmacy workspace</Link>
+        </div>
+      </section>
+    </main>
+  );
+}

@@ -1,7 +1,12 @@
 
 import { Bell, Search, ChevronDown } from "lucide-react";
 
-export default function Topbar() {
+type TopbarProps = {
+  accountName?: string;
+  accountType?: string;
+};
+
+export default function Topbar({ accountName = "Mahin Ahmed", accountType = "Patient" }: TopbarProps) {
   return (
     <header className="h-[76px] bg-white border-b border-[#E7EFEB] flex items-center justify-between px-5 md:px-8">
 
@@ -26,9 +31,9 @@ export default function Topbar() {
 
           <div className="hidden sm:block">
             <p className="text-sm font-semibold text-gray-800">
-              Mahin Ahmed
+              {accountName}
             </p>
-            <p className="text-xs text-gray-400">Patient</p>
+            <p className="text-xs text-gray-400">{accountType}</p>
           </div>
 
           <ChevronDown size={16} className="text-gray-400" />

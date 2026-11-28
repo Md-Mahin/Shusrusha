@@ -1,0 +1,209 @@
+
+import { useState } from "react";
+import {
+  FileText,
+  Search,
+  Upload,
+  Download,
+  CalendarDays,
+  FileImage,
+  FilePlus2
+} from "lucide-react";
+
+const initialRecords = [
+  {
+    id: 1,
+    name: "Complete Blood Count",
+    category: "Blood Test",
+    date: "November 20, 2026",
+    doctor: "Dr. Sarah Ahmed",
+    type: "PDF"
+  },
+  {
+    id: 2,
+    name: "Chest X-Ray",
+    category: "Radiology",
+    date: "November 12, 2026",
+    doctor: "Dr. Rahman",
+    type: "JPG"
+  },
+  {
+    id: 3,
+    name: "Blood Sugar Report",
+    category: "Diabetes",
+    date: "October 28, 2026",
+    doctor: "Dr. Sarah Ahmed",
+    type: "PDF"
+  },
+  {
+    id: 4,
+    name: "Lipid Profile",
+    category: "Blood Test",
+    date: "October 15, 2026",
+    doctor: "Dr. Karim",
+    type: "PDF"
+  }
+];
+
+export default function MedicalRecords() {
+  const [search, setSearch] = useState("");
+  const [records, setRecords] = useState(initialRecords);
+  const [message, setMessage] = useState("");
+
+  const filteredRecords = records.filter((record) =>
+    `${record.name} ${record.category} ${record.doctor}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
+
+  function handleUpload(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    const newRecord = {
+      id: Date.now(),
+      name: file.name,
+      category: "New Upload",
+      date: new Date().toLocaleDateString(),
+      doctor: "Not specified",
+      type: file.name.split(".").pop()?.toUpperCase() || "FILE"
+    };
+
+    setRecords((previous) => [newRecord, ...previous]);
+    setMessage(`${file.name} added to this demo record list.`);
+    event.target.value = "";
+  }
+
+  return (
+    <div className="space-y-7">
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p className="text-sm text-gray-500">Personal Health</p>
+          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
+            Medical Records
+          </h1>
+          <p className="text-gray-500 mt-2">
+            Organize and view your medical history.
+          </p>
+        </div>
+
+        <label className="flex items-center justify-center gap-2 bg-[#087F68] text-white px-5 py-3 rounded-xl text-sm font-semibold cursor-pointer hover:bg-[#066b58]">
+          <Upload size={18} />
+          Upload Report
+          <input
+            type="file"
+            accept=".pdf,.jpg,.jpeg,.png"
+            onChange={handleUpload}
+            className="hidden"
+          />
+        </label>
+      </div>
+
+      {message && (
+        <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-xl text-sm">
+          {message}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <FileText className="text-[#087F68]" size={23} />
+          <h2 className="text-3xl font-bold mt-4">{records.length}</h2>
+          <p className="text-sm text-gray-500 mt-1">Total reports</p>
+        </div>
+
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <CalendarDays className="text-blue-600" size={23} />
+          <h2 className="text-3xl font-bold mt-4">2026</h2>
+          <p className="text-sm text-gray-500 mt-1">Record year</p>
+        </div>
+
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <FilePlus2 className="text-orange-500" size={23} />
+          <h2 className="text-3xl font-bold mt-4">EHR</h2>
+          <p className="text-sm text-gray-500 mt-1">Digital health records</p>
+        </div>
+      </div>
+
+      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-xl font-bold text-[#172D2A]">
+              Your Reports
+            </h2>
+            <p className="text-sm text-gray-400 mt-1">
+              Example records for prototype demonstration.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 bg-[#F5FAF8] rounded-xl px-4 py-3 md:w-72">
+            <Search size={18} className="text-gray-400" />
+            <input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search reports..."
+              className="bg-transparent outline-none text-sm w-full"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {filteredRecords.length === 0 && (
+            <p className="text-center text-gray-400 py-8">
+              No matching reports found.
+            </p>
+          )}
+
+          {filteredRecords.map((record) => (
+            <div
+              key={record.id}
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#EEF2F0] rounded-xl p-4"
+            >
+              <div className="flex items-center gap-3">
+                <div className="bg-[#E5F5EF] text-[#087F68] p-3 rounded-xl">
+                  {record.type === "JPG" || record.type === "PNG"
+                    ? <FileImage size={22} />
+                    : <FileText size={22} />
+                  }
+                </div>
+
+                <div>
+                  <h3 className="font-semibold text-sm text-gray-800">
+                    {record.name}
+                  </h3>
+                  <p className="text-xs text-gray-400 mt-1">
+                    {record.category} · {record.date}
+                  </p>
+                  <p className="text-xs text-gray-400 mt-1">
+                    {record.doctor}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs bg-gray-100 text-gray-600 px-3 py-2 rounded-lg">
+                  {record.type}
+                </span>
+
+                <button
+                  title="Demo download unavailable"
+                  className="p-2.5 rounded-lg border border-[#E7EFEB] text-gray-500"
+                >
+                  <Download size={17} />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <p className="text-xs text-gray-400">
+        Prototype only: uploaded file contents are not stored or sent to a server.
+        The report list resets when the page is refreshed.
+      </p>
+
+    </div>
+  );
+}

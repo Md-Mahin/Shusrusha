@@ -2,6 +2,16 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import PatientLayout from "./layouts/PatientLayout";
 import PatientDashboard from "./pages/PatientDashboard";
 import Emergency from "./pages/Emergency";
+import Pharmacies from "./pages/Pharmacies";
+import MedicalRecords from "./pages/MedicalRecords";
+import AIAssistant from "./pages/AIAssistant";
+import PharmacyDashboard from "./pages/PharmacyDashboard";
+import SettingsPage from "./pages/Settings";
+import SignedOut from "./pages/SignedOut";
+import PharmacyLayout from "./layouts/PharmacyLayout";
+import PharmacySectionPlaceholder from "./pages/PharmacySectionPlaceholder";
+import MedicineInventory from "./pages/MedicineInventory";
+import RestockRequests from "./pages/RestockRequests";
 
 function App() {
   return (
@@ -10,10 +20,19 @@ function App() {
         <Route element={<PatientLayout />}>
           <Route path="/patient" element={<PatientDashboard />} />
           <Route path="/patient/emergency" element={<Emergency />} />
-          <Route path="/patient/pharmacies" element={<PatientDashboard />} />
-          <Route path="/patient/medical-records" element={<PatientDashboard />} />
-          <Route path="/patient/ai-assistant" element={<PatientDashboard />} />
+          <Route path="/patient/pharmacies" element={<Pharmacies />} />
+          <Route path="/patient/medical-records" element={<MedicalRecords />} />
+          <Route path="/patient/ai-assistant" element={<AIAssistant />} />
+          <Route path="/patient/settings" element={<SettingsPage />} />
         </Route>
+        <Route path="/pharmacy" element={<PharmacyLayout />}>
+          <Route index element={<PharmacyDashboard />} />
+          <Route path="inventory" element={<MedicineInventory />} />
+          <Route path="restock" element={<RestockRequests />} />
+          <Route path="orders" element={<PharmacySectionPlaceholder title="Orders" />} />
+          <Route path="settings" element={<SettingsPage accountType="Pharmacy" />} />
+        </Route>
+        <Route path="/signed-out" element={<SignedOut />} />
         <Route path="/" element={<Navigate to="/patient" replace />} />
         <Route path="*" element={<Navigate to="/patient" replace />} />
       </Routes>

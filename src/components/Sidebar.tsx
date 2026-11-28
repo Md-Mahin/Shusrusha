@@ -1,5 +1,5 @@
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   HeartPulse,
   LayoutDashboard,
@@ -8,10 +8,11 @@ import {
   FileText,
   Bot,
   Settings,
-  LogOut
+  LogOut,
+  Store
 } from "lucide-react";
 
-const links = [
+const patientLinks = [
   { name: "Dashboard", path: "/patient", icon: LayoutDashboard },
   { name: "Emergency", path: "/patient/emergency", icon: Ambulance },
   { name: "Pharmacies", path: "/patient/pharmacies", icon: Pill },
@@ -19,7 +20,18 @@ const links = [
   { name: "AI Assistant", path: "/patient/ai-assistant", icon: Bot },
 ];
 
-export default function Sidebar() {
+const pharmacyLinks = [
+  { name: "Inventory", path: "/pharmacy", icon: LayoutDashboard },
+];
+
+type SidebarProps = {
+  area?: "patient" | "pharmacy";
+};
+
+export default function Sidebar({ area = "patient" }: SidebarProps) {
+  const navigate = useNavigate();
+  const links = area === "pharmacy" ? pharmacyLinks : patientLinks;
+
   return (
     <aside className="hidden md:flex w-64 min-h-screen bg-white border-r border-[#E7EFEB] flex-col p-5">
       <div className="flex items-center gap-3 mb-10">
@@ -59,14 +71,32 @@ export default function Sidebar() {
             </NavLink>
           );
         })}
+        {area === "patient" && (
+          <NavLink
+            to="/pharmacy"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition ${
+                isActive ? "bg-[#E5F5EF] text-[#087F68]" : "text-gray-500 hover:bg-gray-50"
+              }`
+            }
+          >
+            <Store size={19} /> Pharmacy Portal
+          </NavLink>
+        )}
       </nav>
 
       <div className="mt-auto space-y-2">
-        <button className="flex items-center gap-3 px-3 py-3 text-sm text-gray-500">
+        <NavLink
+          to={area === "pharmacy" ? "/pharmacy/settings" : "/patient/settings"}
+          className={({ isActive }) => `flex items-center gap-3 px-3 py-3 rounded-xl text-sm ${isActive ? "bg-[#E5F5EF] text-[#087F68]" : "text-gray-500 hover:bg-gray-50"}`}
+        >
           <Settings size={19} /> Settings
-        </button>
+        </NavLink>
 
-        <button className="flex items-center gap-3 px-3 py-3 text-sm text-red-500">
+        <button
+          onClick={() => navigate("/signed-out")}
+          className="flex items-center gap-3 px-3 py-3 text-sm text-red-500 hover:bg-red-50 rounded-xl w-full text-left"
+        >
           <LogOut size={19} /> Logout
         </button>
       </div>
