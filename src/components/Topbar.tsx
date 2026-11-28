@@ -6,7 +6,7 @@ type TopbarProps = {
   accountType?: string;
 };
 
-export default function Topbar({ accountName = "Mahin Ahmed", accountType = "Patient" }: TopbarProps) {
+export default function Topbar({ accountName = "Mahin", accountType = "Patient" }: TopbarProps) {
   return (
     <header className="h-[76px] bg-white border-b border-[#E7EFEB] flex items-center justify-between px-5 md:px-8">
 
