@@ -1,0 +1,226 @@
+
+import {
+  MapPin,
+  Ambulance,
+  Pill,
+  FileText,
+  ArrowUpRight,
+  Clock,
+  HeartPulse,
+  Activity,
+  ChevronRight
+} from "lucide-react";
+import { Link } from "react-router-dom";
+
+const hospitals = [
+  {
+    name: "Dhaka Medical College Hospital",
+    distance: "2.4 km away",
+    status: "Emergency available",
+    color: "text-green-600",
+    bg: "bg-green-50"
+  },
+  {
+    name: "Square Hospital",
+    distance: "4.1 km away",
+    status: "Limited availability",
+    color: "text-orange-600",
+    bg: "bg-orange-50"
+  },
+  {
+    name: "Popular Medical College Hospital",
+    distance: "5.2 km away",
+    status: "Check availability",
+    color: "text-blue-600",
+    bg: "bg-blue-50"
+  }
+];
+
+export default function PatientDashboard() {
+  return (
+    <div className="space-y-8">
+
+      <section className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p className="text-sm text-gray-500">Sunday, November 29, 2026</p>
+          <h2 className="text-3xl font-bold text-[#172D2A] mt-1">
+            Welcome!
+          </h2>
+          <p className="text-gray-500 mt-2">
+            Your healthcare, all in one place.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 text-sm text-gray-500 bg-white border border-[#E7EFEB] px-4 py-3 rounded-xl">
+          <MapPin size={17} className="text-[#087F68]" />
+          Dhaka, Bangladesh
+        </div>
+      </section>
+
+      <section className="bg-[#087F68] rounded-3xl p-7 md:p-9 text-white relative overflow-hidden">
+        <div className="relative z-10 max-w-xl">
+          <div className="flex items-center gap-2 text-sm text-green-100 mb-4">
+            <HeartPulse size={18} />
+            SHUSRUSHA EMERGENCY SUPPORT
+          </div>
+
+          <h3 className="text-2xl md:text-3xl font-bold leading-tight">
+            Need medical help?
+            <br />
+            We're here for you.
+          </h3>
+
+          <p className="text-green-100 text-sm mt-3 leading-relaxed">
+            Find nearby emergency facilities, check hospital availability,
+            and access emergency assistance.
+          </p>
+
+          <Link
+            to="/patient/emergency"
+            className="inline-flex items-center gap-2 bg-white text-[#087F68] font-semibold text-sm px-5 py-3 rounded-xl mt-6 hover:bg-green-50 transition"
+          >
+            Get Emergency Help
+            <ArrowUpRight size={17} />
+          </Link>
+        </div>
+
+        <div className="absolute -right-10 -bottom-24 w-72 h-72 rounded-full border-[35px] border-white/10" />
+        <div className="absolute right-20 -top-20 w-48 h-48 rounded-full bg-white/5" />
+      </section>
+
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <div className="flex items-center justify-between">
+            <div className="p-3 bg-green-50 rounded-xl text-[#087F68]">
+              <FileText size={22} />
+            </div>
+            <span className="text-xs text-gray-400">MY RECORDS</span>
+          </div>
+          <h3 className="text-3xl font-bold mt-5 text-[#172D2A]">08</h3>
+          <p className="text-sm text-gray-500 mt-1">Medical reports stored</p>
+        </div>
+
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <div className="flex items-center justify-between">
+            <div className="p-3 bg-blue-50 rounded-xl text-blue-600">
+              <Pill size={22} />
+            </div>
+            <span className="text-xs text-gray-400">MEDICINES</span>
+          </div>
+          <h3 className="text-3xl font-bold mt-5 text-[#172D2A]">03</h3>
+          <p className="text-sm text-gray-500 mt-1">Active medications</p>
+        </div>
+
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <div className="flex items-center justify-between">
+            <div className="p-3 bg-orange-50 rounded-xl text-orange-600">
+              <Activity size={22} />
+            </div>
+            <span className="text-xs text-gray-400">HEALTH STATUS</span>
+          </div>
+          <h3 className="text-2xl font-bold mt-5 text-[#172D2A]">Good</h3>
+          <p className="text-sm text-gray-500 mt-1">Based on demo information</p>
+        </div>
+
+      </section>
+
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div className="lg:col-span-2 bg-white border border-[#E7EFEB] rounded-2xl p-6">
+          <div className="flex items-center justify-between mb-5">
+            <div>
+              <h3 className="text-lg font-bold text-[#172D2A]">
+                Nearby Hospitals
+              </h3>
+              <p className="text-sm text-gray-400 mt-1">
+                Example facilities for the prototype
+              </p>
+            </div>
+            <button className="text-sm text-[#087F68] font-semibold">
+              View all
+            </button>
+          </div>
+
+          <div className="space-y-4">
+            {hospitals.map((hospital) => (
+              <div
+                key={hospital.name}
+                className="flex items-center justify-between gap-3 border border-[#EEF2F0] rounded-xl p-4"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-3 bg-[#E5F5EF] text-[#087F68] rounded-xl">
+                    <Ambulance size={21} />
+                  </div>
+
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-800">
+                      {hospital.name}
+                    </h4>
+                    <p className="text-xs text-gray-400 mt-1">
+                      {hospital.distance}
+                    </p>
+                    <span className={`inline-block text-xs mt-2 px-2 py-1 rounded-md ${hospital.bg} ${hospital.color}`}>
+                      {hospital.status}
+                    </span>
+                  </div>
+                </div>
+
+                <ChevronRight size={19} className="text-gray-400 shrink-0" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-6">
+          <h3 className="text-lg font-bold text-[#172D2A]">
+            Quick Actions
+          </h3>
+          <p className="text-sm text-gray-400 mt-1 mb-5">
+            What would you like to do?
+          </p>
+
+          <div className="space-y-3">
+            <Link
+              to="/patient/emergency"
+              className="flex items-center gap-3 p-3 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 transition"
+            >
+              <Ambulance size={20} />
+              <span className="text-sm font-semibold">Emergency Help</span>
+              <ArrowUpRight size={16} className="ml-auto" />
+            </Link>
+
+            <Link
+              to="/patient/pharmacies"
+              className="flex items-center gap-3 p-3 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 transition"
+            >
+              <Pill size={20} />
+              <span className="text-sm font-semibold">Find Medicines</span>
+              <ArrowUpRight size={16} className="ml-auto" />
+            </Link>
+
+            <Link
+              to="/patient/medical-records"
+              className="flex items-center gap-3 p-3 rounded-xl bg-green-50 text-[#087F68] hover:bg-green-100 transition"
+            >
+              <FileText size={20} />
+              <span className="text-sm font-semibold">My Medical Records</span>
+              <ArrowUpRight size={16} className="ml-auto" />
+            </Link>
+          </div>
+
+          <div className="mt-6 p-4 rounded-xl bg-[#F5FAF8]">
+            <div className="flex items-center gap-2 text-[#087F68]">
+              <Clock size={17} />
+              <span className="text-sm font-semibold">Health reminder</span>
+            </div>
+            <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+              Your sample reminder: Check your medication schedule.
+            </p>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  );
+}
