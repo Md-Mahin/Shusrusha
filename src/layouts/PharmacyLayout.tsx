@@ -4,12 +4,12 @@ import {
   LayoutDashboard,
   LogOut,
   Package,
-  Pill,
   Settings,
   ShoppingCart,
 } from "lucide-react";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
+import logo from "../assets/Logo.jpg";
 
 const links = [
   { name: "Dashboard", path: "/pharmacy", icon: LayoutDashboard },
@@ -24,15 +24,18 @@ export default function PharmacyLayout() {
   return (
     <div className="min-h-screen bg-[#F5FAF8] flex">
       <aside className="hidden md:flex w-64 min-h-screen bg-white border-r border-[#E7EFEB] flex-col p-5">
-        <div className="flex items-center gap-3 mb-10">
-          <div className="bg-[#087F68] text-white p-2 rounded-xl">
-            <Pill size={24} />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-[#172D2A]">Shusrusha</h1>
-            <p className="text-xs text-gray-400">Pharmacy Portal</p>
-          </div>
+        <div className="flex flex-col items-start mb-10">
+          <img
+            src={logo}
+            alt="Shusrusha logo"
+            className="h-17 w-40 object-contain object-left"
+          />
+
+          <p className="text-xs text-gray-400 mt-2">
+            Pharmacy Portal
+          </p>
         </div>
+
 
         <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3">
           Workspace
@@ -45,10 +48,9 @@ export default function PharmacyLayout() {
               to={path}
               end={path === "/pharmacy"}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${
-                  isActive
-                    ? "bg-[#E5F5EF] text-[#087F68]"
-                    : "text-gray-500 hover:bg-gray-50"
+                `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${isActive
+                  ? "bg-[#E5F5EF] text-[#087F68]"
+                  : "text-gray-500 hover:bg-gray-50"
                 }`
               }
             >
@@ -62,8 +64,7 @@ export default function PharmacyLayout() {
           <NavLink
             to="/pharmacy/settings"
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition ${
-                isActive ? "bg-[#E5F5EF] text-[#087F68]" : "text-gray-500 hover:bg-gray-50"
+              `flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition ${isActive ? "bg-[#E5F5EF] text-[#087F68]" : "text-gray-500 hover:bg-gray-50"
               }`
             }
           >

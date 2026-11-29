@@ -1,7 +1,6 @@
 
 import { NavLink, useNavigate } from "react-router-dom";
 import {
-  HeartPulse,
   LayoutDashboard,
   Ambulance,
   Pill,
@@ -11,6 +10,7 @@ import {
   LogOut,
   Store
 } from "lucide-react";
+import logo from "../assets/Logo.jpg";
 
 const patientLinks = [
   { name: "Dashboard", path: "/patient", icon: LayoutDashboard },
@@ -35,14 +35,7 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
   return (
     <aside className="hidden md:flex w-64 min-h-screen bg-white border-r border-[#E7EFEB] flex-col p-5">
       <div className="flex items-center gap-3 mb-10">
-        <div className="bg-[#087F68] p-2.5 rounded-xl">
-          <HeartPulse className="text-white" size={25} />
-        </div>
-
-        <div>
-          <h1 className="text-xl font-bold text-[#087F68]">Shusrusha</h1>
-          <p className="text-xs text-gray-400">Healthcare simplified</p>
-        </div>
+        <img src={logo} alt="Shusrusha logo" className="h-20 w-40 object-contain object-left" />
       </div>
 
       <p className="text-xs font-semibold text-gray-400 mb-4 px-3">

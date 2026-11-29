@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
+import logo from "../assets/Logo.jpg";
 import {
   CheckCircle2,
   ClipboardList,
@@ -71,11 +72,7 @@ export default function SupplierPortal() {
       <header className="bg-white border-b border-[#E7EFEB] px-5 md:px-8 py-4">
         <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="bg-[#087F68] text-white p-2.5 rounded-xl"><Pill size={23} /></div>
-            <div>
-              <h1 className="font-bold text-[#172D2A]">Shusrusha <span className="font-normal text-gray-400">/ Supplier Portal</span></h1>
-              <p className="text-xs text-gray-400">HealthCare Distributors · Demo workspace</p>
-            </div>
+            <img src={logo} alt="Shusrusha logo" className="h-20 w-40 rounded-xl object-contain object-left" />
           </div>
         </div>
       </header>
