@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import SupplierRequestsAnimation from "../components/SupplierRequestsAnimation";
 import {
   CheckCircle2,
   Clock,
@@ -154,6 +155,9 @@ export default function SupplierRequests() {
 
   return (
     <div className="space-y-7">
+      {/* 0. Top Animated B2B Procurement & Dispatch Banner */}
+      <SupplierRequestsAnimation />
+
       {/* Page Title */}
       <div>
         <p className="text-sm font-medium text-gray-500">B2B Procurement Queue</p>

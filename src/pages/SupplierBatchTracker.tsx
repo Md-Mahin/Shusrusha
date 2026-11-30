@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import SupplierBatchTrackerAnimation from "../components/SupplierBatchTrackerAnimation";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -162,6 +163,9 @@ export default function SupplierBatchTracker() {
 
   return (
     <div className="space-y-7">
+      {/* 0. Top Animated Batch Expiry & DGDA Compliance Banner */}
+      <SupplierBatchTrackerAnimation />
+
       {/* Title */}
       <div>
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#087F68]">

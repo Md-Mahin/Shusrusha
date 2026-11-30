@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
+import SupplierWarehouseInventoryAnimation from "../components/SupplierWarehouseInventoryAnimation";
 import {
   AlertTriangle,
   Boxes,
@@ -237,6 +238,9 @@ export default function SupplierInventory() {
 
   return (
     <div className="space-y-7">
+      {/* 0. Top Animated Wholesale Pallet Racks & Depot Banner */}
+      <SupplierWarehouseInventoryAnimation />
+
       {/* Header */}
       <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

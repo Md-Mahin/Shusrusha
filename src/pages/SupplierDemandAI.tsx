@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SupplierDemandAIAnimation from "../components/SupplierDemandAIAnimation";
 import {
   BrainCircuit,
   CheckCircle2,
@@ -93,6 +94,9 @@ export default function SupplierDemandAI() {
 
   return (
     <div className="space-y-7">
+      {/* 0. Top Animated AI Epidemiological Surge Forecast Banner */}
+      <SupplierDemandAIAnimation />
+
       {/* Page Title */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
