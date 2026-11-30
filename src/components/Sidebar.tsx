@@ -8,6 +8,8 @@ import {
   Bot,
   GraduationCap,
   Star,
+  Droplets,
+  HeartHandshake,
   Settings,
   LogOut
 } from "lucide-react";
@@ -16,6 +18,8 @@ import logo from "../assets/Logo.jpg";
 const patientLinks = [
   { name: "Dashboard", path: "/patient", icon: LayoutDashboard },
   { name: "Emergency", path: "/patient/emergency", icon: Ambulance },
+  { name: "Blood Bank", path: "/patient/blood-bank", icon: Droplets },
+  { name: "Donations", path: "/patient/donations", icon: HeartHandshake },
   { name: "Pharmacies", path: "/patient/pharmacies", icon: Pill },
   { name: "Medical Records", path: "/patient/medical-records", icon: FileText },
   { name: "AI Assistant", path: "/patient/ai-assistant", icon: Bot },

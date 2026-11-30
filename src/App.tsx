@@ -7,6 +7,8 @@ import MedicalRecords from "./pages/MedicalRecords";
 import AIAssistant from "./pages/AIAssistant";
 import HealthEducation from "./pages/HealthEducation";
 import PatientReviews from "./pages/PatientReviews";
+import EmergencyDonations from "./pages/EmergencyDonations";
+import BloodBank from "./pages/BloodBank";
 import PharmacyDashboard from "./pages/PharmacyDashboard";
 import SettingsPage from "./pages/Settings";
 import SignedOut from "./pages/SignedOut";
@@ -43,6 +45,8 @@ function App() {
         <Route element={<PatientLayout />}>
           <Route path="/patient" element={<PatientDashboard />} />
           <Route path="/patient/emergency" element={<Emergency />} />
+          <Route path="/patient/blood-bank" element={<BloodBank />} />
+          <Route path="/patient/donations" element={<EmergencyDonations />} />
           <Route path="/patient/pharmacies" element={<Pharmacies />} />
           <Route path="/patient/medical-records" element={<MedicalRecords />} />
           <Route path="/patient/ai-assistant" element={<AIAssistant />} />
