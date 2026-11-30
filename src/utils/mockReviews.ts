@@ -281,14 +281,21 @@ const INITIAL_REVIEWS: ReviewItem[] = [
   }
 ];
 
-export function canRoleReviewCategory(role: "Doctor" | "Patient", category: ReviewCategory): boolean {
+export function canRoleReviewCategory(role: "Doctor" | "Patient" | "Ambulance" | string, category: ReviewCategory): boolean {
+  if (role === "Ambulance") {
+    // Ambulance services are strictly service providers and CANNOT submit reviews for anything!
+    return false;
+  }
   if (role === "Doctor") {
     // Doctors are only permitted to review pharmacies and suppliers (batch quality, cold-chain).
     // Doctors CANNOT review ambulances or fellow doctors.
     return category === "pharmacy" || category === "supplier";
   }
-  // Patients have full authority to review all categories.
-  return true;
+  if (role === "Patient") {
+    // Patients have full authority to review all categories.
+    return true;
+  }
+  return false;
 }
 
 const STORAGE_KEY = "shusrusha_mock_reviews_store";
@@ -302,8 +309,11 @@ export function getStoredReviews(): ReviewItem[] {
       return INITIAL_REVIEWS;
     }
     const parsed: ReviewItem[] = JSON.parse(raw);
-    // Sanitize: strip out any invalid reviews where a doctor reviewed an ambulance or doctor
+    // Sanitize: strip out any invalid reviews where a doctor reviewed an ambulance/doctor, or ambulance reviewed anything
     const sanitized = parsed.filter((r) => {
+      if ((r.authorRole as string) === "Ambulance") {
+        return false;
+      }
       if (r.authorRole === "Doctor" && (r.category === "ambulance" || r.category === "doctor")) {
         return false;
       }
@@ -319,7 +329,12 @@ export function getStoredReviews(): ReviewItem[] {
 }
 
 export function saveNewReview(newReview: Omit<ReviewItem, "id" | "date">): ReviewItem {
-  // Enforce rule at the data layer: Doctors cannot review ambulances or doctors
+  // Enforce rule at the data layer: Ambulances cannot review anything, and doctors cannot review ambulances/doctors
+  if ((newReview.authorRole as string) === "Ambulance") {
+    throw new Error(
+      "Access Denied: Ambulance services are service providers and cannot submit reviews for anything."
+    );
+  }
   if (!canRoleReviewCategory(newReview.authorRole, newReview.category)) {
     throw new Error(
       `Access Denied: ${newReview.authorRole}s are not permitted to review ${newReview.category}s. Only patients can review ambulances and doctors.`

@@ -28,10 +28,11 @@ import {
 
 interface ReviewSystemProps {
   initialCategory?: ReviewCategory | "all";
-  currentRole?: "Doctor" | "Patient";
+  currentRole?: "Doctor" | "Patient" | "Ambulance";
   lockedCategory?: ReviewCategory;
   title?: string;
   subtitle?: string;
+  allowWriteReview?: boolean;
 }
 
 export default function ReviewSystem({
@@ -39,8 +40,15 @@ export default function ReviewSystem({
   currentRole = "Patient",
   lockedCategory,
   title = "Healthcare Trust & Verification Network",
-  subtitle = "Doctors and patients submit transparent reviews on medicine authenticity, pharmacy stock, emergency ambulances, and pharmaceutical supply chains."
+  subtitle = "Doctors and patients submit transparent reviews on medicine authenticity, pharmacy stock, emergency ambulances, and pharmaceutical supply chains.",
+  allowWriteReview
 }: ReviewSystemProps) {
+  // Ambulances are strictly service providers and cannot give reviews to anything
+  const canWrite =
+    allowWriteReview !== undefined
+      ? allowWriteReview
+      : currentRole !== "Ambulance";
+
   const [selectedCategory, setSelectedCategory] = useState<ReviewCategory | "all">(
     lockedCategory || initialCategory
   );
@@ -50,9 +58,7 @@ export default function ReviewSystem({
 
   // Determine starting role and target based on role restrictions
   const defaultRole: "Doctor" | "Patient" =
-    lockedCategory === "ambulance" || lockedCategory === "doctor"
-      ? "Patient"
-      : currentRole;
+    currentRole === "Doctor" ? "Doctor" : "Patient";
 
   const getValidDefaultTargetId = (role: "Doctor" | "Patient", locked?: ReviewCategory) => {
     if (locked) {
@@ -118,11 +124,10 @@ export default function ReviewSystem({
   };
 
   const openReviewModal = () => {
+    if (!canWrite) return;
     setErrorMessage(null);
     const roleToUse: "Doctor" | "Patient" =
-      lockedCategory === "ambulance" || lockedCategory === "doctor"
-        ? "Patient"
-        : currentRole;
+      currentRole === "Doctor" ? "Doctor" : "Patient";
 
     setAuthorRole(roleToUse);
     setAuthorName(roleToUse === "Doctor" ? "Dr. Ayesha Rahman, MBBS" : "Mahin (Patient)");
@@ -194,13 +199,20 @@ export default function ReviewSystem({
             <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">{subtitle}</p>
           </div>
 
-          <button
-            onClick={openReviewModal}
-            className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap self-start md:self-auto"
-          >
-            <MessageSquarePlus size={16} />
-            <span>{currentRole === "Doctor" ? "Write Doctor Audit" : "Write a Review"}</span>
-          </button>
+          {canWrite ? (
+            <button
+              onClick={openReviewModal}
+              className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap self-start md:self-auto"
+            >
+              <MessageSquarePlus size={16} />
+              <span>{currentRole === "Doctor" ? "Write Doctor Audit" : "Write a Review"}</span>
+            </button>
+          ) : (
+            <div className="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-gray-500 font-semibold text-xs flex items-center gap-2 self-start md:self-auto">
+              <ShieldCheck size={15} className="text-[#087F68]" />
+              <span>Verified Patient Ratings Only</span>
+            </div>
+          )}
         </div>
 
         {/* Search & Category Filter Tabs */}
@@ -387,7 +399,7 @@ export default function ReviewSystem({
       {/* 4. MODAL: WRITE A NEW REVIEW                         */}
       {/* ---------------------------------------------------- */}
       <AnimatePresence>
-        {isModalOpen && (
+        {isModalOpen && canWrite && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
