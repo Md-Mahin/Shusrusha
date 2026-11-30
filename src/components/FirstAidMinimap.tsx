@@ -421,16 +421,16 @@ export default function FirstAidMinimap() {
                       initial={{ scale: 0.8, opacity: 0.8 }}
                       animate={{ scale: 2.2, opacity: 0 }}
                       transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
-                      className={`absolute -inset-2 rounded-full border-2 ${ringColor} pointer-events-none`}
+                      className={`absolute -inset-1 rounded-full border-[1.5px] ${ringColor} pointer-events-none`}
                     />
                   )}
 
-                  {/* Hotspot Button */}
+                  {/* Hotspot Button (Sleek Compact Size) */}
                   <motion.div
                     whileHover={{ scale: 1.25 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-black text-xs shadow-md border-2 border-white transition-all duration-200 ${pinBg} ${
-                      isHighlighted ? "ring-3 ring-[#087F68] ring-offset-2 scale-115 shadow-xl" : "hover:brightness-110"
+                    className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-[11px] shadow-sm border-[1.5px] border-white transition-all duration-200 ${pinBg} ${
+                      isHighlighted ? "ring-2 ring-[#087F68] ring-offset-1 scale-115 shadow-md" : "hover:brightness-110"
                     }`}
                   >
                     {spot.num}
@@ -442,7 +442,7 @@ export default function FirstAidMinimap() {
                       initial={{ opacity: 0, y: 4, scale: 0.9 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.9 }}
-                      className="absolute left-1/2 -translate-x-1/2 -top-8 whitespace-nowrap px-2.5 py-0.5 rounded-lg bg-gray-900/90 backdrop-blur-xs text-white text-[10px] font-bold shadow-lg pointer-events-none hidden sm:flex items-center gap-1 z-40"
+                      className="absolute left-1/2 -translate-x-1/2 -top-7 whitespace-nowrap px-2 py-0.5 rounded-lg bg-gray-900/90 backdrop-blur-xs text-white text-[10px] font-bold shadow-lg pointer-events-none hidden sm:flex items-center gap-1 z-40"
                     >
                       <span>{spot.title}</span>
                     </motion.div>

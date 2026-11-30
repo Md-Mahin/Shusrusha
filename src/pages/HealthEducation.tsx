@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import FirstAidMinimap from "../components/FirstAidMinimap";
+import VaccinationGuide from "../components/VaccinationGuide";
 import {
   HeartPulse,
   Activity,
@@ -27,6 +28,7 @@ import {
 
 type TopicCategory =
   | "all"
+  | "vaccination"
   | "emergency"
   | "vitals"
   | "diseases"
@@ -99,7 +101,8 @@ export default function HealthEducation() {
         {/* Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full text-xs font-semibold">
           {[
-            { id: "all", label: "All 7 Topics" },
+            { id: "all", label: "All Topics" },
+            { id: "vaccination", label: "💉 Vaccines & Baby Doses" },
             { id: "emergency", label: "🚨 First Aid & CPR" },
             { id: "vitals", label: "💓 Vital Signs" },
             { id: "diseases", label: "⚠️ Disease Signs" },
@@ -215,6 +218,13 @@ export default function HealthEducation() {
             </div>
           </div>
         </section>
+      )}
+
+      {/* ======================================================== */}
+      {/* 3.5. VACCINATION & IMMUNIZATION GUIDE                   */}
+      {/* ======================================================== */}
+      {(selectedCategory === "all" || selectedCategory === "vaccination") && (
+        <VaccinationGuide />
       )}
 
       {/* ======================================================== */}
