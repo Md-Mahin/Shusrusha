@@ -1,16 +1,11 @@
 import { useMemo, useState } from "react";
 import {
   AlertTriangle,
-  Calendar,
   CheckCircle2,
   Clock,
-  Filter,
-  Package,
-  QrCode,
   Search,
   ShieldCheck,
   Tag,
-  XCircle,
 } from "lucide-react";
 
 type BatchStatus = "Safe" | "Expiring" | "Critical";

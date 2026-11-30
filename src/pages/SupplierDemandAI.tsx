@@ -1,16 +1,10 @@
 import { useState } from "react";
 import {
-  AlertCircle,
-  ArrowUpRight,
   BrainCircuit,
   CheckCircle2,
-  Droplets,
-  Flame,
   LineChart,
   MapPin,
   Pill,
-  RefreshCw,
-  Send,
   Sparkles,
   TrendingDown,
   TrendingUp,
@@ -228,7 +222,7 @@ export default function SupplierDemandAI() {
                 <Pill size={14} className="text-[#087F68] shrink-0" />
                 <span>
                   <b>Target Medications:</b>{" "}
-                  {insight.targetMeds.map((med, idx) => (
+                  {insight.targetMeds.map((med) => (
                     <span
                       key={med}
                       className="inline-block bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded text-[11px] font-medium mr-1 my-0.5"

@@ -4,8 +4,6 @@ import {
   Bell,
   CheckCheck,
   Clock,
-  FileText,
-  Package,
   Pill,
   Sparkles,
   Truck,

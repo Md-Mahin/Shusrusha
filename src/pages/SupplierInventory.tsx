@@ -2,7 +2,6 @@ import { useMemo, useState, type FormEvent } from "react";
 import {
   AlertTriangle,
   Boxes,
-  CheckCircle2,
   Package,
   Pencil,
   Plus,

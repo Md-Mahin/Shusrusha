@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  AlertTriangle,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
@@ -10,7 +9,6 @@ import {
   Pill,
   ShieldAlert,
   Sparkles,
-  TrendingUp,
   Truck,
   XCircle,
 } from "lucide-react";

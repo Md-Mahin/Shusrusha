@@ -10,7 +10,6 @@ import {
   Pill,
   ShoppingCart,
   TrendingUp,
-  UserRound,
 } from "lucide-react";
 
 const patientLinks = [
