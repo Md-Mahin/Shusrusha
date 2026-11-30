@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10.066 10.066">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-13 {
+        mask: url(#mask-2);
+      }
+
+      .cls-14 {
+        clip-path: url(#clippath-2);
+      }
+
+      .cls-3 {
+        fill: #2d479d;
+      }
+
+      .cls-3, .cls-4, .cls-12 {
+        fill-rule: evenodd;
+      }
+
+      .cls-15 {
+        mask: url(#mask-3);
+      }
+
+      .cls-4 {
+        fill: #f6eb16;
+      }
+
+      .cls-5 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-16 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-6 {
+        clip-rule: evenodd;
+        fill: none;
+      }
+
+      .cls-7 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-8 {
+        fill: url(#linear-gradient-7);
+      }
+
+      .cls-9 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-17 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-18 {
+        clip-path: url(#clippath-3);
+      }
+
+      .cls-10 {
+        fill: url(#linear-gradient-8);
+      }
+
+      .cls-19 {
+        mask: url(#mask-1);
+      }
+
+      .cls-20 {
+        mask: url(#mask);
+      }
+
+      .cls-11 {
+        fill: url(#linear-gradient-4);
+      }
+
+      .cls-12 {
+        fill: #5c2d8f;
+      }
+    </style>
+    <clipPath id="clippath">
+      <path id="SVGID" class="cls-6" d="M3.355,0c.066,2.656-1.191,5.17-3.355,6.711,1.793.044,3.525-.649,4.793-1.917,1.268-1.268,1.961-3.001,1.917-4.793h-3.355"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="3.844" y1="4.714" x2="2.115" y2="-.239" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#673d98"/>
+      <stop offset="1" stop-color="#c04298"/>
+    </linearGradient>
+    <clipPath id="clippath-1">
+      <path id="SVGID-2" data-name="SVGID" class="cls-6" d="M0,3.355c2.656.066,5.17-1.191,6.711-3.355.044,1.793-.649,3.525-1.917,4.793-1.268,1.268-3.001,1.961-4.793,1.917v-3.355"/>
+    </clipPath>
+    <linearGradient id="linear-gradient-2" x1="8.064" y1="-1.225" x2="-2.16" y2="8.813" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b9539f"/>
+      <stop offset="1" stop-color="#f6eb16"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="-168.759" y1="850.114" x2="-158.684" y2="840.76" gradientTransform="translate(163.73 -838.363)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="mask" x="0" y="2.891" width="4.912" height="3.822" maskUnits="userSpaceOnUse">
+      <rect class="cls-9" y="2.891" width="4.912" height="3.822"/>
+    </mask>
+    <linearGradient id="linear-gradient-4" x1="-152.955" y1="845.05" x2="-175.67" y2="855.596" gradientTransform="translate(173.076 -850.717)" xlink:href="#linear-gradient-3"/>
+    <mask id="mask-1" x="2.891" y="0" width="3.82" height="2.891" maskUnits="userSpaceOnUse">
+      <rect class="cls-11" x="2.891" y="0" width="3.82" height="2.891"/>
+    </mask>
+    <clipPath id="clippath-2">
+      <path id="SVGID-3" data-name="SVGID" class="cls-6" d="M6.711,10.066c-.066-2.656,1.191-5.171,3.355-6.711-1.793-.044-3.525.649-4.793,1.917-1.268,1.268-1.961,3-1.917,4.793h3.355"/>
+    </clipPath>
+    <linearGradient id="linear-gradient-5" x1="5.583" y1="4.383" x2="8.395" y2="10.245" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3c5ba9"/>
+      <stop offset="1" stop-color="#62c191"/>
+    </linearGradient>
+    <clipPath id="clippath-3">
+      <path id="SVGID-4" data-name="SVGID" class="cls-6" d="M10.066,6.711c-2.656-.066-5.171,1.191-6.711,3.355-.044-1.793.649-3.525,1.917-4.793,1.268-1.268,3.001-1.961,4.793-1.917v3.355"/>
+    </clipPath>
+    <linearGradient id="linear-gradient-6" x1="1.441" y1="11.071" x2="12.252" y2="2.044" xlink:href="#linear-gradient-2"/>
+    <linearGradient id="linear-gradient-7" x1="-166.349" y1="839.36" x2="-175.895" y2="843.474" gradientTransform="translate(180.392 -836.869)" xlink:href="#linear-gradient-3"/>
+    <mask id="mask-2" x="5.154" y="3.353" width="4.912" height="3.822" maskUnits="userSpaceOnUse">
+      <rect class="cls-8" x="5.154" y="3.353" width="4.912" height="3.822"/>
+    </mask>
+    <linearGradient id="linear-gradient-8" x1="-184.631" y1="843.255" x2="-161.916" y2="832.71" gradientTransform="translate(174.576 -827.523)" xlink:href="#linear-gradient-3"/>
+    <mask id="mask-3" x="3.355" y="7.175" width="3.82" height="2.891" maskUnits="userSpaceOnUse">
+      <rect class="cls-10" x="3.355" y="7.175" width="3.82" height="2.891"/>
+    </mask>
+  </defs>
+  <g class="cls-17">
+    <rect class="cls-1" width="6.754" height="6.754"/>
+  </g>
+  <g class="cls-16">
+    <rect class="cls-7" width="6.754" height="6.754"/>
+  </g>
+  <g class="cls-20">
+    <path class="cls-4" d="M0,3.355c.998.025,1.977-.137,2.891-.464h0c-.443.581-.344,1.409.224,1.869.538.435,1.312.39,1.796-.088-.039.041-.078.081-.118.121-1.268,1.268-3.001,1.961-4.793,1.917v-3.355"/>
+  </g>
+  <g class="cls-19">
+    <path class="cls-12" d="M3.111,2.173c-.062.243-.135.483-.219.718.157-.056.312-.117.464-.183,1.326-.57,2.493-1.497,3.355-2.708-.951.966-2.104,1.676-3.355,2.095-.081.027-.163.053-.245.078"/>
+  </g>
+  <g class="cls-14">
+    <rect class="cls-5" x="3.312" y="3.312" width="6.754" height="6.754"/>
+  </g>
+  <g class="cls-18">
+    <rect class="cls-2" x="3.312" y="3.312" width="6.754" height="6.754"/>
+  </g>
+  <g class="cls-13">
+    <path class="cls-4" d="M10.066,6.711c-.998-.025-1.977.137-2.891.464.443-.581.344-1.409-.224-1.869-.538-.435-1.312-.39-1.796.088.039-.041.078-.081.118-.121,1.268-1.268,3.001-1.961,4.793-1.917v3.355"/>
+  </g>
+  <g class="cls-15">
+    <path class="cls-3" d="M6.955,7.893c.062-.243.135-.483.219-.718-.157.056-.312.117-.464.183-1.326.57-2.493,1.497-3.355,2.708.951-.966,2.104-1.676,3.355-2.095.081-.027.163-.053.245-.078"/>
+  </g>
+</svg>
