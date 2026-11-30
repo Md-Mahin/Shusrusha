@@ -152,13 +152,13 @@ export default function EmergencyRadarAnimation() {
             </g>
 
             {/* 5. 999 SOS BADGE (Left Floating Indicator) */}
-            <g transform="translate(25, 45)">
-              <rect x="0" y="0" width="54" height="28" rx="8" fill="#FFF" stroke="#E11D48" strokeWidth="2" />
-              <text x="8" y="19" fill="#E11D48" fontSize="13" fontWeight="900" fontFamily="sans-serif">
+            <g transform="translate(22, 45)">
+              <rect x="0" y="0" width="64" height="28" rx="8" fill="#FFF" stroke="#E11D48" strokeWidth="2" />
+              <text x="24" y="19" textAnchor="middle" fill="#E11D48" fontSize="12" fontWeight="900" fontFamily="sans-serif">
                 999
               </text>
               <motion.circle
-                cx="42"
+                cx="50"
                 cy="14"
                 r="4"
                 fill="#E11D48"
@@ -168,12 +168,12 @@ export default function EmergencyRadarAnimation() {
             </g>
 
             {/* 6. TRAUMA ICU READY BADGE (Right Floating Indicator) */}
-            <g transform="translate(295, 45)">
-              <rect x="0" y="0" width="65" height="28" rx="8" fill="#FFF" stroke="#087F68" strokeWidth="2" />
-              <text x="8" y="18" fill="#087F68" fontSize="11" fontWeight="800" fontFamily="sans-serif">
+            <g transform="translate(290, 45)">
+              <rect x="0" y="0" width="76" height="28" rx="8" fill="#FFF" stroke="#087F68" strokeWidth="2" />
+              <text x="30" y="18" textAnchor="middle" fill="#087F68" fontSize="10.5" fontWeight="800" fontFamily="sans-serif">
                 ICU OK
               </text>
-              <circle cx="53" cy="14" r="3.5" fill="#10B981" />
+              <circle cx="60" cy="14" r="3.5" fill="#10B981" />
             </g>
 
             <defs>

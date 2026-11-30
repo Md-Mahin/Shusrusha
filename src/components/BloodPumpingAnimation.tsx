@@ -153,12 +153,12 @@ export default function BloodPumpingAnimation() {
                 />
 
                 {/* Blood Group Label Badge */}
-                <rect x="23" y="24" width="34" height="18" rx="4" fill="#FDF2F4" stroke="#F43F5E" strokeWidth="1" />
+                <rect x="18" y="22" width="44" height="21" rx="4" fill="#FDF2F4" stroke="#F43F5E" strokeWidth="1" />
                 <text
                   x="40"
-                  y="36"
-                  fontSize="10"
-                  fontWeight="black"
+                  y="33.5"
+                  fontSize="8.5"
+                  fontWeight="900"
                   fill="#E11D48"
                   textAnchor="middle"
                   fontFamily="sans-serif"
@@ -167,7 +167,7 @@ export default function BloodPumpingAnimation() {
                 </text>
                 <text
                   x="40"
-                  y="40"
+                  y="40.5"
                   fontSize="5"
                   fontWeight="bold"
                   fill="#9F1239"

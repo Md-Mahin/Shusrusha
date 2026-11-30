@@ -80,7 +80,7 @@ export default function MedicalRecordsAnimation() {
 
               {/* Official Stamp Circle */}
               <circle cx="58" cy="74" r="8" fill="#EFF6FF" stroke="#2563EB" strokeWidth="1" strokeDasharray="2 1.5" />
-              <text x="53" y="77" fill="#2563EB" fontSize="6" fontWeight="900" fontFamily="sans-serif">
+              <text x="58" y="76.5" textAnchor="middle" fill="#2563EB" fontSize="6" fontWeight="900" fontFamily="sans-serif">
                 OK
               </text>
 

@@ -180,9 +180,9 @@ export default function AIAssistantAnimation() {
             <motion.g
               animate={{ rotate: [0, 180, 360], scale: [0.9, 1.1, 0.9] }}
               transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-              style={{ transformOrigin: "275px 50px" }}
+              style={{ transformOrigin: "260px 52px" }}
             >
-              <g transform="translate(265, 40)">
+              <g transform="translate(250, 42)">
                 <path
                   d="M10 0 C10 6, 14 10, 20 10 C14 10, 10 14, 10 20 C10 14, 6 10, 0 10 C6 10, 10 6, 10 0 Z"
                   fill="#9333EA"
@@ -194,9 +194,9 @@ export default function AIAssistantAnimation() {
             <motion.g
               animate={{ rotate: [360, 180, 0], scale: [0.8, 1.15, 0.8] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
-              style={{ transformOrigin: "315px 75px" }}
+              style={{ transformOrigin: "318px 79px" }}
             >
-              <g transform="translate(308, 68)">
+              <g transform="translate(311, 72)">
                 <path
                   d="M7 0 C7 4, 10 7, 14 7 C10 7, 7 10, 7 14 C7 10, 4 7, 0 7 C4 7, 7 4, 7 0 Z"
                   fill="#C084FC"
@@ -205,9 +205,9 @@ export default function AIAssistantAnimation() {
             </motion.g>
 
             {/* 5. DIAGNOSTIC TRIAGE BADGE (Right) */}
-            <g transform="translate(290, 35)">
-              <rect x="0" y="0" width="62" height="26" rx="7" fill="#FFFFFF" stroke="#9333EA" strokeWidth="1.5" />
-              <text x="7" y="17" fill="#7E22CE" fontSize="10" fontWeight="900" fontFamily="sans-serif">
+            <g transform="translate(274, 34)">
+              <rect x="0" y="0" width="88" height="26" rx="8" fill="#FFFFFF" stroke="#9333EA" strokeWidth="1.5" />
+              <text x="44" y="17" textAnchor="middle" fill="#7E22CE" fontSize="8.5" fontWeight="900" fontFamily="sans-serif">
                 98% TRIAGE
               </text>
             </g>

@@ -144,35 +144,37 @@ export default function ReviewNetworkAnimation() {
               </motion.g>
             </g>
 
-            {/* 3. REVIEW SPEECH BUBBLE 1 (Left: "Authentic 5.0") */}
+            {/* 3. REVIEW SPEECH BUBBLE 1 (Left: "Authentic Meds") */}
             <motion.g
               animate={{ y: [4, -4, 4] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(30, 48)">
-                <rect x="0" y="0" width="80" height="34" rx="8" fill="#FFFFFF" stroke="#F59E0B" strokeWidth="1.5" />
-                <path d="M65 34 L72 42 L72 34 Z" fill="#FFFFFF" />
-                <text x="8" y="16" fill="#172D2A" fontSize="9" fontWeight="800" fontFamily="sans-serif">
-                  "Authentic Meds"
+              <g transform="translate(16, 48)">
+                <rect x="0" y="0" width="108" height="34" rx="8" fill="#FFFFFF" stroke="#F59E0B" strokeWidth="1.5" />
+                <path d="M86 34 L96 42 L92 34 Z" fill="#FFFFFF" stroke="#F59E0B" strokeWidth="1.5" strokeLinejoin="round" />
+                <line x1="85" y1="34" x2="93" y2="34" stroke="#FFFFFF" strokeWidth="2" />
+                <text x="54" y="16" textAnchor="middle" fill="#172D2A" fontSize="8.5" fontWeight="800" fontFamily="sans-serif">
+                  &quot;Authentic Meds&quot;
                 </text>
-                <text x="8" y="27" fill="#F59E0B" fontSize="8" fontWeight="700" fontFamily="sans-serif">
+                <text x="54" y="27" textAnchor="middle" fill="#F59E0B" fontSize="8" fontWeight="700" fontFamily="sans-serif">
                   ★ ★ ★ ★ ★
                 </text>
               </g>
             </motion.g>
 
-            {/* 4. REVIEW SPEECH BUBBLE 2 (Right: "Fast ETA 8m") */}
+            {/* 4. REVIEW SPEECH BUBBLE 2 (Right: "Fast 8m Arrival") */}
             <motion.g
               animate={{ y: [-4, 4, -4] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(265, 48)">
-                <rect x="0" y="0" width="82" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <path d="M15 34 L8 42 L8 34 Z" fill="#FFFFFF" />
-                <text x="8" y="16" fill="#172D2A" fontSize="9" fontWeight="800" fontFamily="sans-serif">
-                  "Fast 8m Arrival"
+              <g transform="translate(254, 48)">
+                <rect x="0" y="0" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+                <path d="M22 34 L12 42 L16 34 Z" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" strokeLinejoin="round" />
+                <line x1="15" y1="34" x2="23" y2="34" stroke="#FFFFFF" strokeWidth="2" />
+                <text x="55" y="16" textAnchor="middle" fill="#172D2A" fontSize="8.5" fontWeight="800" fontFamily="sans-serif">
+                  &quot;Fast 8m Arrival&quot;
                 </text>
-                <text x="8" y="27" fill="#087F68" fontSize="8" fontWeight="700" fontFamily="sans-serif">
+                <text x="55" y="27" textAnchor="middle" fill="#087F68" fontSize="7.5" fontWeight="700" fontFamily="sans-serif">
                   ✓ Verified Patient
                 </text>
               </g>

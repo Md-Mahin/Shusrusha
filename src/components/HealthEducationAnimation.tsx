@@ -63,8 +63,8 @@ export default function HealthEducationAnimation() {
               />
 
               {/* CPR BPM Tag */}
-              <rect x="15" y="58" width="30" height="14" rx="4" fill="#FFFFFF" stroke="#E11D48" strokeWidth="1" />
-              <text x="18" y="68" fill="#E11D48" fontSize="7" fontWeight="900" fontFamily="sans-serif">
+              <rect x="5" y="58" width="50" height="16" rx="5" fill="#FFFFFF" stroke="#E11D48" strokeWidth="1.2" />
+              <text x="30" y="69.5" textAnchor="middle" fill="#E11D48" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                 110 BPM
               </text>
             </g>
@@ -136,12 +136,12 @@ export default function HealthEducationAnimation() {
             </motion.g>
 
             {/* 4. WHO EPI IMMUNIZATION BADGE (Rightmost) */}
-            <g transform="translate(305, 45)">
-              <rect x="0" y="0" width="60" height="30" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-              <text x="8" y="15" fill="#087F68" fontSize="8" fontWeight="800" fontFamily="sans-serif">
+            <g transform="translate(294, 44)">
+              <rect x="0" y="0" width="76" height="32" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+              <text x="38" y="15" textAnchor="middle" fill="#087F68" fontSize="8" fontWeight="800" fontFamily="sans-serif">
                 WHO EPI
               </text>
-              <text x="8" y="24" fill="#055B4B" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+              <text x="38" y="25" textAnchor="middle" fill="#055B4B" fontSize="7" fontWeight="700" fontFamily="sans-serif">
                 0-15 MO DOSES
               </text>
             </g>

@@ -69,7 +69,7 @@ export default function PharmacyStockAnimation() {
               {/* Box Package */}
               <rect x="0" y="8" width="68" height="74" rx="6" fill="#FFFFFF" stroke="#087F68" strokeWidth="2" />
               <rect x="0" y="8" width="68" height="16" rx="4" fill="#087F68" />
-              <text x="8" y="20" fill="#FFF" fontSize="8" fontWeight="800" fontFamily="sans-serif">
+              <text x="34" y="19.5" textAnchor="middle" fill="#FFF" fontSize="7.5" fontWeight="800" fontFamily="sans-serif">
                 SHUSRUSHA
               </text>
 
@@ -148,23 +148,23 @@ export default function PharmacyStockAnimation() {
             </motion.g>
 
             {/* 4. COLD-CHAIN 4°C GAUGE BADGE (Rightmost) */}
-            <g transform="translate(305, 42)">
-              <rect x="0" y="0" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#3B82F6" strokeWidth="1.5" />
-              <text x="8" y="17" fill="#3B82F6" fontSize="9" fontWeight="900" fontFamily="sans-serif">
+            <g transform="translate(290, 42)">
+              <rect x="0" y="0" width="80" height="52" rx="8" fill="#FFFFFF" stroke="#3B82F6" strokeWidth="1.5" />
+              <text x="40" y="17" textAnchor="middle" fill="#3B82F6" fontSize="8.5" fontWeight="900" fontFamily="sans-serif">
                 COLD CHAIN
               </text>
-              <text x="12" y="36" fill="#1E40AF" fontSize="15" fontWeight="900" fontFamily="sans-serif">
+              <text x="33" y="36" textAnchor="middle" fill="#1E40AF" fontSize="15" fontWeight="900" fontFamily="sans-serif">
                 4°C
               </text>
               <motion.circle
-                cx="46"
-                cy="32"
+                cx="56"
+                cy="31"
                 r="4"
                 fill="#60A5FA"
                 animate={{ opacity: [0.4, 1, 0.4], scale: [0.9, 1.2, 0.9] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               />
-              <text x="8" y="47" fill="#64748B" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+              <text x="40" y="47" textAnchor="middle" fill="#64748B" fontSize="7" fontWeight="700" fontFamily="sans-serif">
                 ✓ 2°C–8°C Verified
               </text>
             </g>
