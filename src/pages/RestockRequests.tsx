@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
+import PharmacyRestockAnimation from "../components/PharmacyRestockAnimation";
 import {
   CheckCircle2,
   Clock,
@@ -100,6 +101,9 @@ export default function RestockRequests() {
 
   return (
     <div className="space-y-6">
+      {/* 0. Top Animated B2B Restock & Replenishment Banner */}
+      <PharmacyRestockAnimation />
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-sm text-gray-500">B2B Supply Chain</p>

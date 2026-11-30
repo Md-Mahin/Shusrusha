@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
+import PharmacyInventoryAnimation from "../components/PharmacyInventoryAnimation";
 import { Package, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 
 type Medicine = {
@@ -94,6 +95,9 @@ export default function MedicineInventory() {
 
   return (
     <div className="space-y-6">
+      {/* 0. Top Animated Medicine Inventory Banner */}
+      <PharmacyInventoryAnimation />
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-sm text-gray-500">Pharmacy Management</p>

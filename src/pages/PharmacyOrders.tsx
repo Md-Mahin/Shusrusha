@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import PharmacyOrdersAnimation from "../components/PharmacyOrdersAnimation";
 import {
   CheckCircle2,
   Clock,
@@ -75,6 +76,9 @@ export default function PharmacyOrders() {
 
   return (
     <div className="space-y-6">
+      {/* 0. Top Animated Pharmacy Dispensing & Orders Banner */}
+      <PharmacyOrdersAnimation />
+
       <div>
         <p className="text-sm text-gray-500">Pharmacy Management</p>
         <h1 className="text-3xl font-bold text-[#172D2A] mt-1">Orders</h1>
