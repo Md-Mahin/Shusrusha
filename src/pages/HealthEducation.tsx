@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import FirstAidMinimap from "../components/FirstAidMinimap";
 import VaccinationGuide from "../components/VaccinationGuide";
+import HealthEducationAnimation from "../components/HealthEducationAnimation";
 import {
   HeartPulse,
   Activity,
@@ -48,6 +49,9 @@ export default function HealthEducation() {
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto pb-12">
+      {/* 0. Top Animated Essential Health Education Banner */}
+      <HealthEducationAnimation />
+
       {/* ======================================================== */}
       {/* 1. HERO HEADER                                           */}
       {/* ======================================================== */}

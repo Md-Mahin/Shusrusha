@@ -14,6 +14,7 @@ import {
   Radio
 } from "lucide-react";
 import EmergencyMap, { DEMO_HOSPITALS, type HospitalInfo } from "../components/EmergencyMap";
+import EmergencyRadarAnimation from "../components/EmergencyRadarAnimation";
 
 export default function Emergency() {
   const [requested, setRequested] = useState(false);
@@ -34,6 +35,9 @@ export default function Emergency() {
 
   return (
     <div className="space-y-7">
+      {/* 0. Top Animated Emergency Radar Banner */}
+      <EmergencyRadarAnimation />
+
       {/* Page Title & Subtitle */}
       <div>
         <div className="flex items-center gap-2">

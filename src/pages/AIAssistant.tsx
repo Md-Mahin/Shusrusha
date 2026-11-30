@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import AIAssistantAnimation from "../components/AIAssistantAnimation";
 import {
   Bot,
   Send,
@@ -40,6 +41,8 @@ export default function AIAssistant() {
 
   return (
     <div className="space-y-7">
+      {/* 0. Top Animated AI Diagnostic Co-Pilot Banner */}
+      <AIAssistantAnimation />
 
       <div>
         <p className="text-sm text-gray-500">Smart Healthcare</p>

@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import MedicalRecordsAnimation from "../components/MedicalRecordsAnimation";
 import {
   FileText,
   Search,
@@ -77,6 +78,8 @@ export default function MedicalRecords() {
 
   return (
     <div className="space-y-7">
+      {/* 0. Top Animated Medical Records Locker Banner */}
+      <MedicalRecordsAnimation />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

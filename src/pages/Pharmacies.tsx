@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import PharmacyStockAnimation from "../components/PharmacyStockAnimation";
 import {
   Search,
   MapPin,
@@ -53,6 +54,8 @@ export default function Pharmacies() {
 
   return (
     <div className="space-y-7">
+      {/* 0. Top Animated Pharmacy Dispensary & Cold-Chain Banner */}
+      <PharmacyStockAnimation />
 
       <div>
         <p className="text-sm text-gray-500">Care Discovery</p>
