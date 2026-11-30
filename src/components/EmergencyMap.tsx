@@ -323,16 +323,17 @@ export default function EmergencyMap({
     });
     mapInstanceRef.current = map;
 
-    // Modern clean Carto Voyager tiles
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        maxZoom: 19,
-        subdomains: "abcd",
-      }
-    ).addTo(map);
+    // Authenticated CARTO Voyager Basemap Tiles
+    const cartoKey = import.meta.env.VITE_CARTO_API_KEY || "cb1_5im4_1_5662989d792199398b0ee498";
+    const cartoTileUrl =
+      import.meta.env.VITE_CARTO_TILE_URL ||
+      `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${cartoKey}`;
+
+    L.tileLayer(cartoTileUrl, {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      maxZoom: 19,
+    }).addTo(map);
 
     // 1. Add User SOS Location Marker
     const sosIcon = L.divIcon({

@@ -6,6 +6,16 @@ declare const __GIT_BRANCH__: string;
 declare const __BUILD_TIME__: string;
 declare const __DEPLOY_ENV__: string;
 
+interface ImportMetaEnv {
+  readonly VITE_CARTO_API_KEY?: string;
+  readonly VITE_CARTO_TILE_URL?: string;
+  readonly VITE_CARTO_VECTOR_STYLE_URL?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
+
 interface Window {
   __SHUSRUSHA_BUILD__?: {
     version: string;
