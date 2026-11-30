@@ -7,6 +7,7 @@ import {
   FileText,
   Bot,
   GraduationCap,
+  Star,
   Settings,
   LogOut
 } from "lucide-react";
@@ -19,6 +20,7 @@ const patientLinks = [
   { name: "Medical Records", path: "/patient/medical-records", icon: FileText },
   { name: "AI Assistant", path: "/patient/ai-assistant", icon: Bot },
   { name: "Health Education", path: "/patient/health-education", icon: GraduationCap },
+  { name: "Ratings & Reviews", path: "/patient/reviews", icon: Star },
 ];
 
 const pharmacyLinks = [

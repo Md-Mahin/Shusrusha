@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 
-type NotificationRole = "patient" | "pharmacy" | "supplier";
+type NotificationRole = "patient" | "pharmacy" | "supplier" | "doctor" | "ambulance";
 
 type NotificationItem = {
   id: string;
@@ -98,6 +98,58 @@ const roleNotifications: Record<NotificationRole, NotificationItem[]> = {
       time: "3h ago",
       unread: false,
       type: "alert",
+    },
+  ],
+  doctor: [
+    {
+      id: "doc-1",
+      title: "Emergency Triage Alert (Red)",
+      message: "New patient in ER: Acute retrosternal chest pain (ECG pending review).",
+      time: "3m ago",
+      unread: true,
+      type: "alert",
+    },
+    {
+      id: "doc-2",
+      title: "Lab Result Ready: Troponin I",
+      message: "Troponin I quantitative report ready for Mahin (Patient ID #PT-8841).",
+      time: "18m ago",
+      unread: true,
+      type: "info",
+    },
+    {
+      id: "doc-3",
+      title: "Cold-Chain Quality Verified",
+      message: "Incepta Insulin depot confirmed 3.4°C transport log for today's batch.",
+      time: "2h ago",
+      unread: false,
+      type: "success",
+    },
+  ],
+  ambulance: [
+    {
+      id: "amb-1",
+      title: "URGENT DISPATCH ALERT",
+      message: "Priority Code Red: Dhanmondi 27 -> DMCH. High oxygen support requested.",
+      time: "Just now",
+      unread: true,
+      type: "alert",
+    },
+    {
+      id: "amb-2",
+      title: "Patient 5-Star Feedback",
+      message: "Farhana rated 5/5: 'Driver reached in 8 minutes with working oxygen flowmeter.'",
+      time: "40m ago",
+      unread: true,
+      type: "success",
+    },
+    {
+      id: "amb-3",
+      title: "Oxygen Cylinder Check Reminder",
+      message: "Main cylinder pressure at 1200 PSI. Scheduled top-up due at depot.",
+      time: "3h ago",
+      unread: false,
+      type: "info",
     },
   ],
 };

@@ -6,6 +6,7 @@ import Pharmacies from "./pages/Pharmacies";
 import MedicalRecords from "./pages/MedicalRecords";
 import AIAssistant from "./pages/AIAssistant";
 import HealthEducation from "./pages/HealthEducation";
+import PatientReviews from "./pages/PatientReviews";
 import PharmacyDashboard from "./pages/PharmacyDashboard";
 import SettingsPage from "./pages/Settings";
 import SignedOut from "./pages/SignedOut";
@@ -20,10 +21,25 @@ import SupplierInventory from "./pages/SupplierInventory";
 import SupplierDemandAI from "./pages/SupplierDemandAI";
 import SupplierBatchTracker from "./pages/SupplierBatchTracker";
 
+// Doctor Portal
+import DoctorLayout from "./layouts/DoctorLayout";
+import DoctorDashboard from "./pages/DoctorDashboard";
+import DoctorAppointments from "./pages/DoctorAppointments";
+import DoctorPrescriptions from "./pages/DoctorPrescriptions";
+import DoctorReviews from "./pages/DoctorReviews";
+
+// Ambulance Portal
+import AmbulanceLayout from "./layouts/AmbulanceLayout";
+import AmbulanceDashboard from "./pages/AmbulanceDashboard";
+import AmbulanceTrips from "./pages/AmbulanceTrips";
+import AmbulanceEquipment from "./pages/AmbulanceEquipment";
+import AmbulanceReviews from "./pages/AmbulanceReviews";
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* 1. Patient Portal */}
         <Route element={<PatientLayout />}>
           <Route path="/patient" element={<PatientDashboard />} />
           <Route path="/patient/emergency" element={<Emergency />} />
@@ -31,8 +47,20 @@ function App() {
           <Route path="/patient/medical-records" element={<MedicalRecords />} />
           <Route path="/patient/ai-assistant" element={<AIAssistant />} />
           <Route path="/patient/health-education" element={<HealthEducation />} />
+          <Route path="/patient/reviews" element={<PatientReviews />} />
           <Route path="/patient/settings" element={<SettingsPage />} />
         </Route>
+
+        {/* 2. Doctor Portal */}
+        <Route path="/doctor" element={<DoctorLayout />}>
+          <Route index element={<DoctorDashboard />} />
+          <Route path="appointments" element={<DoctorAppointments />} />
+          <Route path="prescriptions" element={<DoctorPrescriptions />} />
+          <Route path="reviews" element={<DoctorReviews />} />
+          <Route path="settings" element={<SettingsPage accountType="Doctor" />} />
+        </Route>
+
+        {/* 3. Pharmacy Portal */}
         <Route path="/pharmacy" element={<PharmacyLayout />}>
           <Route index element={<PharmacyDashboard />} />
           <Route path="inventory" element={<MedicineInventory />} />
@@ -40,6 +68,8 @@ function App() {
           <Route path="orders" element={<PharmacyOrders />} />
           <Route path="settings" element={<SettingsPage accountType="Pharmacy" />} />
         </Route>
+
+        {/* 4. Supplier Portal */}
         <Route path="/supplier" element={<SupplierLayout />}>
           <Route index element={<SupplierDashboard />} />
           <Route path="requests" element={<SupplierRequests />} />
@@ -48,6 +78,16 @@ function App() {
           <Route path="batch-tracker" element={<SupplierBatchTracker />} />
           <Route path="settings" element={<SettingsPage accountType="Supplier" />} />
         </Route>
+
+        {/* 5. Ambulance Portal */}
+        <Route path="/ambulance" element={<AmbulanceLayout />}>
+          <Route index element={<AmbulanceDashboard />} />
+          <Route path="trips" element={<AmbulanceTrips />} />
+          <Route path="equipment" element={<AmbulanceEquipment />} />
+          <Route path="reviews" element={<AmbulanceReviews />} />
+          <Route path="settings" element={<SettingsPage accountType="Ambulance" />} />
+        </Route>
+
         <Route path="/signed-out" element={<SignedOut />} />
         <Route path="/" element={<Navigate to="/patient" replace />} />
         <Route path="*" element={<Navigate to="/patient" replace />} />

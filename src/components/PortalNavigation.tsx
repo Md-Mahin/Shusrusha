@@ -1,10 +1,12 @@
 import { NavLink } from "react-router-dom";
-import { Pill, Truck, UserRound } from "lucide-react";
+import { Pill, Truck, UserRound, Stethoscope, Ambulance } from "lucide-react";
 
 const portals = [
   { name: "Patient Portal", path: "/patient", icon: UserRound },
+  { name: "Doctor Portal", path: "/doctor", icon: Stethoscope },
   { name: "Pharmacy Portal", path: "/pharmacy", icon: Pill },
   { name: "Supplier Portal", path: "/supplier", icon: Truck },
+  { name: "Ambulance Portal", path: "/ambulance", icon: Ambulance },
 ];
 
 export default function PortalNavigation() {

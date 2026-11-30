@@ -5,8 +5,8 @@ import NotificationDropdown from "./NotificationDropdown";
 
 type TopbarProps = {
   accountName?: string;
-  accountType?: "Patient" | "Pharmacy" | "Supplier" | string;
-  role?: "patient" | "pharmacy" | "supplier";
+  accountType?: "Patient" | "Pharmacy" | "Supplier" | "Doctor" | "Ambulance" | string;
+  role?: "patient" | "pharmacy" | "supplier" | "doctor" | "ambulance";
   avatarInitials?: string;
   badge?: ReactNode;
   searchPlaceholder?: string;
