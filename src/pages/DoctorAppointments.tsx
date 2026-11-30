@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DoctorAppointmentsAnimation from "../components/DoctorAppointmentsAnimation";
 import {
   Search,
   PhoneCall
@@ -95,6 +96,9 @@ export default function DoctorAppointments() {
 
   return (
     <div className="space-y-6">
+      {/* 0. Top Animated Appointments & Triage Banner */}
+      <DoctorAppointmentsAnimation />
+
       {/* Header */}
       <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

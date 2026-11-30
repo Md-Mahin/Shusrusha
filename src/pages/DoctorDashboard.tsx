@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import DoctorClinicalAnimation from "../components/DoctorClinicalAnimation";
 import {
   Users,
   Activity,
@@ -85,6 +86,9 @@ export default function DoctorDashboard() {
 
   return (
     <div className="space-y-8">
+      {/* 0. Top Animated Clinical Diagnostics & Vitals Banner */}
+      <DoctorClinicalAnimation />
+
       {/* ---------------------------------------------------- */}
       {/* 1. WELCOME & CLINIC STATUS                           */}
       {/* ---------------------------------------------------- */}

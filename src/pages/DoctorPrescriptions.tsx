@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DoctorPrescriptionsAnimation from "../components/DoctorPrescriptionsAnimation";
 import {
   FileText,
   Plus,
@@ -75,6 +76,9 @@ export default function DoctorPrescriptions() {
 
   return (
     <div className="space-y-6">
+      {/* 0. Top Animated E-Prescriptions & Dispatch Banner */}
+      <DoctorPrescriptionsAnimation />
+
       {/* Header */}
       <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
