@@ -93,20 +93,31 @@ Patients cannot decipher dense laboratory reports (CBC, Lipid profiles, Radiolog
 Shusrusha functions as a 4-pillar unified ecosystem connecting the four critical endpoints of care:
 
 ```mermaid
-graph TD
-    subgraph "Shusrusha Core Platform (শুশ্রূষা)"
-        Core["Unified Medical Exchange Engine"]
+flowchart TD
+    subgraph CareTier ["Healthcare Facilities & Patients"]
+        direction LR
+        Patient["🧑‍⚕️ Patients<br/>& Families"]
+        Hospital["🏥 Hospitals<br/>& Clinics"]
     end
 
-    Patient["🧑‍⚕️ Patient / Family"] <-->|"Emergency SOS, Medicine Search, Lab Records"| Core
-    Hospital["🏥 Hospitals & Diagnostic Centers"] <-->|"Live ICU/Bed Vacancy, Specialist Availability"| Core
-    Pharmacy["💊 Neighborhood Pharmacies"] <-->|"Live Stock Broadcast, Restock Orders"| Core
-    Wholesaler["🏭 Pharmaceutical Wholesalers"] <-->|"Direct Restock Dispatch, Demand Analytics"| Core
-    AI["🤖 Gemini Clinical & Logistics AI"] -.->|"Report Summaries, Triage, Demand Forecasting"| Core
+    Core["🩺 Shusrusha Unified Core Engine (শুশ্রূষা)<br/>Central Medical & Supply Exchange Platform"]
+
+    subgraph SupplyTier ["Supply Chain & AI Diagnostics"]
+        direction LR
+        Pharmacy["💊 Retail<br/>Pharmacies"]
+        Wholesaler["🏭 Medicine<br/>Distributors"]
+        AI["🤖 Gemini<br/>Clinical AI"]
+    end
+
+    Patient <-->|"SOS & Search"| Core
+    Hospital <-->|"Live Beds & ICU"| Core
+    Core <-->|"Live Stock & Restock"| Pharmacy
+    Core <-->|"Wholesale Restock"| Wholesaler
+    AI -.->|"Report OCR & Triage"| Core
 
     classDef coreStyle fill:#087F68,stroke:#044D3F,stroke-width:2px,color:#fff;
-    classDef nodeStyle fill:#F5FAF8,stroke:#087F68,stroke-width:1px,color:#172D2A;
-    classDef aiStyle fill:#3178C6,stroke:#1A237E,stroke-width:1px,color:#fff;
+    classDef nodeStyle fill:#F5FAF8,stroke:#087F68,stroke-width:1.5px,color:#172D2A;
+    classDef aiStyle fill:#1A237E,stroke:#087F68,stroke-width:1.5px,color:#fff;
 
     class Core coreStyle;
     class Patient,Hospital,Pharmacy,Wholesaler nodeStyle;
@@ -192,21 +203,21 @@ sequenceDiagram
 ```mermaid
 flowchart TD
     subgraph Input ["Data Sources"]
-        Doc["Scanned Lab Reports\n(PDF / Image)"]
-        History["Inventory & Sales Velocity\n(Halkhata Logs)"]
-        Symptom["Patient Natural Language Query\n(Bangla / English)"]
+        Doc["Scanned Lab Reports<br/>(PDF / Image)"]
+        History["Inventory Velocity<br/>(Sales Logs)"]
+        Symptom["Patient Query<br/>(Bangla / English)"]
     end
 
     subgraph Intelligence ["Shusrusha AI Pipeline"]
-        OCR["Multimodal Vision Extraction\n(Gemini 2.5 Flash Vision)"]
-        TriageEngine["Clinical Safety & Guardrail Engine\n(WHO / DGDA Guidelines)"]
-        ForecastingEngine["Time-Series Demand Predictor\n(Prophet / Seasonal ARIMA)"]
+        OCR["Multimodal Vision OCR<br/>(Gemini 2.5 Flash)"]
+        TriageEngine["Clinical Safety Rules<br/>(WHO / DGDA Guardrails)"]
+        ForecastingEngine["Demand Predictor<br/>(Time-Series Model)"]
     end
 
     subgraph Output ["Value Delivered"]
-        ReportSum["Simplified Report Summary\n(Bangla & Plain English)"]
-        Alert["Stockout & Expiry Warning\nto Wholesalers"]
-        DoctorSummary["Structured Clinical Briefing\nfor Doctors"]
+        ReportSum["Simplified Report<br/>(Bangla & English)"]
+        Alert["Stockout & Expiry Alert<br/>(To Wholesalers)"]
+        DoctorSummary["Doctor Briefing<br/>(Pre-Arrival ER Summary)"]
     end
 
     Doc --> OCR --> TriageEngine --> ReportSum
@@ -326,30 +337,30 @@ Shusrusha directly advances three specific United Nations Sustainable Developmen
 flowchart TD
     subgraph P1 ["Phase 1: Prototype & Discovery"]
         direction TB
-        P1_A["UI/UX Architecture: Interactive Web Portals"]
-        P1_B["Care Ecosystem Mapping: Patient & Pharmacy Flow"]
+        P1_A["UI/UX Architecture<br/>Interactive Web Portals"]
+        P1_B["Care Ecosystem Mapping<br/>Patient & Pharmacy Flow"]
         P1_A --> P1_B
     end
 
-    subgraph P2 ["Phase 2: Core Engine & Clinical AI"]
+    subgraph P2 ["Phase 2: Core Engine & AI"]
         direction TB
-        P2_A["Real-Time PostgreSQL Database & Telemetry"]
-        P2_B["Gemini Multimodal Lab Report OCR Pipeline"]
-        P2_C["Automated Wholesale Restocking Engine"]
+        P2_A["Real-Time PostgreSQL<br/>Database & Telemetry"]
+        P2_B["Gemini Multimodal<br/>Report OCR Pipeline"]
+        P2_C["Automated Wholesale<br/>Restocking Engine"]
         P2_A --> P2_B --> P2_C
     end
 
-    subgraph P3 ["Phase 3: Field Pilot & Deployment"]
+    subgraph P3 ["Phase 3: Field Pilot & Deploy"]
         direction TB
-        P3_A["High-Density Pharmacy & Clinic Pilot"]
-        P3_B["Real-Time Bed & Ambulance Synchronization"]
+        P3_A["High-Density Pilot<br/>Pharmacies & Clinics"]
+        P3_B["Real-Time Sync<br/>Beds & Ambulances"]
         P3_A --> P3_B
     end
 
     subgraph P4 ["Phase 4: Nationwide Scale"]
         direction TB
-        P4_A["Low-Bandwidth Reach: SMS & USSD Fallback"]
-        P4_B["Divisional Rollout Across Bangladesh"]
+        P4_A["Low-Bandwidth Reach<br/>SMS & USSD Fallback"]
+        P4_B["Divisional Expansion<br/>Across Bangladesh"]
         P4_A --> P4_B
     end
 
@@ -360,14 +371,37 @@ flowchart TD
 ```
 
 <div align="center">
-
-| Phase | Milestone Focus | Core Deliverables |
-| :--- | :--- | :--- |
-| **Phase 1** | **Prototype & Discovery** | Interactive 4-portal frontend, user journeys, and problem-solution fit validation. |
-| **Phase 2** | **Core Engine & Clinical AI** | Real-time database, Gemini multimodal OCR extraction, and B2B restock engine. |
-| **Phase 3** | **Field Pilot & Deployment** | Urban pharmacy cluster pilot and real-time hospital bed/ICU synchronization. |
-| **Phase 4** | **Nationwide Scale** | Offline USSD/SMS fallback for rural reach and nationwide divisional expansion. |
-
+<table width="100%">
+<thead>
+<tr>
+<th style="white-space: nowrap; width: 14%;">Phase</th>
+<th style="white-space: nowrap; width: 28%;">Milestone Focus</th>
+<th>Core Deliverables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap;"><b>Phase&nbsp;1</b></td>
+<td><b>Prototype & Discovery</b></td>
+<td>Interactive 4-portal frontend, user journeys, and problem-solution fit validation.</td>
+</tr>
+<tr>
+<td style="white-space: nowrap;"><b>Phase&nbsp;2</b></td>
+<td><b>Core Engine & Clinical AI</b></td>
+<td>Real-time database, Gemini multimodal OCR extraction, and B2B restock engine.</td>
+</tr>
+<tr>
+<td style="white-space: nowrap;"><b>Phase&nbsp;3</b></td>
+<td><b>Field Pilot & Deployment</b></td>
+<td>Urban pharmacy cluster pilot and real-time hospital bed/ICU synchronization.</td>
+</tr>
+<tr>
+<td style="white-space: nowrap;"><b>Phase&nbsp;4</b></td>
+<td><b>Nationwide Scale</b></td>
+<td>Offline USSD/SMS fallback for rural reach and nationwide divisional expansion.</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 <details>
