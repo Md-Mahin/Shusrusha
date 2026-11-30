@@ -130,7 +130,9 @@ export default function HealthEducation() {
       {/* 2.5. ANIMATED FIRST AID MINIMAP                         */}
       {/* ======================================================== */}
       {(selectedCategory === "all" || selectedCategory === "emergency") && (
-        <FirstAidMinimap />
+        <div className="pt-2 sm:pt-4">
+          <FirstAidMinimap />
+        </div>
       )}
 
       {/* ======================================================== */}

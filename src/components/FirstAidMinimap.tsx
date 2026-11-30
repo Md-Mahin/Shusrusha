@@ -13,7 +13,9 @@ import {
   Eye,
   Crosshair,
   PackageCheck,
-  Stethoscope
+  Stethoscope,
+  Lock,
+  Unlock
 } from "lucide-react";
 
 export interface FirstAidHotspot {
@@ -283,13 +285,29 @@ export const FIRST_AID_HOTSPOTS: FirstAidHotspot[] = [
 ];
 
 export default function FirstAidMinimap() {
-  const [activeHotspotId, setActiveHotspotId] = useState<string>("cpr-compressions");
+  const [lockedHotspotId, setLockedHotspotId] = useState<string | null>(null);
   const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null);
+  const [activeHotspotId, setActiveHotspotId] = useState<string>("cpr-compressions");
   const [filterCategory, setFilterCategory] = useState<"all" | "cpr" | "bandaging" | "transport" | "supplies">("all");
 
+  const toggleLock = (spotId: string) => {
+    if (lockedHotspotId === spotId) {
+      setLockedHotspotId(null);
+    } else {
+      setLockedHotspotId(spotId);
+      setActiveHotspotId(spotId);
+    }
+  };
+
   const activeSpot =
-    FIRST_AID_HOTSPOTS.find((h) => h.id === (hoveredHotspotId || activeHotspotId)) ||
-    FIRST_AID_HOTSPOTS[7]; // Default to CPR
+    FIRST_AID_HOTSPOTS.find((h) => {
+      if (lockedHotspotId) {
+        return h.id === lockedHotspotId;
+      }
+      return h.id === (hoveredHotspotId || activeHotspotId);
+    }) || FIRST_AID_HOTSPOTS[7]; // Default to CPR
+
+  const isLocked = !!lockedHotspotId;
 
   return (
     <section className="bg-white border border-[#E7EFEB] rounded-3xl p-5 sm:p-7 shadow-xs space-y-6 relative overflow-hidden">
@@ -316,7 +334,7 @@ export default function FirstAidMinimap() {
             First Aid Emergency Response Minimap
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">
-            Hover or tap any rescue scenario or medical supply below to view instant, illustrated step-by-step first aid protocols and critical precautions.
+            Hover to preview or click any pin to lock into illustrated step-by-step first aid protocols and critical precautions.
           </p>
         </div>
 
@@ -355,108 +373,160 @@ export default function FirstAidMinimap() {
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Interactive Map Visual Stage (Left 7 Cols) */}
         <div
-          className="lg:col-span-7 bg-white rounded-2xl border border-gray-200 shadow-inner overflow-hidden relative group select-none"
-          style={{ minHeight: "440px" }}
+          className="lg:col-span-7 bg-white rounded-2xl border border-gray-200 shadow-inner overflow-hidden relative group select-none flex flex-col"
         >
-          {/* Status Overlay Banner */}
-          <div className="absolute top-3 left-3 z-20 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-200/80 shadow-xs text-xs font-semibold text-gray-700 pointer-events-none">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Interactive Guide</span>
-            <span className="text-gray-300">|</span>
-            <span className="text-[#087F68]">13 Live Scenarios</span>
-          </div>
-
-          <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-xl text-[11px] font-semibold text-white pointer-events-none">
-            <Eye size={12} />
-            <span>Hover to inspect</span>
-          </div>
-
-          {/* Minimap Illustration Image */}
-          <div className="w-full relative aspect-square max-h-[580px] mx-auto flex items-center justify-center p-2 sm:p-4">
-            <img
-              src={firstAidMinimapImg}
-              alt="First Aid Emergency Minimap Illustration"
-              className="w-full h-full object-contain pointer-events-none transition duration-500"
-            />
-
-            {/* Hotspot Pins Overlay */}
-            {FIRST_AID_HOTSPOTS.map((spot) => {
-              const isFilteredIn = filterCategory === "all" || spot.category === filterCategory;
-              const isActive = activeHotspotId === spot.id;
-              const isHovered = hoveredHotspotId === spot.id;
-              const isHighlighted = isHovered || (isActive && !hoveredHotspotId);
-
-              // Distinct category styles
-              let pinBg = "bg-rose-500 text-white";
-              let ringColor = "border-rose-400";
-              if (spot.category === "bandaging") {
-                pinBg = "bg-[#087F68] text-white";
-                ringColor = "border-emerald-400";
-              } else if (spot.category === "transport") {
-                pinBg = "bg-blue-600 text-white";
-                ringColor = "border-blue-400";
-              } else if (spot.category === "supplies") {
-                pinBg = "bg-amber-500 text-white";
-                ringColor = "border-amber-400";
-              }
-
-              return (
-                <div
-                  key={spot.id}
-                  style={{
-                    left: `${spot.x}%`,
-                    top: `${spot.y}%`,
-                    transform: "translate(-50%, -50%)"
-                  }}
-                  className={`absolute z-30 transition-all duration-300 cursor-pointer ${
-                    isFilteredIn ? "opacity-100 scale-100" : "opacity-25 scale-75 pointer-events-none"
-                  }`}
-                  onMouseEnter={() => setHoveredHotspotId(spot.id)}
-                  onMouseLeave={() => setHoveredHotspotId(null)}
-                  onClick={() => setActiveHotspotId(spot.id)}
+          {/* Top Bar inside Map Stage - dedicated bar above photo to prevent any clipping */}
+          <div className="bg-gray-50/95 border-b border-gray-200 px-4 py-2.5 flex items-center justify-between text-xs relative z-20">
+            <div className="flex items-center gap-2 font-semibold text-gray-700">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Interactive Guide</span>
+              <span className="text-gray-300">|</span>
+              <span className="text-[#087F68] font-bold">13 Scenarios</span>
+            </div>
+            <div>
+              {lockedHotspotId ? (
+                <button
+                  type="button"
+                  onClick={() => setLockedHotspotId(null)}
+                  className="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
+                  title="Click to unlock guide"
                 >
-                  {/* Outer Pulsing Radar Ring */}
-                  {isHighlighted && (
-                    <motion.div
-                      initial={{ scale: 0.8, opacity: 0.8 }}
-                      animate={{ scale: 2.2, opacity: 0 }}
-                      transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
-                      className={`absolute -inset-1 rounded-full border-[1.5px] ${ringColor} pointer-events-none`}
-                    />
-                  )}
+                  <Lock size={12} className="text-amber-700" />
+                  <span>Locked: #{activeSpot.num} (Click to unlock)</span>
+                </button>
+              ) : (
+                <span className="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-600 text-[11px] font-semibold flex items-center gap-1.5 shadow-2xs">
+                  <Eye size={12} className="text-gray-400" />
+                  <span>Hover to preview • Click pin to lock</span>
+                </span>
+              )}
+            </div>
+          </div>
 
-                  {/* Hotspot Button (Sleek Compact Size) */}
-                  <motion.div
-                    whileHover={{ scale: 1.25 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-[11px] shadow-sm border-[1.5px] border-white transition-all duration-200 ${pinBg} ${
-                      isHighlighted ? "ring-2 ring-[#087F68] ring-offset-1 scale-115 shadow-md" : "hover:brightness-110"
+          {/* Minimap Illustration Image Stage - Padded down with generous headroom */}
+          <div className="w-full relative flex items-center justify-center p-4 sm:p-6 pt-6 sm:pt-8 pb-4">
+            <div className="relative w-full aspect-square max-w-[540px] max-h-[540px]">
+              <img
+                src={firstAidMinimapImg}
+                alt="First Aid Emergency Minimap Illustration"
+                className="w-full h-full object-contain pointer-events-none transition duration-500"
+              />
+
+              {/* Hotspot Pins Overlay */}
+              {FIRST_AID_HOTSPOTS.map((spot) => {
+                const isFilteredIn = filterCategory === "all" || spot.category === filterCategory;
+                const isSpotLocked = lockedHotspotId === spot.id;
+                const isSpotActive = activeSpot.id === spot.id;
+                const isSpotHovered = hoveredHotspotId === spot.id;
+                const isHighlighted = isSpotLocked || isSpotActive || isSpotHovered;
+
+                // Distinct category styles
+                let pinBg = "bg-rose-500 text-white";
+                let ringColor = "border-rose-400";
+                if (spot.category === "bandaging") {
+                  pinBg = "bg-[#087F68] text-white";
+                  ringColor = "border-emerald-400";
+                } else if (spot.category === "transport") {
+                  pinBg = "bg-blue-600 text-white";
+                  ringColor = "border-blue-400";
+                } else if (spot.category === "supplies") {
+                  pinBg = "bg-amber-500 text-white";
+                  ringColor = "border-amber-400";
+                }
+
+                return (
+                  <div
+                    key={spot.id}
+                    style={{
+                      left: `${spot.x}%`,
+                      top: `${spot.y}%`,
+                      transform: "translate(-50%, -50%)"
+                    }}
+                    className={`absolute z-30 transition-all duration-300 cursor-pointer ${
+                      isFilteredIn ? "opacity-100 scale-100" : "opacity-25 scale-75 pointer-events-none"
                     }`}
+                    onMouseEnter={() => setHoveredHotspotId(spot.id)}
+                    onMouseLeave={() => setHoveredHotspotId(null)}
+                    onClick={() => toggleLock(spot.id)}
+                    title={
+                      isSpotLocked
+                        ? `Scenario #${spot.num}: ${spot.title} (Locked - click to unlock)`
+                        : `Scenario #${spot.num}: ${spot.title} (Click to lock)`
+                    }
                   >
-                    {spot.num}
-                  </motion.div>
+                    {/* Outer Pulsing Radar Ring */}
+                    {isHighlighted && (
+                      <motion.div
+                        initial={{ scale: 0.8, opacity: 0.8 }}
+                        animate={{ scale: 2.2, opacity: 0 }}
+                        transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+                        className={`absolute -inset-1 rounded-full border-[1.5px] ${
+                          isSpotLocked ? "border-amber-400" : ringColor
+                        } pointer-events-none`}
+                      />
+                    )}
 
-                  {/* Micro hover pill label (appears on desktop hover) */}
-                  {isHighlighted && (
+                    {/* Hotspot Button (Sleek Compact Size with Lock indicator) */}
                     <motion.div
-                      initial={{ opacity: 0, y: 4, scale: 0.9 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.9 }}
-                      className="absolute left-1/2 -translate-x-1/2 -top-7 whitespace-nowrap px-2 py-0.5 rounded-lg bg-gray-900/90 backdrop-blur-xs text-white text-[10px] font-bold shadow-lg pointer-events-none hidden sm:flex items-center gap-1 z-40"
+                      whileHover={{ scale: 1.25 }}
+                      whileTap={{ scale: 0.92 }}
+                      className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-[11px] shadow-sm border-[1.5px] border-white transition-all duration-200 relative ${pinBg} ${
+                        isSpotLocked
+                          ? "ring-3 ring-amber-400 ring-offset-2 scale-125 shadow-lg brightness-110"
+                          : isHighlighted
+                          ? "ring-2 ring-[#087F68] ring-offset-1 scale-115 shadow-md"
+                          : "hover:brightness-110"
+                      }`}
                     >
-                      <span>{spot.title}</span>
+                      {spot.num}
+                      {isSpotLocked && (
+                        <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-sm">
+                          <Lock size={8} />
+                        </span>
+                      )}
                     </motion.div>
-                  )}
-                </div>
-              );
-            })}
+
+                    {/* Micro hover pill label (appears on desktop hover or when locked) */}
+                    {(isSpotHovered || isSpotLocked) && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 4, scale: 0.9 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.9 }}
+                        className={`absolute left-1/2 -translate-x-1/2 -top-7 whitespace-nowrap px-2 py-0.5 rounded-lg text-[10px] font-bold shadow-lg pointer-events-none hidden sm:flex items-center gap-1 z-40 ${
+                          isSpotLocked
+                            ? "bg-amber-600 text-white"
+                            : "bg-gray-900/90 backdrop-blur-xs text-white"
+                        }`}
+                      >
+                        {isSpotLocked && <Lock size={9} />}
+                        <span>{spot.title}</span>
+                        {isSpotLocked && <span className="text-[9px] opacity-80">(Locked)</span>}
+                      </motion.div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {/* Quick hint footer bar inside map */}
-          <div className="bg-gray-50 border-t border-gray-200 px-4 py-2.5 flex items-center justify-between text-xs text-gray-500">
+          <div className="bg-gray-50 border-t border-gray-200 px-4 py-2.5 flex items-center justify-between text-xs text-gray-500 mt-auto">
             <div className="flex items-center gap-2">
-              <Sparkles size={14} className="text-[#087F68]" />
-              <span className="font-medium">Click any pin to lock inspection</span>
+              {lockedHotspotId ? (
+                <button
+                  type="button"
+                  onClick={() => setLockedHotspotId(null)}
+                  className="flex items-center gap-1.5 text-amber-700 hover:text-amber-800 font-bold transition cursor-pointer"
+                >
+                  <Lock size={13} className="text-amber-600" />
+                  <span>Click pin #{activeSpot.num} or here to unlock</span>
+                </button>
+              ) : (
+                <div className="flex items-center gap-1.5 text-gray-600 font-medium">
+                  <Sparkles size={14} className="text-[#087F68]" />
+                  <span>Click any pin to lock inspection</span>
+                </div>
+              )}
             </div>
             <div className="flex items-center gap-3 text-[11px] font-semibold">
               <span className="flex items-center gap-1 text-rose-600">
@@ -485,19 +555,51 @@ export default function FirstAidMinimap() {
               transition={{ duration: 0.2 }}
               className="space-y-4"
             >
-              {/* Top Meta Pill */}
+              {/* Top Meta Pill & Lock Toggle */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-xl bg-[#087F68] text-white flex items-center justify-center font-black text-xs shadow-xs">
+                  <span
+                    className={`w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shadow-xs text-white ${
+                      isLocked ? "bg-amber-600" : "bg-[#087F68]"
+                    }`}
+                  >
                     {activeSpot.num}
                   </span>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#087F68]">
                     {activeSpot.categoryLabel}
                   </span>
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-[#D5EAE2] text-gray-700 shadow-2xs">
-                  {activeSpot.tag}
-                </span>
+
+                <div className="flex items-center gap-2">
+                  {/* Lock/Unlock Toggle Button */}
+                  <button
+                    type="button"
+                    onClick={() => toggleLock(activeSpot.id)}
+                    className={`px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-2xs ${
+                      isLocked
+                        ? "bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900"
+                        : "bg-white hover:bg-emerald-50 border border-gray-200 text-gray-600 hover:text-[#087F68]"
+                    }`}
+                    title={isLocked ? "Click to unlock" : "Click to lock this scenario"}
+                  >
+                    {isLocked ? (
+                      <>
+                        <Lock size={12} className="text-amber-700" />
+                        <span>Locked</span>
+                        <Unlock size={11} className="text-amber-600 opacity-60 ml-0.5" />
+                      </>
+                    ) : (
+                      <>
+                        <Unlock size={12} className="text-gray-400" />
+                        <span>Lock</span>
+                      </>
+                    )}
+                  </button>
+
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-[#D5EAE2] text-gray-700 shadow-2xs">
+                    {activeSpot.tag}
+                  </span>
+                </div>
               </div>
 
               {/* Title & Intro */}
@@ -545,9 +647,22 @@ export default function FirstAidMinimap() {
 
           {/* Action Footer */}
           <div className="pt-3 border-t border-[#D5EAE2] flex items-center justify-between gap-3">
-            <div className="text-[11px] text-gray-400 flex items-center gap-1">
-              <Info size={12} />
-              <span>Select any scenario</span>
+            <div className="text-[11px] text-gray-500 flex items-center gap-1.5">
+              {isLocked ? (
+                <button
+                  type="button"
+                  onClick={() => setLockedHotspotId(null)}
+                  className="text-amber-700 font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                >
+                  <Unlock size={12} />
+                  <span>Click to unlock view</span>
+                </button>
+              ) : (
+                <span className="flex items-center gap-1 text-gray-400">
+                  <Info size={12} />
+                  <span>Click pin to lock view</span>
+                </span>
+              )}
             </div>
 
             <a
