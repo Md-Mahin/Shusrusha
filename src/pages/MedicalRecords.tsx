@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import MedicalRecordsAnimation from "../components/MedicalRecordsAnimation";
 import {
   FileText,
@@ -8,8 +9,10 @@ import {
   Download,
   CalendarDays,
   FileImage,
-  FilePlus2
+  FilePlus2,
+  Bell
 } from "lucide-react";
+import { addUploadedPrescription } from "../utils/mockReminders";
 
 const initialRecords = [
   {
@@ -62,17 +65,19 @@ export default function MedicalRecords() {
 
     if (!file) return;
 
+    const isRx = file.name.toLowerCase().includes("rx") || file.name.toLowerCase().includes("presc");
     const newRecord = {
       id: Date.now(),
       name: file.name,
-      category: "New Upload",
+      category: isRx ? "Prescription" : "New Upload",
       date: new Date().toLocaleDateString(),
-      doctor: "Not specified",
+      doctor: "Dr. Sarah Ahmed",
       type: file.name.split(".").pop()?.toUpperCase() || "FILE"
     };
 
     setRecords((previous) => [newRecord, ...previous]);
-    setMessage(`${file.name} added to this demo record list.`);
+    addUploadedPrescription(file, "Dr. Sarah Ahmed, MBBS");
+    setMessage(`${file.name} uploaded and added to your Medical Records & Medication Reminders.`);
     event.target.value = "";
   }
 
@@ -92,16 +97,26 @@ export default function MedicalRecords() {
           </p>
         </div>
 
-        <label className="flex items-center justify-center gap-2 bg-[#087F68] text-white px-5 py-3 rounded-xl text-sm font-semibold cursor-pointer hover:bg-[#066b58]">
-          <Upload size={18} />
-          Upload Report
-          <input
-            type="file"
-            accept=".pdf,.jpg,.jpeg,.png"
-            onChange={handleUpload}
-            className="hidden"
-          />
-        </label>
+        <div className="flex items-center gap-3">
+          <Link
+            to="/patient/reminders"
+            className="flex items-center justify-center gap-2 bg-white border border-[#E7EFEB] text-[#087F68] px-4 py-3 rounded-xl text-sm font-semibold hover:bg-[#F5FAF8] transition"
+          >
+            <Bell size={18} />
+            View Reminders
+          </Link>
+
+          <label className="flex items-center justify-center gap-2 bg-[#087F68] text-white px-5 py-3 rounded-xl text-sm font-semibold cursor-pointer hover:bg-[#066b58]">
+            <Upload size={18} />
+            Upload Report
+            <input
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              onChange={handleUpload}
+              className="hidden"
+            />
+          </label>
+        </div>
       </div>
 
       {message && (

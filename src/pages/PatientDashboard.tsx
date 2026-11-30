@@ -213,15 +213,24 @@ export default function PatientDashboard() {
             </Link>
           </div>
 
-          <div className="mt-6 p-4 rounded-xl bg-[#F5FAF8]">
-            <div className="flex items-center gap-2 text-[#087F68]">
-              <Clock size={17} />
-              <span className="text-sm font-semibold">Health reminder</span>
+          <Link
+            to="/patient/reminders"
+            className="block mt-6 p-4 rounded-xl bg-[#F5FAF8] border border-[#E7EFEB] hover:border-[#087F68]/50 transition group cursor-pointer"
+          >
+            <div className="flex items-center justify-between text-[#087F68]">
+              <div className="flex items-center gap-2">
+                <Clock size={17} />
+                <span className="text-sm font-bold">Health Reminders</span>
+              </div>
+              <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
             </div>
-            <p className="text-xs text-gray-500 mt-2 leading-relaxed">
-              Your sample reminder: Check your medication schedule.
+            <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+              Next: Napa Extend at 2:00 PM · Dr. Appt Dec 5 · Vaccine Dec 18.
             </p>
-          </div>
+            <span className="inline-block mt-2 text-[11px] font-bold text-[#087F68] group-hover:underline">
+              View All Reminders &rarr;
+            </span>
+          </Link>
         </div>
 
       </section>
