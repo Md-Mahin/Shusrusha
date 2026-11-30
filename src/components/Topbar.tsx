@@ -1,5 +1,6 @@
 
-import { Bell, Search, ChevronDown } from "lucide-react";
+import { Search, ChevronDown } from "lucide-react";
+import NotificationDropdown from "./NotificationDropdown";
 
 type TopbarProps = {
   accountName?: string;
@@ -19,10 +20,7 @@ export default function Topbar({ accountName = "Mahin", accountType = "Patient" 
       </div>
 
       <div className="flex items-center gap-5">
-        <button className="relative text-gray-500">
-          <Bell size={21} />
-          <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full" />
-        </button>
+        <NotificationDropdown role="patient" />
 
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-[#DFF5EE] flex items-center justify-center text-[#087F68] font-bold">

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
+import NotificationDropdown from "../components/NotificationDropdown";
 import logo from "../assets/Logo.jpg";
 
 const supplierLinks = [
@@ -119,6 +120,7 @@ export default function SupplierLayout() {
             <span className="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200">
               DGDA License: #WH-8842
             </span>
+            <NotificationDropdown role="supplier" />
             <div
               aria-label="HealthCare Distributors"
               className="w-10 h-10 rounded-full bg-[#E5F5EF] text-[#087F68] flex items-center justify-center font-bold text-sm shadow-sm"

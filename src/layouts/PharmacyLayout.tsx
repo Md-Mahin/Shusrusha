@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
+import NotificationDropdown from "../components/NotificationDropdown";
 import logo from "../assets/Logo.jpg";
 
 const links = [
@@ -88,11 +89,14 @@ export default function PharmacyLayout() {
             <p className="font-semibold text-[#172D2A]">MediCare Pharmacy</p>
             <p className="text-xs text-gray-400">Pharmacy workspace · Demo</p>
           </div>
-          <div
-            aria-label="MediCare Pharmacy"
-            className="w-10 h-10 rounded-full bg-[#E5F5EF] text-[#087F68] flex items-center justify-center font-bold"
-          >
-            MP
+          <div className="flex items-center gap-3.5">
+            <NotificationDropdown role="pharmacy" />
+            <div
+              aria-label="MediCare Pharmacy"
+              className="w-10 h-10 rounded-full bg-[#E5F5EF] text-[#087F68] flex items-center justify-center font-bold"
+            >
+              MP
+            </div>
           </div>
         </header>
 
