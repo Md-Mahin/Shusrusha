@@ -11,6 +11,7 @@ import {
   Store
 } from "lucide-react";
 import logo from "../assets/Logo.jpg";
+import DeployVersionBadge from "./DeployVersionBadge";
 
 const patientLinks = [
   { name: "Dashboard", path: "/patient", icon: LayoutDashboard },
@@ -101,6 +102,8 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
           <LogOut size={18} />
           <span>Logout</span>
         </button>
+
+        <DeployVersionBadge />
       </div>
     </aside>
   );

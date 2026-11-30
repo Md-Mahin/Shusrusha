@@ -13,6 +13,7 @@ import {
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
 import NotificationDropdown from "../components/NotificationDropdown";
+import DeployVersionBadge from "../components/DeployVersionBadge";
 import logo from "../assets/Logo.jpg";
 
 const supplierLinks = [
@@ -101,6 +102,7 @@ export default function SupplierLayout() {
             <LogOut size={18} />
             <span>Logout</span>
           </button>
+          <DeployVersionBadge />
         </div>
       </aside>
 
