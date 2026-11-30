@@ -38,7 +38,7 @@
 - [🛠️ Tech Stack & Round 1 Compliance](#tech-stack)
 - [🗺️ Future Implementations & Roadmap](#future-roadmap)
 - [👥 Team Onuronon](#team-onuronon)
-- [📜 Competition Compliance & Declarations](#competition-compliance)
+- [📜 Open Source License & AI Tools Disclosure](#competition-compliance)
 
 ---
 
@@ -464,12 +464,48 @@ Formed by undergraduate computer science innovators from the **Bangladesh Univer
 ---
 
 <a id="competition-compliance"></a>
-## 📜 Competition Compliance & Declarations
+## 📜 Open Source License & AI Tools Disclosure
 
-- **Competition:** Aethermind 2026 National Innovation Challenge
-- **Organized by:** BRAC University Computer Club (BUCC)
-- **AI Tooling Acknowledgement (Rule 7.2):** This project utilizes assisted code scaffolding and visual planning. All domain logic, product architecture, system design, and implementation remain the original intellectual work of Team Onuronon.
-- **Licensing (Rule 7.1):** 100% open-source under the [MIT License](LICENSE).
+In strict compliance with **Section 7.1 (Code Ownership & Open Source)** and **Section 7.2 (Rules for Using AI and Outside Tools)** of the **Aethermind 2026 National Innovation Challenge Official Rulebook**:
+
+### 📄 Open Source License (Rule 7.1)
+This project is 100% open-source and licensed under the permissive **[MIT License](LICENSE)**.
+
+### 🤖 AI Tools & Outside Assistant Disclosure (Rule 7.2)
+In accordance with Rule 7.2, Team Onuronon transparently discloses all AI tools and APIs utilized across development:
+
+<div align="center">
+<table width="100%">
+<thead>
+<tr>
+<th style="white-space: nowrap; width: 22%;">AI Tool / Model</th>
+<th style="white-space: nowrap; width: 28%;">Role in Development</th>
+<th>Human Contribution & Ownership</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap;"><b>Google Antigravity</b></td>
+<td>Architectural planning, codebase scaffolding, workflow automation, and documentation structuring.</td>
+<td>System design, database architecture, and Bangladesh healthcare domain modeling authored by Team Onuronon.</td>
+</tr>
+<tr>
+<td style="white-space: nowrap;"><b>Anthropic Claude</b></td>
+<td>Frontend component prototyping, Tailwind CSS UI styling refinements, and state logic debugging.</td>
+<td>User journey mapping, clinical safety guardrails, and B2B pricing model defined by Team Onuronon.</td>
+</tr>
+<tr>
+<td style="white-space: nowrap;"><b>Google Gemini API</b><br/><small>(Planned Round 3)</small></td>
+<td>Multimodal laboratory report OCR extraction and plain-language patient summaries.</td>
+<td>Custom clinical guardrails, DGDA batch verification, and hospital-facing briefing pipelines.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+> [!NOTE]
+> **Declaration of Intellectual Integrity & Fair Play:**
+> All healthcare problem definitions, Bangladesh-specific logistics mechanics (Mitford wholesale workflows, seasonal Dengue forecasting, and emergency bed allocation), and business models are the original work of **Team Onuronon**. AI technologies were employed strictly as assistive productivity tools for code scaffolding and styling, in full compliance with Aethermind 2026 competition guidelines.
 
 <br/>
 
