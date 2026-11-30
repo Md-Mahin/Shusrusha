@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
+import FirstAidMinimap from "../components/FirstAidMinimap";
 import {
   HeartPulse,
   Activity,
@@ -129,6 +130,13 @@ export default function HealthEducation() {
           ))}
         </div>
       </div>
+
+      {/* ======================================================== */}
+      {/* 2.5. ANIMATED FIRST AID MINIMAP                         */}
+      {/* ======================================================== */}
+      {(selectedCategory === "all" || selectedCategory === "emergency") && (
+        <FirstAidMinimap />
+      )}
 
       {/* ======================================================== */}
       {/* 3. INTERACTIVE HERO: CPR METRONOME & AED SIMULATOR        */}
