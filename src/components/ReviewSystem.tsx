@@ -91,9 +91,48 @@ export default function ReviewSystem({
 
   const selectedEntity = REVIEWABLE_ENTITIES.find((e) => e.id === targetId) || REVIEWABLE_ENTITIES[0];
 
-  const filteredReviews = reviews.filter((r) => {
+  // Scope reviews strictly according to user privacy and role policy:
+  // 1. One patient can only see reviews given by them (Mahin).
+  // 2. Doctors can only see reviews of suppliers, pharmacy they have given, OR the reviews that their own patient gave them.
+  const roleScopedReviews = reviews.filter((r) => {
+    if (currentRole === "Patient") {
+      // Patient can ONLY see reviews given by them (Mahin)
+      const isGivenByPatient =
+        r.authorRole === "Patient" &&
+        (r.authorName.toLowerCase().includes("mahin") || r.isCurrentUser === true);
+      return isGivenByPatient;
+    }
+
+    if (currentRole === "Doctor") {
+      // Doctors can only see:
+      // 1. Reviews of suppliers and pharmacies they have given
+      const isReviewGivenByDoctor =
+        r.authorRole === "Doctor" &&
+        (r.category === "pharmacy" || r.category === "supplier") &&
+        (r.authorName.toLowerCase().includes("ayesha") || r.isCurrentUser === true);
+
+      // 2. Reviews that their own patient gave them (Dr. Ayesha Rahman)
+      const isPatientReviewForDoctor =
+        r.category === "doctor" &&
+        (r.targetId === "doc-ayesha" || r.targetName.toLowerCase().includes("ayesha"));
+
+      return isReviewGivenByDoctor || isPatientReviewForDoctor;
+    }
+
+    if (currentRole === "Ambulance" || lockedCategory === "ambulance") {
+      return r.category === "ambulance";
+    }
+
+    return true;
+  });
+
+  const filteredReviews = roleScopedReviews.filter((r) => {
     const matchesCat =
-      lockedCategory ? r.category === lockedCategory : selectedCategory === "all" ? true : r.category === selectedCategory;
+      lockedCategory
+        ? r.category === lockedCategory
+        : selectedCategory === "all"
+        ? true
+        : r.category === selectedCategory;
     const matchesSearch =
       r.targetName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       r.comment.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -232,13 +271,21 @@ export default function ReviewSystem({
           {/* Filter Chips (if not locked) */}
           {!lockedCategory && (
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold">
-              {[
-                { id: "all", label: "All Reviews", icon: Filter },
-                { id: "pharmacy", label: "Pharmacies", icon: Pill },
-                { id: "supplier", label: "Drug Companies & Suppliers", icon: Building2 },
-                { id: "ambulance", label: "Ambulances (Patient Reviews)", icon: Ambulance },
-                { id: "doctor", label: "Doctors (Patient Reviews)", icon: UserCheck }
-              ].map((tab) => {
+              {(currentRole === "Doctor"
+                ? [
+                    { id: "all" as const, label: "All Audits & Feedback", icon: Filter },
+                    { id: "pharmacy" as const, label: "Pharmacies", icon: Pill },
+                    { id: "supplier" as const, label: "Drug Companies & Suppliers", icon: Building2 },
+                    { id: "doctor" as const, label: "Patient Reviews for Me", icon: UserCheck }
+                  ]
+                : [
+                    { id: "all" as const, label: "All Reviews", icon: Filter },
+                    { id: "pharmacy" as const, label: "Pharmacies", icon: Pill },
+                    { id: "supplier" as const, label: "Drug Companies & Suppliers", icon: Building2 },
+                    { id: "ambulance" as const, label: "Ambulances", icon: Ambulance },
+                    { id: "doctor" as const, label: "Doctors", icon: UserCheck }
+                  ]
+              ).map((tab) => {
                 const Icon = tab.icon;
                 const isSelected = selectedCategory === tab.id;
                 return (
@@ -284,13 +331,24 @@ export default function ReviewSystem({
       <div className="space-y-4">
         {filteredReviews.length === 0 ? (
           <div className="bg-white border border-gray-200 rounded-2xl p-8 text-center space-y-2">
-            <p className="text-gray-500 font-semibold text-sm">No reviews found matching your search.</p>
+            <p className="text-gray-500 font-semibold text-sm">
+              {currentRole === "Patient"
+                ? "You haven't submitted any reviews in this category yet."
+                : currentRole === "Doctor"
+                ? "No clinical audits or patient feedback found in this category."
+                : "No reviews found matching your search."}
+            </p>
+            {currentRole === "Patient" && (
+              <p className="text-xs text-gray-400">
+                Click "Write a Review" above to submit verified feedback on pharmacies, suppliers, ambulances, or doctors.
+              </p>
+            )}
             <button
               onClick={() => {
                 setSearchQuery("");
                 setSelectedCategory("all");
               }}
-              className="text-xs font-bold text-[#087F68] hover:underline"
+              className="text-xs font-bold text-[#087F68] hover:underline cursor-pointer"
             >
               Reset filters
             </button>
@@ -373,6 +431,20 @@ export default function ReviewSystem({
                   </div>
 
                   <div className="flex items-center gap-2">
+                    {currentRole === "Doctor" && rev.category === "doctor" && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <CheckCircle2 size={12} />
+                        <span>Patient Consult Feedback for You</span>
+                      </span>
+                    )}
+
+                    {currentRole === "Patient" && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DFF5EE] text-[#087F68] border border-[#087F68]/30">
+                        <CheckCircle2 size={12} />
+                        <span>Submitted by You</span>
+                      </span>
+                    )}
+
                     <span
                       className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                         isDoctorReview

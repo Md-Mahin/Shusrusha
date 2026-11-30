@@ -5,8 +5,8 @@ export default function DoctorReviews() {
     <div className="space-y-6">
       <ReviewSystem
         currentRole="Doctor"
-        title="Doctor Quality Audit & Review Center"
-        subtitle="Clinical evaluation center: Doctors evaluate medicine pharmacies and pharmaceutical manufacturer batch efficacy. Ambulances and doctors are reviewed exclusively by patients."
+        title="Doctor Quality Audit & Patient Feedback Center"
+        subtitle="Manage verified audits of pharmacies and drug suppliers given by you, alongside consultation ratings that your patients have given you."
       />
     </div>
   );

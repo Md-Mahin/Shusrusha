@@ -9,8 +9,8 @@ export default function PatientReviews() {
 
       <ReviewSystem
         currentRole="Patient"
-        title="Community Healthcare Ratings & Reviews"
-        subtitle="Read and submit verified feedback on local pharmacies, medicine suppliers, hospital emergency ambulances, and specialist doctors."
+        title="My Verified Healthcare Reviews"
+        subtitle="Manage and track reviews submitted by you for pharmacies, drug suppliers, emergency ambulances, and doctors."
       />
     </div>
   );

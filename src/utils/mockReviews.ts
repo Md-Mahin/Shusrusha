@@ -14,6 +14,7 @@ export interface ReviewItem {
   comment: string;
   tags: string[];
   verifiedBadge?: string;
+  isCurrentUser?: boolean;
   criteriaRatings?: {
     label: string;
     score: number;
@@ -164,7 +165,7 @@ export const REVIEWABLE_ENTITIES: ReviewableEntity[] = [
 ];
 
 const INITIAL_REVIEWS: ReviewItem[] = [
-  // Doctor reviewing pharmacy
+  // 1. Doctor (Dr. Ayesha Rahman) reviewing pharmacy
   {
     id: "rev-1",
     targetId: "pharm-lazz",
@@ -179,7 +180,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     comment:
       "I regularly direct cardiac and post-angioplasty patients to this branch for blood thinners and injectable insulin. They always verify batch numbers and keep medicines at strict 2°C–8°C.",
     tags: ["Cold Chain Storage", "Authentic Medicine", "Professional Staff"],
-    verifiedBadge: "Verified Doctor Review",
+    verifiedBadge: "Verified Doctor Clinical Review",
     criteriaRatings: [
       { label: "Authentic Medicine", score: 5 },
       { label: "Fair Pricing", score: 5 },
@@ -187,7 +188,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
       { label: "Staff Professionalism", score: 5 }
     ]
   },
-  // Patient reviewing pharmacy
+  // 2. Patient (Mahin) reviewing pharmacy
   {
     id: "rev-2",
     targetId: "pharm-lazz",
@@ -202,7 +203,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     comment:
       "My child had sudden respiratory wheezing late night. The pharmacist checked the digital stock on Shusrusha and handed over the exact inhaler with clear dosage instructions. Very transparent MRP billing.",
     tags: ["24/7 Emergency", "Fair Pricing", "Accurate Stock"],
-    verifiedBadge: "Verified Patient Purchase",
+    verifiedBadge: "Verified Patient Review",
     criteriaRatings: [
       { label: "Authentic Medicine", score: 5 },
       { label: "Fair Pricing", score: 5 },
@@ -210,7 +211,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
       { label: "Staff Professionalism", score: 5 }
     ]
   },
-  // Doctor reviewing supplier/company
+  // 3. Doctor (Dr. Ayesha Rahman) reviewing medicine supplier
   {
     id: "rev-3",
     targetId: "supp-square",
@@ -218,14 +219,14 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     category: "supplier",
     targetSubtext: "Manufacturer & National Distribution Hub",
     rating: 5,
-    authorName: "Dr. Tanvir Ahmed",
+    authorName: "Dr. Ayesha Rahman",
     authorRole: "Doctor",
     date: "Nov 28, 2026",
     title: "Batch purity and bioavailability standards are excellent",
     comment:
       "Square's Ace Plus, Seclo, and Ciprocin have demonstrated consistent clinical therapeutic efficacy across my in-patient ward. Zero issues with crystallization or defective foil seals.",
     tags: ["WHO-GMP Certified", "Batch Purity", "Fast Distribution"],
-    verifiedBadge: "Verified Doctor Evaluation",
+    verifiedBadge: "Verified Doctor Clinical Review",
     criteriaRatings: [
       { label: "Batch Purity", score: 5 },
       { label: "Supply Consistency", score: 5 },
@@ -233,7 +234,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
       { label: "Expiry Compliance", score: 5 }
     ]
   },
-  // Patient reviewing ambulance
+  // 4. Patient (Mahin) reviewing ambulance
   {
     id: "rev-4",
     targetId: "amb-icu-04",
@@ -241,14 +242,14 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     category: "ambulance",
     targetSubtext: "Critical Care Transport",
     rating: 5,
-    authorName: "Kazi Farhana",
+    authorName: "Mahin (Patient)",
     authorRole: "Patient",
     date: "Nov 27, 2026",
     title: "Reached in 8 minutes with fully working oxygen flowmeter",
     comment:
       "During my father's acute chest pain incident in Dhanmondi, Unit 04 arrived within 8 minutes. Paramedic Mohammad Kabir kept continuous SpO2 and blood pressure monitoring throughout the ride to DMCH. Metered fare was charged with zero harassment.",
     tags: ["Rapid Arrival", "Full Oxygen Support", "Clean Vehicle", "Honest Meter Fare"],
-    verifiedBadge: "Verified Emergency Dispatch",
+    verifiedBadge: "Verified Patient Review",
     criteriaRatings: [
       { label: "Arrival Speed (ETA)", score: 5 },
       { label: "Oxygen Availability", score: 5 },
@@ -256,7 +257,7 @@ const INITIAL_REVIEWS: ReviewItem[] = [
       { label: "Fair Transparent Fare", score: 5 }
     ]
   },
-  // Patient reviewing doctor
+  // 5. Patient (Mahin) reviewing doctor (Dr. Ayesha Rahman)
   {
     id: "rev-5",
     targetId: "doc-ayesha",
@@ -264,19 +265,42 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     category: "doctor",
     targetSubtext: "Consultant Cardiologist",
     rating: 5,
-    authorName: "Kamrul Hasan",
+    authorName: "Mahin (Patient)",
     authorRole: "Patient",
     date: "Nov 26, 2026",
     title: "Compassionate explanation and precise ECG diagnosis",
     comment:
       "Dr. Ayesha took 25 minutes to thoroughly review my father's Holter monitor and echocardiogram. She explained the difference between benign palpitations and arrhythmia in simple words. Avoided unnecessary antibiotics.",
     tags: ["Accurate Diagnosis", "Empathy & Patience", "Minimal Meds"],
-    verifiedBadge: "Verified Patient Consult",
+    verifiedBadge: "Verified Patient Review",
     criteriaRatings: [
       { label: "Diagnostic Accuracy", score: 5 },
       { label: "Patient Bedside Manner", score: 5 },
       { label: "Rational Medication", score: 5 },
       { label: "Availability", score: 4 }
+    ]
+  },
+  // 6. Patient (Mahin) reviewing medicine supplier
+  {
+    id: "rev-6",
+    targetId: "supp-square",
+    targetName: "Square Pharmaceuticals Ltd.",
+    category: "supplier",
+    targetSubtext: "Manufacturer & National Distribution Hub",
+    rating: 5,
+    authorName: "Mahin (Patient)",
+    authorRole: "Patient",
+    date: "Nov 25, 2026",
+    title: "Tamper-proof blister packaging and instant barcode verification",
+    comment:
+      "The scratch seal on Ace Plus cartons scanned immediately as an authentic WHO-GMP certified batch in the Shusrusha app. Very reassuring for patient safety.",
+    tags: ["WHO-GMP Certified", "Batch Purity", "Tamper-Proof"],
+    verifiedBadge: "Verified Patient Review",
+    criteriaRatings: [
+      { label: "Batch Purity", score: 5 },
+      { label: "Supply Consistency", score: 5 },
+      { label: "Barcode Track-and-Trace", score: 5 },
+      { label: "Expiry Compliance", score: 5 }
     ]
   }
 ];
@@ -298,7 +322,7 @@ export function canRoleReviewCategory(role: "Doctor" | "Patient" | "Ambulance" |
   return false;
 }
 
-const STORAGE_KEY = "shusrusha_mock_reviews_store";
+const STORAGE_KEY = "shusrusha_mock_reviews_store_v3";
 
 export function getStoredReviews(): ReviewItem[] {
   if (typeof window === "undefined") return INITIAL_REVIEWS;
@@ -345,7 +369,8 @@ export function saveNewReview(newReview: Omit<ReviewItem, "id" | "date">): Revie
   const created: ReviewItem = {
     ...newReview,
     id: `rev-${Date.now()}`,
-    date: "Just now"
+    date: "Just now",
+    isCurrentUser: true
   };
 
   const updated = [created, ...existing];
