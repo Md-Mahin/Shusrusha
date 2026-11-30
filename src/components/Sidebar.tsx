@@ -7,8 +7,7 @@ import {
   FileText,
   Bot,
   Settings,
-  LogOut,
-  Store
+  LogOut
 } from "lucide-react";
 import logo from "../assets/Logo.jpg";
 import DeployVersionBadge from "./DeployVersionBadge";
@@ -66,19 +65,6 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
               </NavLink>
             );
           })}
-          {area === "patient" && (
-            <NavLink
-              to="/pharmacy"
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
-                  isActive ? "bg-[#E5F5EF] text-[#087F68]" : "text-gray-500 hover:bg-gray-50 hover:text-gray-700"
-                }`
-              }
-            >
-              <Store size={18} />
-              <span>Pharmacy Portal</span>
-            </NavLink>
-          )}
         </nav>
       </div>
 

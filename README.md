@@ -472,15 +472,15 @@ In strict compliance with **Section 7.1 (Code Ownership & Open Source)** and **S
 This project is 100% open-source and licensed under the permissive **[MIT License](LICENSE)**.
 
 ### 🤖 AI Tools & Outside Assistant Disclosure (Rule 7.2)
-In accordance with Rule 7.2, Team Onuronon transparently discloses all AI tools, models, and external APIs utilized across development:
+In accordance with Rule 7.2, Team Onuronon transparently discloses all AI tools and APIs utilized across development:
 
 <div align="center">
 <table width="100%">
 <thead>
 <tr>
-<th style="white-space: nowrap; width: 24%;">Tool / API Provider</th>
-<th style="white-space: nowrap; width: 28%;">Role in Development & System</th>
-<th>Human Contribution & Intellectual Ownership</th>
+<th style="white-space: nowrap; width: 22%;">AI Tool / Model</th>
+<th style="white-space: nowrap; width: 28%;">Role in Development</th>
+<th>Human Contribution & Ownership</th>
 </tr>
 </thead>
 <tbody>
@@ -499,20 +499,9 @@ In accordance with Rule 7.2, Team Onuronon transparently discloses all AI tools,
 <td>Multimodal laboratory report OCR extraction and plain-language patient summaries.</td>
 <td>Custom clinical guardrails, DGDA batch verification, and hospital-facing briefing pipelines.</td>
 </tr>
-<tr>
-<td style="white-space: nowrap;"><b>CARTO Basemaps API</b><br/><small>(Voyager Raster & GL Vector)</small></td>
-<td>High-contrast geospatial basemap tiles powering the Emergency Radar, traffic corridor routes, and ambulance tracking.</td>
-<td>Dynamic GPS routing corridors, waypoint interpolation math, and hospital bed capacity telemetry developed by Team Onuronon. Keys secured via <code>.env</code>.</td>
-</tr>
 </tbody>
 </table>
 </div>
-
-### 🗺️ External Mapping & Basemap API Disclosure
-* **Provider:** CARTO & OpenStreetMap contributors
-* **Raster Tiles:** `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png`
-* **Vector Style:** `https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json`
-* **Security & Environment Config:** Authenticated API credentials are strictly abstracted into `.env` (excluded via `.gitignore`) and accessed via Vite's `import.meta.env.VITE_CARTO_API_KEY`. An `.env.example` template is provided for open reproduction.
 
 > [!NOTE]
 > **Declaration of Intellectual Integrity & Fair Play:**

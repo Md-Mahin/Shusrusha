@@ -7,9 +7,9 @@ import {
   Settings,
   ShoppingCart,
 } from "lucide-react";
+import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
-import NotificationDropdown from "../components/NotificationDropdown";
 import logo from "../assets/Logo.jpg";
 
 const links = [
@@ -83,22 +83,14 @@ export default function PharmacyLayout() {
       </aside>
 
       <div className="flex-1 min-w-0">
+        <Topbar
+          role="pharmacy"
+          accountName="MediCare Pharmacy"
+          accountType="Pharmacy"
+          avatarInitials="MP"
+          searchPlaceholder="Search medicines, inventory, orders..."
+        />
         <PortalNavigation />
-        <header className="h-16 bg-white border-b border-[#E7EFEB] flex items-center justify-between px-5 md:px-8">
-          <div>
-            <p className="font-semibold text-[#172D2A]">MediCare Pharmacy</p>
-            <p className="text-xs text-gray-400">Pharmacy workspace · Demo</p>
-          </div>
-          <div className="flex items-center gap-3.5">
-            <NotificationDropdown role="pharmacy" />
-            <div
-              aria-label="MediCare Pharmacy"
-              className="w-10 h-10 rounded-full bg-[#E5F5EF] text-[#087F68] flex items-center justify-center font-bold"
-            >
-              MP
-            </div>
-          </div>
-        </header>
 
         <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
           <Outlet />

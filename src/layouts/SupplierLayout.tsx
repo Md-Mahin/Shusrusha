@@ -10,9 +10,9 @@ import {
   TrendingUp,
   Truck,
 } from "lucide-react";
+import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
-import NotificationDropdown from "../components/NotificationDropdown";
 import DeployVersionBadge from "../components/DeployVersionBadge";
 import logo from "../assets/Logo.jpg";
 
@@ -108,29 +108,19 @@ export default function SupplierLayout() {
 
       {/* Main Content Area (Scrollable) */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <PortalNavigation />
-        <header className="h-16 bg-white border-b border-[#E7EFEB] flex items-center justify-between px-5 md:px-8 shrink-0">
-          <div>
-            <p className="font-semibold text-[#172D2A] text-sm md:text-base">
-              HealthCare Distributors
-            </p>
-            <p className="text-xs text-gray-400">
-              Central Depot (Mitford & Tejgaon) · Verified Wholesaler
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200">
+        <Topbar
+          role="supplier"
+          accountName="HealthCare Distributors"
+          accountType="Supplier"
+          avatarInitials="HD"
+          badge={
+            <span className="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 shrink-0">
               DGDA License: #WH-8842
             </span>
-            <NotificationDropdown role="supplier" />
-            <div
-              aria-label="HealthCare Distributors"
-              className="w-10 h-10 rounded-full bg-[#E5F5EF] text-[#087F68] flex items-center justify-center font-bold text-sm shadow-sm"
-            >
-              HD
-            </div>
-          </div>
-        </header>
+          }
+          searchPlaceholder="Search inventory, wholesale batches, restock..."
+        />
+        <PortalNavigation />
 
         <main className="p-5 pb-24 md:p-8 max-w-[1600px] w-full mx-auto">
           <Outlet />

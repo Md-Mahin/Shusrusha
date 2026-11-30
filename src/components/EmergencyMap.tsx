@@ -9,7 +9,9 @@ import {
   Compass,
   Layers,
   Activity,
-  Maximize2
+  Maximize2,
+  LocateFixed,
+  Loader2
 } from "lucide-react";
 
 export type HospitalInfo = {
@@ -37,6 +39,7 @@ export type AmbulanceInfo = {
   isAvailable: boolean;
   statusLabel: string;
   driverName: string;
+  medicalOfficer: string;
   phone: string;
   speed: string;
   waypoints: [number, number][];
@@ -54,7 +57,7 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     icu: 5,
     ccu: 3,
     status: "Available",
-    phone: "+880 2-55165088",
+    phone: "+880 2-9990001",
     googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Dhaka+Medical+College+Hospital+Dhaka",
     coordinates: [23.7258, 90.3975],
     eta: "5 mins",
@@ -68,7 +71,7 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     icu: 2,
     ccu: 1,
     status: "Limited",
-    phone: "10616",
+    phone: "+880 2-9990002",
     googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Square+Hospital+Dhaka",
     coordinates: [23.7531, 90.3817],
     eta: "11 mins",
@@ -82,7 +85,7 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     icu: 0,
     ccu: 2,
     status: "Limited",
-    phone: "10678",
+    phone: "+880 2-9990003",
     googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Evercare+Hospital+Dhaka",
     coordinates: [23.8103, 90.4312],
     eta: "28 mins",
@@ -96,7 +99,7 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     icu: 4,
     ccu: 2,
     status: "Available",
-    phone: "+880 2-9661051",
+    phone: "+880 2-9990004",
     googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=BSMMU+Shahbagh+Dhaka",
     coordinates: [23.7390, 90.3958],
     eta: "3 mins",
@@ -104,7 +107,100 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
   },
 ];
 
-// Traffic Corridor Routes with Dhaka GPS Waypoints
+// High-Density Real-World Dhaka Arterial Road Centerlines
+const ROAD_SQUARE_TO_SHAHBAGH: [number, number][] = [
+  [23.7534, 90.3816], // Square Hospital Emergency Gate (West Panthapath)
+  [23.7531, 90.3828], // Panthapath West
+  [23.7527, 90.3845], // Panthapath near Green Rd junction
+  [23.7523, 90.3860], // Panthapath & Green Road Crossing
+  [23.7519, 90.3876], // Panthapath East
+  [23.7515, 90.3892], // Panthapath opposite Bashundhara City
+  [23.7511, 90.3908], // Panthapath approaching SAARC Fountain
+  [23.7508, 90.3922], // SAARC Fountain Roundabout
+  [23.7495, 90.3925], // Kazi Nazrul Islam Ave (VIP Road Southbound)
+  [23.7479, 90.3930], // Banglamotor Overpass Ramp
+  [23.7466, 90.3934], // Banglamotor Intersection
+  [23.7450, 90.3941], // Approaching InterContinental Dhaka
+  [23.7431, 90.3948], // InterContinental curve
+  [23.7412, 90.3952], // Ruposhi Bangla / Dhaka Club edge
+  [23.7396, 90.3955], // BSMMU East Gate / Shahbagh Thana
+  [23.7380, 90.3956], // Shahbagh Intersection (SOS Origin Hub)
+];
+
+const ROAD_SHAHBAGH_TO_DMCH: [number, number][] = [
+  [23.7380, 90.3956], // Shahbagh Roundabout
+  [23.7371, 90.3970], // Kazi Nazrul Islam Ave along Ramna Park
+  [23.7358, 90.3988], // Ramna Park South perimeter
+  [23.7345, 90.4005], // Matsya Bhaban approach
+  [23.7335, 90.4018], // Matsya Bhaban Intersection
+  [23.7318, 90.4026], // High Court / Topkhana Road connector
+  [23.7302, 90.4035], // Supreme Court / High Court Main Gate
+  [23.7290, 90.4028], // High Court Mazar road
+  [23.7278, 90.4014], // Doyel Chattar Roundabout (Curzon Hall)
+  [23.7269, 90.3998], // Curzon Hall / Shahidullah Hall avenue
+  [23.7262, 90.3988], // Secretariat Road East
+  [23.7259, 90.3980], // Secretariat Road approach
+  [23.7258, 90.3975], // DMCH Emergency Gate
+];
+
+const ROAD_FARMGATE_TO_DHANMONDI: [number, number][] = [
+  [23.7588, 90.3892], // Farmgate Ananda Cinema / Overpass
+  [23.7578, 90.3885], // Green Road North Entrance
+  [23.7565, 90.3878], // Green Road near Tejturi Bazar
+  [23.7550, 90.3870], // Green Road near Central Hospital
+  [23.7535, 90.3862], // Green Life Medical College Hospital
+  [23.7523, 90.3853], // Green Road & Panthapath Crossing
+  [23.7527, 90.3845], // Panthapath Westbound
+  [23.7531, 90.3828], // Near Square Hospital
+  [23.7534, 90.3816], // Panthapath West
+  [23.7525, 90.3795], // Panthapath link to Mirpur Road
+  [23.7516, 90.3773], // Russell Square / Dhanmondi 32 bridge
+  [23.7495, 90.3755], // Dhanmondi Lake link
+];
+
+const ROAD_DHANMONDI_TO_SHAHBAGH: [number, number][] = [
+  [23.7516, 90.3773], // Russell Square
+  [23.7498, 90.3785], // Mirpur Road / Shukrabad
+  [23.7478, 90.3795], // Mirpur Road / Sobhanbagh
+  [23.7455, 90.3805], // Kalabagan Bus Stand
+  [23.7432, 90.3818], // Mirpur Road near Dhanmondi 8
+  [23.7410, 90.3830], // Mirpur Road approaching Science Lab
+  [23.7395, 90.3842], // Science Lab Intersection
+  [23.7392, 90.3868], // Elephant Road Eastbound
+  [23.7391, 90.3895], // Katabon Intersection
+  [23.7388, 90.3925], // Katabon - Shahbagh Avenue
+  [23.7380, 90.3956], // Shahbagh Roundabout
+];
+
+const ROAD_SHAHBAGH_TO_BSMMU: [number, number][] = [
+  [23.7380, 90.3956],
+  [23.7385, 90.3957],
+  [23.7390, 90.3958],
+];
+
+const ROAD_SHAHBAGH_TO_EVERCARE: [number, number][] = [
+  [23.7380, 90.3956], // Shahbagh
+  [23.7466, 90.3934], // Banglamotor
+  [23.7508, 90.3922], // SAARC Fountain
+  [23.7588, 90.3892], // Farmgate
+  [23.7660, 90.3940], // Bijoy Sarani Link
+  [23.7740, 90.4000], // Jahangir Gate / Cantonment edge
+  [23.7780, 90.4040], // Mohakhali Flyover entry
+  [23.7840, 90.4100], // Mohakhali Wireless gate
+  [23.7920, 90.4180], // Gulshan 1 Link
+  [23.8010, 90.4230], // Pragati Sarani Northbound
+  [23.8070, 90.4270], // Kuril Flyover ramp / Jamuna Future Park
+  [23.8100, 90.4295], // Bashundhara Main Gate
+  [23.8103, 90.4312], // Evercare Hospital (Bashundhara R/A)
+];
+
+// Helper to make a smooth bidirectional round-trip along real streets
+function makeBidirectionalPath(forwardPath: [number, number][]): [number, number][] {
+  const reversePath = [...forwardPath].reverse().slice(1, -1);
+  return [...forwardPath, ...reversePath];
+}
+
+// Traffic Corridor Routes with Dhaka GPS Waypoints following exact road centerlines
 const TRAFFIC_CORRIDORS: {
   id: string;
   name: string;
@@ -121,13 +217,7 @@ const TRAFFIC_CORRIDORS: {
     status: "Clear Corridor",
     speed: "38 km/h",
     eta: "5 mins",
-    path: [
-      [23.7380, 90.3955],
-      [23.7360, 90.3960],
-      [23.7320, 90.3965],
-      [23.7285, 90.3970],
-      [23.7258, 90.3975],
-    ],
+    path: ROAD_SHAHBAGH_TO_DMCH,
   },
   {
     id: "corridor-bsmmu",
@@ -136,11 +226,7 @@ const TRAFFIC_CORRIDORS: {
     status: "Clear Corridor",
     speed: "35 km/h",
     eta: "3 mins",
-    path: [
-      [23.7380, 90.3955],
-      [23.7385, 90.3957],
-      [23.7390, 90.3958],
-    ],
+    path: ROAD_SHAHBAGH_TO_BSMMU,
   },
   {
     id: "corridor-square",
@@ -149,14 +235,7 @@ const TRAFFIC_CORRIDORS: {
     status: "Moderate Traffic",
     speed: "20 km/h",
     eta: "11 mins",
-    path: [
-      [23.7380, 90.3955],
-      [23.7430, 90.3940],
-      [23.7470, 90.3930],
-      [23.7505, 90.3890],
-      [23.7520, 90.3850],
-      [23.7531, 90.3817],
-    ],
+    path: [...ROAD_SQUARE_TO_SHAHBAGH].reverse(),
   },
   {
     id: "corridor-evercare",
@@ -165,15 +244,7 @@ const TRAFFIC_CORRIDORS: {
     status: "Heavy Congestion",
     speed: "11 km/h",
     eta: "28 mins",
-    path: [
-      [23.7380, 90.3955],
-      [23.7470, 90.3930],
-      [23.7570, 90.3910],
-      [23.7780, 90.4040],
-      [23.7920, 90.4180],
-      [23.8040, 90.4260],
-      [23.8103, 90.4312],
-    ],
+    path: ROAD_SHAHBAGH_TO_EVERCARE,
   },
 ];
 
@@ -186,21 +257,12 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     type: "ALS (Advanced Life Support)",
     specifications: "Transport Ventilator, Biphasic Defibrillator, 12-Lead ECG Monitor, Oxygen Pipeline, Syringe Drivers",
     isAvailable: true,
-    statusLabel: "Available (En-Route to SOS Hub)",
-    driverName: "Kabir Hossain (Paramedic)",
-    phone: "+880 1713-999001",
-    speed: "42 km/h",
-    waypoints: [
-      [23.7531, 90.3817],
-      [23.7505, 90.3890],
-      [23.7470, 90.3930],
-      [23.7430, 90.3940],
-      [23.7380, 90.3955],
-      [23.7430, 90.3940],
-      [23.7470, 90.3930],
-      [23.7505, 90.3890],
-      [23.7531, 90.3817],
-    ],
+    statusLabel: "Available (En-Route on Panthapath/VIP Rd)",
+    driverName: "Md. Jahangir Alam",
+    medicalOfficer: "Paramedic Kabir Hossain (EMT-P)",
+    phone: "+880 1700-000101",
+    speed: "36 km/h",
+    waypoints: makeBidirectionalPath(ROAD_SQUARE_TO_SHAHBAGH),
   },
   {
     id: "amb-204",
@@ -210,19 +272,12 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     type: "BLS (Basic Life Support)",
     specifications: "Spine Board, Vacuum Splint, 2x 10L High-Pressure O2 Tanks, Portable Suction, First Response Trauma Kit",
     isAvailable: false,
-    statusLabel: "Dispatched (Transporting Patient to DMCH)",
-    driverName: "Rafiqul Islam",
-    phone: "+880 1819-224402",
-    speed: "35 km/h",
-    waypoints: [
-      [23.7380, 90.3955],
-      [23.7340, 90.3962],
-      [23.7290, 90.3968],
-      [23.7258, 90.3975],
-      [23.7290, 90.3968],
-      [23.7340, 90.3962],
-      [23.7380, 90.3955],
-    ],
+    statusLabel: "Dispatched (Transporting via Secretariat Rd to DMCH)",
+    driverName: "Md. Rafiqul Islam",
+    medicalOfficer: "EMT Tanvir Ahmed (Trauma Lead)",
+    phone: "+880 1800-000204",
+    speed: "32 km/h",
+    waypoints: makeBidirectionalPath(ROAD_SHAHBAGH_TO_DMCH),
   },
   {
     id: "amb-309",
@@ -232,19 +287,12 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     type: "Mobile ICU",
     specifications: "In-Transit Critical Care Bed, Blood Gas Analyzer, Physician-on-board, Arterial Monitoring, Cardiac Support",
     isAvailable: true,
-    statusLabel: "Available (Standby at Farmgate Point)",
-    driverName: "Dr. Anisur Rahman & Paramedics",
-    phone: "+880 1912-778803",
-    speed: "25 km/h",
-    waypoints: [
-      [23.7580, 90.3880],
-      [23.7540, 90.3875],
-      [23.7490, 90.3860],
-      [23.7450, 90.3840],
-      [23.7490, 90.3860],
-      [23.7540, 90.3875],
-      [23.7580, 90.3880],
-    ],
+    statusLabel: "Available (Cruising Green Road/Panthapath Corridor)",
+    driverName: "Md. Dulal Mia",
+    medicalOfficer: "Dr. Anisur Rahman (Critical Care Specialist)",
+    phone: "+880 1900-000309",
+    speed: "28 km/h",
+    waypoints: makeBidirectionalPath(ROAD_FARMGATE_TO_DHANMONDI),
   },
   {
     id: "amb-412",
@@ -254,21 +302,30 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     type: "NeoCare (NICU)",
     specifications: "Mobile Isolette Infant Incubator, Baby T-Piece Resuscitator, Temperature Servo Control, Neonatal O2",
     isAvailable: true,
-    statusLabel: "Available (Dhanmondi Sector)",
-    driverName: "Sr. Nurse Shirin & Driver Monir",
-    phone: "+880 1610-554499",
+    statusLabel: "Available (Mirpur Rd & Dhanmondi Sector)",
+    driverName: "Md. Monir Hossain",
+    medicalOfficer: "Dr. Nusrat Jahan & Sr. Nurse Shirin",
+    phone: "+880 1600-000412",
     speed: "30 km/h",
-    waypoints: [
-      [23.7440, 90.3720],
-      [23.7475, 90.3735],
-      [23.7510, 90.3760],
-      [23.7475, 90.3735],
-      [23.7440, 90.3720],
-    ],
+    waypoints: makeBidirectionalPath(ROAD_DHANMONDI_TO_SHAHBAGH),
   },
 ];
 
-// Calculate smooth position along waypoints
+// Distance between two GPS points in kilometers (Great-Circle / Haversine)
+function getGpsDistance(p1: [number, number], p2: [number, number]): number {
+  const dLat = (p2[0] - p1[0]) * (Math.PI / 180);
+  const dLng = (p2[1] - p1[1]) * (Math.PI / 180);
+  const lat1 = p1[0] * (Math.PI / 180);
+  const lat2 = p2[0] * (Math.PI / 180);
+
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return 6371 * c;
+}
+
+// Distance-weighted kinematics interpolation for constant-velocity movement along road centerlines
 function calculatePositionAlongRoute(
   waypoints: [number, number][],
   progress: number
@@ -276,17 +333,35 @@ function calculatePositionAlongRoute(
   if (waypoints.length === 0) return [0, 0];
   if (waypoints.length === 1) return waypoints[0];
 
-  const totalSegments = waypoints.length - 1;
-  const loopT = ((progress % 1) + 1) % 1;
-  const rawIdx = loopT * totalSegments;
-  const segmentIdx = Math.min(Math.floor(rawIdx), totalSegments - 1);
-  const frac = rawIdx - segmentIdx;
+  const distances: number[] = [0];
+  for (let i = 0; i < waypoints.length - 1; i++) {
+    const d = getGpsDistance(waypoints[i], waypoints[i + 1]);
+    distances.push(distances[i] + d);
+  }
 
-  const [lat1, lng1] = waypoints[segmentIdx];
-  const [lat2, lng2] = waypoints[segmentIdx + 1];
+  const totalDistance = distances[distances.length - 1];
+  if (totalDistance === 0) return waypoints[0];
 
-  const lat = lat1 + (lat2 - lat1) * frac;
-  const lng = lng1 + (lng2 - lng1) * frac;
+  const loopProgress = ((progress % 1) + 1) % 1;
+  const targetDistance = loopProgress * totalDistance;
+
+  let seg = 0;
+  while (seg < distances.length - 2 && distances[seg + 1] < targetDistance) {
+    seg++;
+  }
+
+  const segStartDist = distances[seg];
+  const segEndDist = distances[seg + 1];
+  const segLength = segEndDist - segStartDist;
+
+  if (segLength === 0) return waypoints[seg];
+
+  const frac = (targetDistance - segStartDist) / segLength;
+  const p1 = waypoints[seg];
+  const p2 = waypoints[seg + 1];
+
+  const lat = p1[0] + (p2[0] - p1[0]) * frac;
+  const lng = p1[1] + (p2[1] - p1[1]) * frac;
 
   return [lat, lng];
 }
@@ -294,20 +369,88 @@ function calculatePositionAlongRoute(
 interface EmergencyMapProps {
   onSelectHospital?: (hospital: HospitalInfo) => void;
   focusedHospitalId?: string | null;
+  onLocationChange?: (coords: [number, number], mode: "demo" | "gps") => void;
 }
 
 export default function EmergencyMap({
   onSelectHospital,
-  focusedHospitalId
+  focusedHospitalId,
+  onLocationChange
 }: EmergencyMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const ambulanceMarkersRef = useRef<Record<string, L.Marker>>({});
   const hospitalMarkersRef = useRef<Record<string, L.Marker>>({});
+  const userMarkerRef = useRef<L.Marker | null>(null);
 
   const [selectedAmbulance, setSelectedAmbulance] = useState<AmbulanceInfo | null>(null);
   const [activeFilter, setActiveFilter] = useState<"all" | "available" | "traffic">("all");
   const [simulationTick, setSimulationTick] = useState(0);
+
+  // Live GPS vs Fixed Demo Location States
+  const [userLocation, setUserLocation] = useState<[number, number]>(SOS_LOCATION);
+  const [locationMode, setLocationMode] = useState<"demo" | "gps">("demo");
+  const [isLocating, setIsLocating] = useState(false);
+  const [gpsError, setGpsError] = useState<string | null>(null);
+
+  const handleFindMyLocation = () => {
+    if (!navigator.geolocation) {
+      setGpsError("Geolocation is not supported by your browser.");
+      return;
+    }
+
+    setIsLocating(true);
+    setGpsError(null);
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const coords: [number, number] = [pos.coords.latitude, pos.coords.longitude];
+        setUserLocation(coords);
+        setLocationMode("gps");
+        setIsLocating(false);
+
+        // Update live user marker location & popup
+        if (userMarkerRef.current) {
+          userMarkerRef.current.setLatLng(coords);
+          userMarkerRef.current.bindPopup(`
+            <div style="font-family: Inter, sans-serif; padding: 4px;">
+              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #10B981;"></span>
+                <strong style="color: #172D2A; font-size: 13px;">Your Real-Time GPS Location</strong>
+              </div>
+              <p style="color: #64748B; font-size: 11px; margin: 0;">Lat: ${coords[0].toFixed(5)}, Lng: ${coords[1].toFixed(5)}</p>
+              <p style="color: #087F68; font-size: 11px; font-weight: 600; margin-top: 4px;">Verified Device Location Locked</p>
+            </div>
+          `).openPopup();
+        }
+
+        // Pan and zoom map to actual user coordinates
+        if (mapInstanceRef.current) {
+          mapInstanceRef.current.flyTo(coords, 15, { duration: 1.2 });
+        }
+
+        onLocationChange?.(coords, "gps");
+      },
+      (err) => {
+        setIsLocating(false);
+        let msg = "Could not retrieve your current location.";
+        if (err.code === err.PERMISSION_DENIED) {
+          msg = "Location permission denied. Please allow location access in your browser.";
+        } else if (err.code === err.TIMEOUT) {
+          msg = "Location request timed out. Please try again.";
+        } else if (err.code === err.POSITION_UNAVAILABLE) {
+          msg = "GPS location is currently unavailable.";
+        }
+        setGpsError(msg);
+        setTimeout(() => setGpsError(null), 6000);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0,
+      }
+    );
+  };
 
   // Initialize Map
   useEffect(() => {
@@ -323,15 +466,10 @@ export default function EmergencyMap({
     });
     mapInstanceRef.current = map;
 
-    // Authenticated CARTO Voyager Basemap Tiles
-    const cartoKey = import.meta.env.VITE_CARTO_API_KEY || "cb1_5im4_1_5662989d792199398b0ee498";
-    const cartoTileUrl =
-      import.meta.env.VITE_CARTO_TILE_URL ||
-      `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${cartoKey}`;
-
-    L.tileLayer(cartoTileUrl, {
+    // OpenStreetMap (OSM) Standard Tile Layer
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
 
@@ -357,6 +495,7 @@ export default function EmergencyMap({
     });
 
     const userMarker = L.marker(SOS_LOCATION, { icon: sosIcon }).addTo(map);
+    userMarkerRef.current = userMarker;
     userMarker.bindPopup(`
       <div style="font-family: Inter, sans-serif; padding: 2px;">
         <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
@@ -506,8 +645,11 @@ export default function EmergencyMap({
           <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 6px; font-size: 10px; color: #475569; margin-bottom: 8px;">
             <b>Spec:</b> ${amb.specifications}
           </div>
-          <div style="font-size: 11px; color: #334155; margin-bottom: 8px;">
+          <div style="font-size: 11px; color: #334155; margin-bottom: 2px;">
             Driver: <b>${amb.driverName}</b>
+          </div>
+          <div style="font-size: 11px; color: #087F68; margin-bottom: 8px;">
+            Medical Crew: <b>${amb.medicalOfficer}</b>
           </div>
           <a href="tel:${amb.phone.replace(/[^0-9+]/g, '')}"
              style="display: block; text-align: center; text-decoration: none; font-size: 11px; font-weight: 600; background: #087F68; color: white; padding: 6px 10px; border-radius: 8px;">
@@ -551,8 +693,8 @@ export default function EmergencyMap({
       const marker = ambulanceMarkersRef.current[amb.id];
       if (!marker) return;
 
-      // Each ambulance moves with slightly different phase and speed
-      const speedMultiplier = 0.0006 * (idx % 2 === 0 ? 1.1 : 0.85);
+      // Realistic ambulance speed: smooth ~30-40 km/h steady visual cruising pace
+      const speedMultiplier = 0.00008 * (idx % 2 === 0 ? 1.05 : 0.9);
       const progress = simulationTick * speedMultiplier + idx * 0.25;
       const [currentLat, currentLng] = calculatePositionAlongRoute(amb.waypoints, progress);
 
@@ -600,29 +742,51 @@ export default function EmergencyMap({
   return (
     <div className="space-y-4">
       {/* Map Control Bar & Traffic Indicator Header */}
-      <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-2.5 w-2.5 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-              </span>
-              <h3 className="font-bold text-[#172D2A] text-base flex items-center gap-1.5">
-                <Compass size={17} className="text-[#087F68]" />
-                Live Emergency Radar & Dhaka Traffic Corridors
-              </h3>
-            </div>
-            <p className="text-xs text-gray-500 mt-1">
-              Active routes mapped from your location (Shahbagh) with real-time transit telemetry and animated demo ambulances.
-            </p>
+      <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 shadow-xs space-y-2.5">
+        {/* Main Header Row: Title on Left, 4 Buttons Rightmost */}
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="flex h-2.5 w-2.5 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <h3 className="font-bold text-[#172D2A] text-base flex items-center gap-1.5 whitespace-nowrap">
+              <Compass size={17} className="text-[#087F68]" />
+              Live Emergency Radar & Dhaka Traffic Corridors
+            </h3>
           </div>
 
-          {/* Quick Filter & Recenter Buttons */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Quick Filter, GPS & Recenter Buttons - Rightmost in Single Line */}
+          <div className="flex items-center gap-2 ml-auto shrink-0 flex-nowrap overflow-x-auto max-w-full">
+            {locationMode === "demo" ? (
+              <button
+                onClick={handleFindMyLocation}
+                disabled={isLocating}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#087F68] hover:bg-[#066553] active:scale-95 text-white flex items-center gap-1.5 transition shadow-xs cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
+                title="Detect your device's actual GPS location"
+              >
+                {isLocating ? (
+                  <>
+                    <Loader2 size={13} className="animate-spin" />
+                    <span>Acquiring GPS...</span>
+                  </>
+                ) : (
+                  <>
+                    <LocateFixed size={13} />
+                    <span>Find My Current Location</span>
+                  </>
+                )}
+              </button>
+            ) : (
+              <span className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1.5 shadow-2xs whitespace-nowrap shrink-0">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Location ({userLocation[0].toFixed(3)}, {userLocation[1].toFixed(3)})
+              </span>
+            )}
+
             <button
               onClick={() => setActiveFilter("all")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
                 activeFilter === "all"
                   ? "bg-[#087F68] text-white shadow-xs"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -633,29 +797,49 @@ export default function EmergencyMap({
 
             <button
               onClick={() => setActiveFilter("available")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                 activeFilter === "available"
                   ? "bg-emerald-600 text-white shadow-xs"
                   : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
               }`}
             >
               <ShieldCheck size={13} />
-              Available Only (3)
+              <span>Available Only (3)</span>
             </button>
 
             <button
               onClick={recenterMap}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1 transition"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1 transition cursor-pointer whitespace-nowrap shrink-0"
               title="Recenter Map View"
             >
               <Maximize2 size={13} />
-              Recenter
+              <span>Recenter</span>
             </button>
           </div>
         </div>
 
+        {/* Subtitle Text - strictly kept in a SINGLE LINE */}
+        <p className="text-xs text-gray-500 whitespace-nowrap overflow-hidden text-ellipsis">
+          {locationMode === "gps"
+            ? `Live device GPS location locked (${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}) with real-time transit telemetry and active corridors.`
+            : "Active routes mapped from your location (Shahbagh) with real-time transit telemetry and animated demo ambulances."}
+        </p>
+
+        {/* GPS Error notification if user denies location */}
+        {gpsError && (
+          <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-2">
+            <span>⚠️ {gpsError}</span>
+            <button
+              onClick={() => setGpsError(null)}
+              className="text-amber-900 font-bold hover:underline cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
         {/* Traffic Speed Legend */}
-        <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="pt-2.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs whitespace-nowrap">
           <div className="flex items-center gap-4 flex-wrap">
             <span className="text-gray-400 font-medium flex items-center gap-1">
               <Layers size={13} /> Corridor Traffic:
@@ -689,8 +873,8 @@ export default function EmergencyMap({
           className="leaflet-touch"
         />
 
-        {/* Floating SOS badge overlay */}
-        <div className="absolute top-3 left-3 z-[1000] bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl border border-gray-200 shadow-md flex items-center gap-2">
+        {/* Floating SOS badge overlay - placed on TOP-RIGHT so it does not block OSM +/- zoom controls */}
+        <div className="absolute top-3 right-3 z-[1000] bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl border border-gray-200 shadow-md flex items-center gap-2">
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
@@ -779,10 +963,15 @@ export default function EmergencyMap({
                   </p>
                 </div>
 
-                {/* Driver & Action Links */}
+                {/* Driver & Medical Personnel */}
                 <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-xs text-gray-600">
-                    Crew: <span className="font-medium text-gray-800">{amb.driverName}</span>
+                  <div className="space-y-0.5 text-xs text-gray-600">
+                    <div>
+                      Driver: <span className="font-semibold text-gray-800">{amb.driverName}</span>
+                    </div>
+                    <div>
+                      Medical Crew: <span className="font-semibold text-[#087F68]">{amb.medicalOfficer}</span>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2">

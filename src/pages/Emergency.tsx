@@ -18,6 +18,8 @@ import EmergencyMap, { DEMO_HOSPITALS, type HospitalInfo } from "../components/E
 export default function Emergency() {
   const [requested, setRequested] = useState(false);
   const [focusedHospitalId, setFocusedHospitalId] = useState<string | null>(null);
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [locationMode, setLocationMode] = useState<"demo" | "gps">("demo");
 
   const handleLocateHospital = (hospitalId: string) => {
     setFocusedHospitalId(hospitalId);
@@ -170,9 +172,20 @@ export default function Emergency() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-gray-600 bg-gray-50 px-3 py-1.5 rounded-xl border border-gray-200">
-            <MapPin size={15} className="text-[#087F68]" />
-            Location Anchor: Central Dhaka (Shahbagh SOS Hub)
+          <div className="flex items-center gap-2 text-xs font-semibold text-gray-700 bg-gray-50 px-3.5 py-1.5 rounded-xl border border-gray-200">
+            {locationMode === "gps" && userLocation ? (
+              <>
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="text-emerald-800 font-bold">
+                  Device GPS: {userLocation[0].toFixed(4)}, {userLocation[1].toFixed(4)}
+                </span>
+              </>
+            ) : (
+              <>
+                <MapPin size={15} className="text-[#087F68]" />
+                <span>Location Anchor: Central Dhaka (Shahbagh SOS Hub)</span>
+              </>
+            )}
           </div>
         </div>
 
@@ -190,9 +203,9 @@ export default function Emergency() {
                     : "border-[#EEF2F0] hover:border-gray-300 hover:bg-gray-50/40"
                 }`}
               >
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   {/* Left Column: Hospital Info & Bed Statistics */}
-                  <div className="space-y-2">
+                  <div className="flex-1 min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-extrabold text-gray-900 text-base">
                         {hospital.name}
@@ -225,14 +238,15 @@ export default function Emergency() {
                       </span>
                     </div>
 
-                    <p className="text-xs text-gray-500 flex items-center gap-1.5">
+                    {/* Single-Line Location, Distance & Hotline */}
+                    <div className="text-xs text-gray-500 flex items-center gap-2 whitespace-nowrap overflow-hidden">
                       <MapPin size={13} className="text-[#087F68] shrink-0" />
-                      <span>{hospital.address}</span>
-                      <span className="text-gray-300">•</span>
-                      <span className="font-semibold text-gray-700">{hospital.distance} from you</span>
-                      <span className="text-gray-300">•</span>
-                      <span className="text-gray-600 font-medium">Hotline: {hospital.phone}</span>
-                    </p>
+                      <span className="truncate">{hospital.address}</span>
+                      <span className="text-gray-300 shrink-0">•</span>
+                      <span className="font-semibold text-gray-700 shrink-0">{hospital.distance} from you</span>
+                      <span className="text-gray-300 shrink-0">•</span>
+                      <span className="text-gray-600 font-medium shrink-0">Hotline: {hospital.phone}</span>
+                    </div>
 
                     {/* Bed Capacity Badges */}
                     <div className="flex flex-wrap gap-2 pt-1">
@@ -253,22 +267,22 @@ export default function Emergency() {
                     </div>
                   </div>
 
-                  {/* Right Column: Action Buttons (Call, Directions, Locate) */}
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {/* Right Column: 3 Action Buttons Stacked Vertically on the Rightmost */}
+                  <div className="flex flex-col gap-2 shrink-0 w-full sm:w-60 ml-auto">
                     {/* Locate on Map button */}
                     <button
                       onClick={() => handleLocateHospital(hospital.id)}
-                      className="flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-[#087F68] rounded-xl text-xs font-bold transition border border-emerald-200"
+                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#087F68] rounded-xl text-xs font-bold transition border border-emerald-200 cursor-pointer whitespace-nowrap"
                       title="Focus on Leaflet Radar Map"
                     >
                       <Compass size={14} />
-                      View on Radar
+                      <span>View on Radar</span>
                     </button>
 
                     {/* Contact Button (Phone link) */}
                     <a
                       href={`tel:${hospital.phone.replace(/[^0-9+]/g, "")}`}
-                      className="flex items-center gap-2 px-4 py-2.5 border border-[#E7EFEB] bg-white hover:bg-gray-50 rounded-xl text-xs font-bold text-gray-700 transition shadow-2xs"
+                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 border border-[#E7EFEB] bg-white hover:bg-gray-50 rounded-xl text-xs font-bold text-gray-700 transition shadow-2xs whitespace-nowrap"
                       title={`Call ${hospital.name}`}
                     >
                       <Phone size={14} className="text-[#087F68]" />
@@ -281,7 +295,7 @@ export default function Emergency() {
                       href={hospital.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2.5 bg-[#087F68] hover:bg-[#066553] text-white rounded-xl text-xs font-bold transition shadow-xs"
+                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-[#087F68] hover:bg-[#066553] text-white rounded-xl text-xs font-bold transition shadow-xs whitespace-nowrap"
                       title="Open Turn-by-Turn Navigation in Google Maps"
                     >
                       <Navigation size={14} />
@@ -314,6 +328,10 @@ export default function Emergency() {
         <EmergencyMap
           focusedHospitalId={focusedHospitalId}
           onSelectHospital={(hospital) => setFocusedHospitalId(hospital.id)}
+          onLocationChange={(coords, mode) => {
+            setUserLocation(coords);
+            setLocationMode(mode);
+          }}
         />
       </section>
     </div>
