@@ -39,7 +39,6 @@ export default function HealthEducation() {
   const [selectedCategory, setSelectedCategory] = useState<TopicCategory>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedSection, setExpandedSection] = useState<string | null>("cpr-guide");
-  const [cprActive, setCprActive] = useState(false);
 
   const toggleSection = (id: string) => {
     setExpandedSection((prev) => (prev === id ? null : id));
@@ -70,13 +69,6 @@ export default function HealthEducation() {
           </p>
 
           <div className="pt-2 flex flex-wrap gap-3">
-            <a
-              href="#first-aid-section"
-              className="px-4 py-2.5 rounded-xl bg-white text-[#087F68] font-bold text-xs hover:bg-[#dff5ee] transition shadow-xs flex items-center gap-1.5"
-            >
-              <HeartPulse size={15} />
-              Quick First Aid Simulator
-            </a>
             <Link
               to="/patient/emergency"
               className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-white font-bold text-xs transition border border-white/25 flex items-center gap-1.5"
@@ -155,19 +147,6 @@ export default function HealthEducation() {
                 </h2>
               </div>
             </div>
-
-            {/* Metronome Trigger Button */}
-            <button
-              onClick={() => setCprActive((prev) => !prev)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-xs ${
-                cprActive
-                  ? "bg-rose-600 text-white animate-pulse"
-                  : "bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200"
-              }`}
-            >
-              <Activity size={15} />
-              <span>{cprActive ? "Stop 100-120 BPM Metronome" : "Start CPR Beat Metronome (110 BPM)"}</span>
-            </button>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
@@ -175,25 +154,16 @@ export default function HealthEducation() {
             <div className="bg-[#F5FAF8] border border-[#dff5ee] rounded-2xl p-5 flex flex-col items-center text-center space-y-3">
               <div className="relative flex items-center justify-center">
                 <motion.div
-                  animate={
-                    cprActive
-                      ? { scale: [1, 1.25, 1] }
-                      : { scale: [1, 1.05, 1] }
-                  }
+                  animate={{ scale: [1, 1.08, 1] }}
                   transition={{
                     repeat: Infinity,
-                    duration: cprActive ? 0.54 : 1.2,
+                    duration: 1.1,
                     ease: "easeInOut",
                   }}
                   className="w-20 h-20 rounded-full bg-rose-500/15 flex items-center justify-center text-rose-600"
                 >
                   <HeartPulse size={44} className="text-rose-600" />
                 </motion.div>
-                {cprActive && (
-                  <span className="absolute -top-1 -right-2 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-bold animate-bounce">
-                    PUSH
-                  </span>
-                )}
               </div>
 
               <div>
