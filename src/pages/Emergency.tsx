@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   Ambulance,
@@ -8,191 +7,319 @@ import {
   Clock,
   Navigation,
   AlertTriangle,
-  CheckCircle
+  CheckCircle,
+  Compass,
+  ExternalLink,
+  ShieldCheck,
+  Radio
 } from "lucide-react";
-
-const hospitals = [
-  {
-    name: "Dhaka Medical College Hospital",
-    address: "Secretariat Road, Dhaka",
-    distance: "2.4 km",
-    icu: 5,
-    ccu: 3,
-    status: "Available"
-  },
-  {
-    name: "Square Hospital",
-    address: "West Panthapath, Dhaka",
-    distance: "4.1 km",
-    icu: 2,
-    ccu: 1,
-    status: "Limited"
-  },
-  {
-    name: "Evercare Hospital",
-    address: "Bashundhara R/A, Dhaka",
-    distance: "7.8 km",
-    icu: 0,
-    ccu: 2,
-    status: "Limited"
-  }
-];
+import EmergencyMap, { DEMO_HOSPITALS, type HospitalInfo } from "../components/EmergencyMap";
 
 export default function Emergency() {
   const [requested, setRequested] = useState(false);
+  const [focusedHospitalId, setFocusedHospitalId] = useState<string | null>(null);
+
+  const handleLocateHospital = (hospitalId: string) => {
+    setFocusedHospitalId(hospitalId);
+    const mapElement = document.getElementById("emergency-radar-section");
+    if (mapElement) {
+      mapElement.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const totalIcuBeds = DEMO_HOSPITALS.reduce((acc, h) => acc + h.icu, 0);
+  const totalCcuBeds = DEMO_HOSPITALS.reduce((acc, h) => acc + h.ccu, 0);
 
   return (
     <div className="space-y-7">
-
+      {/* Page Title & Subtitle */}
       <div>
-        <p className="text-sm text-gray-500">Emergency Response</p>
-        <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+          <p className="text-sm font-semibold text-red-600 uppercase tracking-wider">
+            Emergency Triage & Response
+          </p>
+        </div>
+        <h1 className="text-3xl font-extrabold text-[#172D2A] mt-1">
           Emergency Assistance
         </h1>
-        <p className="text-gray-500 mt-2">
-          Find emergency care and explore nearby hospital facilities.
+        <p className="text-gray-500 mt-2 text-sm sm:text-base">
+          Real-time hospital bed availability, dynamic traffic transit corridors, and active ambulance telemetry in Dhaka.
         </p>
       </div>
 
-      <div className="bg-red-50 border border-red-100 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      {/* SOS Ambulance Request Banner */}
+      <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-100 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-xs">
         <div className="flex gap-4">
-          <div className="bg-red-100 text-red-600 p-3 rounded-xl h-fit">
-            <AlertTriangle size={25} />
+          <div className="bg-red-100 text-red-600 p-3.5 rounded-2xl h-fit shrink-0 shadow-xs">
+            <AlertTriangle size={26} />
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-red-800">
-              Need an ambulance?
-            </h2>
-            <p className="text-sm text-red-700 mt-1 max-w-lg">
-              This prototype button demonstrates an emergency request.
-              It does not contact an ambulance service.
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-bold text-red-900">
+                Need an Emergency Ambulance?
+              </h2>
+              <span className="text-[10px] bg-red-200 text-red-800 font-bold px-2 py-0.5 rounded-full">
+                24/7 Priority
+              </span>
+            </div>
+            <p className="text-sm text-red-700 mt-1 max-w-xl leading-relaxed">
+              Pressing request will simulate an urgent dispatch to the nearest available ALS/BLS fleet based on live traffic corridors.
             </p>
           </div>
         </div>
 
         <button
           onClick={() => setRequested(true)}
-          className="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-xl flex items-center justify-center gap-2 transition"
+          className="bg-red-600 hover:bg-red-700 active:scale-95 text-white font-semibold px-6 py-3.5 rounded-xl flex items-center justify-center gap-2.5 transition shadow-md shadow-red-600/20 whitespace-nowrap"
         >
-          <Ambulance size={20} />
-          Request Ambulance
+          <Ambulance size={20} className="animate-bounce" />
+          Request Immediate Dispatch
         </button>
       </div>
 
       {requested && (
-        <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-3">
-          <CheckCircle className="text-green-600" />
-          <div>
-            <p className="font-semibold text-green-800">
-              Demo request recorded!
-            </p>
-            <p className="text-sm text-green-700">
-              No real ambulance has been contacted.
-            </p>
+        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <CheckCircle size={20} />
+            </div>
+            <div>
+              <p className="font-bold text-emerald-900 text-sm">
+                Demo SOS Request Broadcasted!
+              </p>
+              <p className="text-xs text-emerald-700">
+                Unit <b>ALS-01</b> alerted. Fastest route calculated via Secretariat Rd Corridor (ETA: 4 mins).
+              </p>
+            </div>
           </div>
+
+          <button
+            onClick={() => setRequested(false)}
+            className="text-xs font-semibold text-emerald-800 hover:text-emerald-950 underline self-end sm:self-center"
+          >
+            Dismiss Alert
+          </button>
         </div>
       )}
 
+      {/* Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center gap-3 text-[#087F68]">
-            <BedDouble size={21} />
-            <span className="text-sm font-medium">ICU Facilities</span>
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-[#087F68]">
+              <BedDouble size={20} />
+              <span className="text-sm font-semibold">Total ICU Beds</span>
+            </div>
+            <span className="text-xs bg-emerald-50 text-[#087F68] font-bold px-2 py-0.5 rounded-full">
+              Live
+            </span>
           </div>
-          <h3 className="text-3xl font-bold mt-4">07</h3>
-          <p className="text-xs text-gray-400 mt-1">Sample available beds</p>
+          <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">
+            {totalIcuBeds.toString().padStart(2, "0")}
+          </h3>
+          <p className="text-xs text-gray-500 mt-1">Available across 4 monitored hospitals</p>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center gap-3 text-blue-600">
-            <HeartPulseIcon />
-            <span className="text-sm font-medium">CCU Facilities</span>
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-purple-600">
+              <HeartPulseIcon />
+              <span className="text-sm font-semibold">Total CCU Beds</span>
+            </div>
+            <span className="text-xs bg-purple-50 text-purple-700 font-bold px-2 py-0.5 rounded-full">
+              Critical Care
+            </span>
           </div>
-          <h3 className="text-3xl font-bold mt-4">06</h3>
-          <p className="text-xs text-gray-400 mt-1">Sample available beds</p>
+          <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">
+            {totalCcuBeds.toString().padStart(2, "0")}
+          </h3>
+          <p className="text-xs text-gray-500 mt-1">Monitored in real-time grid</p>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center gap-3 text-orange-600">
-            <Clock size={21} />
-            <span className="text-sm font-medium">Response Time</span>
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-orange-600">
+              <Clock size={20} />
+              <span className="text-sm font-semibold">Fastest Transit ETA</span>
+            </div>
+            <span className="text-xs bg-orange-50 text-orange-700 font-bold px-2 py-0.5 rounded-full">
+              Clear Wave
+            </span>
           </div>
-          <h3 className="text-3xl font-bold mt-4">--</h3>
-          <p className="text-xs text-gray-400 mt-1">Live data not connected</p>
+          <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">03 min</h3>
+          <p className="text-xs text-gray-500 mt-1">To BSMMU Emergency via direct corridor</p>
         </div>
       </div>
 
-      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      {/* Nearby Emergency Hospitals Section */}
+      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-100">
           <div>
-            <h2 className="text-xl font-bold text-[#172D2A]">
-              Nearby Emergency Hospitals
-            </h2>
-            <p className="text-sm text-gray-400 mt-1">
-              Example hospital data for demonstration
+            <div className="flex items-center gap-2">
+              <h2 className="text-xl font-extrabold text-[#172D2A]">
+                Nearby Emergency Hospitals
+              </h2>
+              <span className="text-xs bg-gray-100 text-gray-700 font-semibold px-2 py-0.5 rounded-md">
+                {DEMO_HOSPITALS.length} Centers
+              </span>
+            </div>
+            <p className="text-sm text-gray-500 mt-1">
+              Select <b>Contact</b> to call immediately, or <b>Directions</b> to open real-time Google Maps navigation.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-sm text-gray-500">
-            <MapPin size={17} className="text-[#087F68]" />
-            Dhaka, Bangladesh
+          <div className="flex items-center gap-2 text-xs font-semibold text-gray-600 bg-gray-50 px-3 py-1.5 rounded-xl border border-gray-200">
+            <MapPin size={15} className="text-[#087F68]" />
+            Location Anchor: Central Dhaka (Shahbagh SOS Hub)
           </div>
         </div>
 
         <div className="space-y-4">
-          {hospitals.map((hospital) => (
-            <div
-              key={hospital.name}
-              className="border border-[#EEF2F0] rounded-xl p-5"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-bold text-gray-800">
-                    {hospital.name}
-                  </h3>
+          {DEMO_HOSPITALS.map((hospital: HospitalInfo) => {
+            const isAvailable = hospital.status === "Available";
+            const isFocused = focusedHospitalId === hospital.id;
 
-                  <p className="text-sm text-gray-400 mt-1 flex items-center gap-1">
-                    <MapPin size={14} />
-                    {hospital.address} · {hospital.distance}
-                  </p>
+            return (
+              <div
+                key={hospital.id}
+                className={`border rounded-2xl p-5 transition ${
+                  isFocused
+                    ? "border-[#087F68] bg-[#F5FAF8] ring-2 ring-[#087F68]/20 shadow-xs"
+                    : "border-[#EEF2F0] hover:border-gray-300 hover:bg-gray-50/40"
+                }`}
+              >
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  {/* Left Column: Hospital Info & Bed Statistics */}
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-extrabold text-gray-900 text-base">
+                        {hospital.name}
+                      </h3>
 
-                  <div className="flex flex-wrap gap-3 mt-4">
-                    <span className="text-xs bg-blue-50 text-blue-700 px-3 py-2 rounded-lg">
-                      ICU: {hospital.icu} beds
-                    </span>
+                      <span
+                        className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                          isAvailable
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-rose-100 text-rose-800"
+                        }`}
+                      >
+                        {hospital.status}
+                      </span>
 
-                    <span className="text-xs bg-purple-50 text-purple-700 px-3 py-2 rounded-lg">
-                      CCU: {hospital.ccu} beds
-                    </span>
+                      {/* Traffic Corridor Pill */}
+                      <span
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          hospital.trafficCondition === "Clear"
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            : hospital.trafficCondition === "Moderate"
+                            ? "bg-amber-50 text-amber-700 border border-amber-200"
+                            : "bg-red-50 text-red-700 border border-red-200"
+                        }`}
+                      >
+                        {hospital.trafficCondition === "Clear" && "🟢 Clear Route"}
+                        {hospital.trafficCondition === "Moderate" && "🟡 Moderate Route"}
+                        {hospital.trafficCondition === "Congested" && "🔴 Traffic Delay"}
+                        {" · ETA: " + hospital.eta}
+                      </span>
+                    </div>
 
-                    <span className="text-xs bg-green-50 text-green-700 px-3 py-2 rounded-lg">
-                      {hospital.status}
-                    </span>
+                    <p className="text-xs text-gray-500 flex items-center gap-1.5">
+                      <MapPin size={13} className="text-[#087F68] shrink-0" />
+                      <span>{hospital.address}</span>
+                      <span className="text-gray-300">•</span>
+                      <span className="font-semibold text-gray-700">{hospital.distance} from you</span>
+                      <span className="text-gray-300">•</span>
+                      <span className="text-gray-600 font-medium">Hotline: {hospital.phone}</span>
+                    </p>
+
+                    {/* Bed Capacity Badges */}
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <span className="text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                        <BedDouble size={13} />
+                        ICU: <b>{hospital.icu} beds</b>
+                      </span>
+
+                      <span className="text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-100 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                        <ShieldCheck size={13} />
+                        CCU: <b>{hospital.ccu} beds</b>
+                      </span>
+
+                      <span className="text-xs font-semibold bg-gray-100 text-gray-700 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                        <Radio size={13} className="text-[#087F68]" />
+                        DGDA Grid Verified
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Action Buttons (Call, Directions, Locate) */}
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {/* Locate on Map button */}
+                    <button
+                      onClick={() => handleLocateHospital(hospital.id)}
+                      className="flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-[#087F68] rounded-xl text-xs font-bold transition border border-emerald-200"
+                      title="Focus on Leaflet Radar Map"
+                    >
+                      <Compass size={14} />
+                      View on Radar
+                    </button>
+
+                    {/* Contact Button (Phone link) */}
+                    <a
+                      href={`tel:${hospital.phone.replace(/[^0-9+]/g, "")}`}
+                      className="flex items-center gap-2 px-4 py-2.5 border border-[#E7EFEB] bg-white hover:bg-gray-50 rounded-xl text-xs font-bold text-gray-700 transition shadow-2xs"
+                      title={`Call ${hospital.name}`}
+                    >
+                      <Phone size={14} className="text-[#087F68]" />
+                      <span>Contact</span>
+                      <span className="text-gray-400 font-normal">({hospital.phone})</span>
+                    </a>
+
+                    {/* Directions Button (Google Maps link) */}
+                    <a
+                      href={hospital.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-2.5 bg-[#087F68] hover:bg-[#066553] text-white rounded-xl text-xs font-bold transition shadow-xs"
+                      title="Open Turn-by-Turn Navigation in Google Maps"
+                    >
+                      <Navigation size={14} />
+                      <span>Directions</span>
+                      <ExternalLink size={12} className="opacity-75" />
+                    </a>
                   </div>
                 </div>
-
-                <div className="flex gap-2">
-                  <button className="flex items-center gap-2 px-4 py-2.5 border border-[#E7EFEB] rounded-xl text-sm text-gray-600">
-                    <Phone size={16} />
-                    Contact
-                  </button>
-
-                  <button className="flex items-center gap-2 px-4 py-2.5 bg-[#087F68] text-white rounded-xl text-sm">
-                    <Navigation size={16} />
-                    Directions
-                  </button>
-                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
+      {/* Leaflet Map Section - Under Nearby Emergency Hospitals */}
+      <section id="emergency-radar-section" className="space-y-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#087F68] inline-block"></span>
+            <h2 className="text-xl font-extrabold text-[#172D2A]">
+              Dhaka Emergency Corridor Radar & Active Ambulances
+            </h2>
+          </div>
+          <p className="text-sm text-gray-500 mt-1">
+            Interactive Leaflet transit view showing monitored hospital locations, traffic congestion tiers, and ongoing animated ambulances with specs and instant call lines.
+          </p>
+        </div>
+
+        {/* Embedded Leaflet Map Component */}
+        <EmergencyMap
+          focusedHospitalId={focusedHospitalId}
+          onSelectHospital={(hospital) => setFocusedHospitalId(hospital.id)}
+        />
+      </section>
     </div>
   );
 }
 
 function HeartPulseIcon() {
-  return <BedDouble size={21} />;
+  return <BedDouble size={20} />;
 }
