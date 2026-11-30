@@ -281,6 +281,16 @@ const INITIAL_REVIEWS: ReviewItem[] = [
   }
 ];
 
+export function canRoleReviewCategory(role: "Doctor" | "Patient", category: ReviewCategory): boolean {
+  if (role === "Doctor") {
+    // Doctors are only permitted to review pharmacies and suppliers (batch quality, cold-chain).
+    // Doctors CANNOT review ambulances or fellow doctors.
+    return category === "pharmacy" || category === "supplier";
+  }
+  // Patients have full authority to review all categories.
+  return true;
+}
+
 const STORAGE_KEY = "shusrusha_mock_reviews_store";
 
 export function getStoredReviews(): ReviewItem[] {
@@ -291,13 +301,31 @@ export function getStoredReviews(): ReviewItem[] {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_REVIEWS));
       return INITIAL_REVIEWS;
     }
-    return JSON.parse(raw);
+    const parsed: ReviewItem[] = JSON.parse(raw);
+    // Sanitize: strip out any invalid reviews where a doctor reviewed an ambulance or doctor
+    const sanitized = parsed.filter((r) => {
+      if (r.authorRole === "Doctor" && (r.category === "ambulance" || r.category === "doctor")) {
+        return false;
+      }
+      return true;
+    });
+    if (sanitized.length !== parsed.length) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
+    }
+    return sanitized;
   } catch {
     return INITIAL_REVIEWS;
   }
 }
 
 export function saveNewReview(newReview: Omit<ReviewItem, "id" | "date">): ReviewItem {
+  // Enforce rule at the data layer: Doctors cannot review ambulances or doctors
+  if (!canRoleReviewCategory(newReview.authorRole, newReview.category)) {
+    throw new Error(
+      `Access Denied: ${newReview.authorRole}s are not permitted to review ${newReview.category}s. Only patients can review ambulances and doctors.`
+    );
+  }
+
   const existing = getStoredReviews();
   const created: ReviewItem = {
     ...newReview,

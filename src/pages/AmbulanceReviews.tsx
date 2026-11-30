@@ -7,7 +7,7 @@ export default function AmbulanceReviews() {
         currentRole="Patient"
         lockedCategory="ambulance"
         title="Ambulance Service Emergency Reviews"
-        subtitle="Transparent patient & hospital ratings on emergency response speed, oxygen availability, paramedic competence, and fair metered fares."
+        subtitle="Transparent patient & caregiver ratings on emergency response speed, oxygen availability, paramedic competence, and fair metered fares."
       />
     </div>
   );

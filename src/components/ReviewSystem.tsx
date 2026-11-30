@@ -12,7 +12,8 @@ import {
   X,
   Sparkles,
   Search,
-  Filter
+  Filter,
+  AlertCircle
 } from "lucide-react";
 import type {
   ReviewCategory,
@@ -21,7 +22,8 @@ import type {
 import {
   REVIEWABLE_ENTITIES,
   getStoredReviews,
-  saveNewReview
+  saveNewReview,
+  canRoleReviewCategory
 } from "../utils/mockReviews";
 
 interface ReviewSystemProps {
@@ -46,21 +48,40 @@ export default function ReviewSystem({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Determine starting role and target based on role restrictions
+  const defaultRole: "Doctor" | "Patient" =
+    lockedCategory === "ambulance" || lockedCategory === "doctor"
+      ? "Patient"
+      : currentRole;
+
+  const getValidDefaultTargetId = (role: "Doctor" | "Patient", locked?: ReviewCategory) => {
+    if (locked) {
+      const match = REVIEWABLE_ENTITIES.find((e) => e.category === locked);
+      if (match) return match.id;
+    }
+    if (role === "Doctor") {
+      const docAllowed = REVIEWABLE_ENTITIES.find(
+        (e) => e.category === "pharmacy" || e.category === "supplier"
+      );
+      if (docAllowed) return docAllowed.id;
+    }
+    return REVIEWABLE_ENTITIES[0].id;
+  };
+
   // Modal Form State
-  const [authorRole, setAuthorRole] = useState<"Doctor" | "Patient">(currentRole);
+  const [authorRole, setAuthorRole] = useState<"Doctor" | "Patient">(defaultRole);
   const [authorName, setAuthorName] = useState(
-    currentRole === "Doctor" ? "Dr. Ayesha Rahman" : "Mahin"
+    defaultRole === "Doctor" ? "Dr. Ayesha Rahman, MBBS" : "Mahin (Patient)"
   );
   const [targetId, setTargetId] = useState<string>(
-    lockedCategory
-      ? REVIEWABLE_ENTITIES.find((e) => e.category === lockedCategory)?.id || REVIEWABLE_ENTITIES[0].id
-      : REVIEWABLE_ENTITIES[0].id
+    getValidDefaultTargetId(defaultRole, lockedCategory)
   );
   const [rating, setRating] = useState<number>(5);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [reviewTitle, setReviewTitle] = useState("");
   const [comment, setComment] = useState("");
   const [successToast, setSuccessToast] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const selectedEntity = REVIEWABLE_ENTITIES.find((e) => e.id === targetId) || REVIEWABLE_ENTITIES[0];
 
@@ -75,34 +96,86 @@ export default function ReviewSystem({
     return matchesCat && matchesSearch;
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!comment.trim() || !reviewTitle.trim()) return;
+  const handleRoleChange = (newRole: "Doctor" | "Patient") => {
+    // If locked to ambulance or doctor, doctor role cannot be selected
+    if (newRole === "Doctor" && (lockedCategory === "ambulance" || lockedCategory === "doctor")) {
+      return;
+    }
+    setAuthorRole(newRole);
+    setErrorMessage(null);
+    if (newRole === "Doctor") {
+      setAuthorName("Dr. Ayesha Rahman, MBBS");
+      // If currently selected target is an ambulance or doctor, reset to first allowed pharmacy or supplier
+      if (selectedEntity.category === "ambulance" || selectedEntity.category === "doctor") {
+        const firstDocAllowed = REVIEWABLE_ENTITIES.find(
+          (e) => e.category === "pharmacy" || e.category === "supplier"
+        );
+        if (firstDocAllowed) setTargetId(firstDocAllowed.id);
+      }
+    } else {
+      setAuthorName("Mahin (Patient)");
+    }
+  };
 
-    const newRev = saveNewReview({
-      targetId: selectedEntity.id,
-      targetName: selectedEntity.name,
-      category: selectedEntity.category,
-      targetSubtext: selectedEntity.subtitle,
-      rating,
-      authorName: authorName.trim() || (authorRole === "Doctor" ? "Dr. Consultant" : "Verified Patient"),
-      authorRole,
-      title: reviewTitle.trim(),
-      comment: comment.trim(),
-      tags: selectedEntity.criteriaLabels.slice(0, 3),
-      verifiedBadge: authorRole === "Doctor" ? "Verified Doctor Clinical Review" : "Verified Patient Review",
-      criteriaRatings: selectedEntity.criteriaLabels.map((label) => ({
-        label,
-        score: rating
-      }))
-    });
+  const openReviewModal = () => {
+    setErrorMessage(null);
+    const roleToUse: "Doctor" | "Patient" =
+      lockedCategory === "ambulance" || lockedCategory === "doctor"
+        ? "Patient"
+        : currentRole;
 
-    setReviews([newRev, ...reviews.filter((r) => r.id !== newRev.id)]);
-    setIsModalOpen(false);
+    setAuthorRole(roleToUse);
+    setAuthorName(roleToUse === "Doctor" ? "Dr. Ayesha Rahman, MBBS" : "Mahin (Patient)");
+    setTargetId(getValidDefaultTargetId(roleToUse, lockedCategory));
+    setRating(5);
     setReviewTitle("");
     setComment("");
-    setSuccessToast(true);
-    setTimeout(() => setSuccessToast(false), 4000);
+    setIsModalOpen(true);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+    if (!comment.trim() || !reviewTitle.trim()) return;
+
+    // Strict validation: Doctors CANNOT review ambulances or fellow doctors!
+    if (!canRoleReviewCategory(authorRole, selectedEntity.category)) {
+      setErrorMessage("Policy Error: Doctors are not permitted to review ambulances or doctors. Only patients can submit reviews for them.");
+      return;
+    }
+
+    try {
+      const newRev = saveNewReview({
+        targetId: selectedEntity.id,
+        targetName: selectedEntity.name,
+        category: selectedEntity.category,
+        targetSubtext: selectedEntity.subtitle,
+        rating,
+        authorName: authorName.trim() || (authorRole === "Doctor" ? "Dr. Consultant" : "Verified Patient"),
+        authorRole,
+        title: reviewTitle.trim(),
+        comment: comment.trim(),
+        tags: selectedEntity.criteriaLabels.slice(0, 3),
+        verifiedBadge: authorRole === "Doctor" ? "Verified Doctor Clinical Review" : "Verified Patient Review",
+        criteriaRatings: selectedEntity.criteriaLabels.map((label) => ({
+          label,
+          score: rating
+        }))
+      });
+
+      setReviews([newRev, ...reviews.filter((r) => r.id !== newRev.id)]);
+      setIsModalOpen(false);
+      setReviewTitle("");
+      setComment("");
+      setSuccessToast(true);
+      setTimeout(() => setSuccessToast(false), 4000);
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setErrorMessage(err.message);
+      } else {
+        setErrorMessage("An unexpected error occurred while saving the review.");
+      }
+    }
   };
 
   return (
@@ -122,11 +195,11 @@ export default function ReviewSystem({
           </div>
 
           <button
-            onClick={() => setIsModalOpen(true)}
+            onClick={openReviewModal}
             className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap self-start md:self-auto"
           >
             <MessageSquarePlus size={16} />
-            <span>Write a Review</span>
+            <span>{currentRole === "Doctor" ? "Write Doctor Audit" : "Write a Review"}</span>
           </button>
         </div>
 
@@ -151,8 +224,8 @@ export default function ReviewSystem({
                 { id: "all", label: "All Reviews", icon: Filter },
                 { id: "pharmacy", label: "Pharmacies", icon: Pill },
                 { id: "supplier", label: "Drug Companies & Suppliers", icon: Building2 },
-                { id: "ambulance", label: "Ambulances", icon: Ambulance },
-                { id: "doctor", label: "Doctors", icon: UserCheck }
+                { id: "ambulance", label: "Ambulances (Patient Reviews)", icon: Ambulance },
+                { id: "doctor", label: "Doctors (Patient Reviews)", icon: UserCheck }
               ].map((tab) => {
                 const Icon = tab.icon;
                 const isSelected = selectedCategory === tab.id;
@@ -338,43 +411,87 @@ export default function ReviewSystem({
               <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm">
                 {/* Reviewer Role Toggle */}
                 <div className="space-y-1.5">
-                  <label className="font-bold text-gray-700 block">I am submitting as:</label>
+                  <div className="flex items-center justify-between">
+                    <label className="font-bold text-gray-700 block">I am submitting as:</label>
+                    {lockedCategory === "ambulance" ? (
+                      <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
+                        Patients Only
+                      </span>
+                    ) : currentRole === "Doctor" ? (
+                      <span className="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">
+                        Doctor Portal Mode
+                      </span>
+                    ) : null}
+                  </div>
+
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={() => {
-                        setAuthorRole("Patient");
-                        if (!authorName.includes("Dr.")) setAuthorName("Mahin (Patient)");
-                      }}
-                      className={`p-2.5 rounded-xl border font-bold flex items-center justify-center gap-2 cursor-pointer transition ${
+                      disabled={currentRole === "Doctor"}
+                      onClick={() => handleRoleChange("Patient")}
+                      className={`p-2.5 rounded-xl border font-bold flex flex-col items-center justify-center gap-0.5 cursor-pointer transition ${
                         authorRole === "Patient"
                           ? "bg-[#DFF5EE] text-[#087F68] border-[#087F68]"
+                          : currentRole === "Doctor"
+                          ? "opacity-50 cursor-not-allowed bg-gray-50 border-gray-200 text-gray-400"
                           : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
                       }`}
                     >
-                      <span>Patient / Caregiver</span>
+                      <span className="text-xs">Patient / Caregiver</span>
+                      <span className="text-[10px] font-normal opacity-75">All healthcare providers</span>
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => {
-                        setAuthorRole("Doctor");
-                        setAuthorName("Dr. Ayesha Rahman, MBBS");
-                      }}
-                      className={`p-2.5 rounded-xl border font-bold flex items-center justify-center gap-2 cursor-pointer transition ${
+                      disabled={lockedCategory === "ambulance" || lockedCategory === "doctor"}
+                      onClick={() => handleRoleChange("Doctor")}
+                      className={`p-2.5 rounded-xl border font-bold flex flex-col items-center justify-center gap-0.5 cursor-pointer transition ${
                         authorRole === "Doctor"
                           ? "bg-purple-50 text-purple-700 border-purple-600"
+                          : (lockedCategory === "ambulance" || lockedCategory === "doctor")
+                          ? "opacity-40 cursor-not-allowed bg-gray-100 border-gray-200 text-gray-400"
                           : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
                       }`}
                     >
-                      <span>Registered Doctor</span>
+                      <span className="text-xs">Registered Doctor</span>
+                      <span className="text-[10px] font-normal opacity-75">Pharmacies & Suppliers only</span>
                     </button>
                   </div>
                 </div>
 
+                {/* Role Specific Policy Notice */}
+                {authorRole === "Doctor" ? (
+                  <div className="p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-900 text-xs flex items-start gap-2.5">
+                    <ShieldCheck size={16} className="text-purple-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold">Medical Council Protocol: </span>
+                      <span>
+                        Doctors evaluate <b>Pharmacies</b> and <b>Medicine Suppliers</b> on batch quality and cold-chain compliance. <b>Doctors cannot review ambulances or fellow doctors.</b>
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-3 rounded-xl bg-[#DFF5EE] border border-[#087F68]/30 text-[#087F68] text-xs flex items-start gap-2.5">
+                    <CheckCircle2 size={16} className="text-[#087F68] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold">Patient Review Authority: </span>
+                      <span>
+                        Only patients can submit reviews for <b>Ambulance Services</b> and <b>Specialist Doctors</b>, alongside pharmacies and drug companies.
+                      </span>
+                    </div>
+                  </div>
+                )}
+
                 {/* Target Entity Selector */}
                 <div className="space-y-1.5">
-                  <label className="font-bold text-gray-700 block">Select Provider / Company to Review:</label>
+                  <div className="flex items-center justify-between">
+                    <label className="font-bold text-gray-700 block">Select Provider / Company to Review:</label>
+                    {authorRole === "Doctor" && (
+                      <span className="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">
+                        Pharmacies & Suppliers Only
+                      </span>
+                    )}
+                  </div>
                   <select
                     value={targetId}
                     onChange={(e) => setTargetId(e.target.value)}
@@ -394,20 +511,25 @@ export default function ReviewSystem({
                         </option>
                       ))}
                     </optgroup>
-                    <optgroup label="Ambulance Services">
-                      {REVIEWABLE_ENTITIES.filter((e) => e.category === "ambulance").map((e) => (
-                        <option key={e.id} value={e.id}>
-                          {e.name} ({e.subtitle})
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="Doctors & Consultants">
-                      {REVIEWABLE_ENTITIES.filter((e) => e.category === "doctor").map((e) => (
-                        <option key={e.id} value={e.id}>
-                          {e.name}
-                        </option>
-                      ))}
-                    </optgroup>
+                    {/* Ambulances and Doctors can ONLY be reviewed by Patients */}
+                    {authorRole === "Patient" && (
+                      <>
+                        <optgroup label="Ambulance Services (Patient Reviews Only)">
+                          {REVIEWABLE_ENTITIES.filter((e) => e.category === "ambulance").map((e) => (
+                            <option key={e.id} value={e.id}>
+                              {e.name} ({e.subtitle})
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Doctors & Consultants (Patient Reviews Only)">
+                          {REVIEWABLE_ENTITIES.filter((e) => e.category === "doctor").map((e) => (
+                            <option key={e.id} value={e.id}>
+                              {e.name}
+                            </option>
+                          ))}
+                        </optgroup>
+                      </>
+                    )}
                   </select>
                 </div>
 
@@ -484,6 +606,14 @@ export default function ReviewSystem({
                     className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs text-gray-800 leading-relaxed"
                   />
                 </div>
+
+                {/* Error Banner */}
+                {errorMessage && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+                    <AlertCircle size={15} className="shrink-0" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
 
                 {/* Buttons */}
                 <div className="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
