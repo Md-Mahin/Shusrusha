@@ -1,9 +1,13 @@
 import ReviewSystem from "../components/ReviewSystem";
+import AmbulancePatientReviewsAnimation from "../components/AmbulancePatientReviewsAnimation";
 import { Star, ShieldCheck, Clock, Gauge } from "lucide-react";
 
 export default function AmbulanceReviews() {
   return (
     <div className="space-y-6">
+      {/* 0. Top Animated Ambulance Verified Reviews & Trust Banner */}
+      <AmbulancePatientReviewsAnimation />
+
       {/* Ambulance Performance Metrics Banner */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-2xs space-y-1">

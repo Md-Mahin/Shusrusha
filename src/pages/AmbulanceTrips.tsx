@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AmbulanceTripsAnimation from "../components/AmbulanceTripsAnimation";
 import {
   Navigation,
   MapPin,
@@ -84,6 +85,9 @@ export default function AmbulanceTrips() {
 
   return (
     <div className="space-y-6">
+      {/* 0. Top Animated Emergency Trips & GPS Dispatches Banner */}
+      <AmbulanceTripsAnimation />
+
       {/* Header */}
       <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

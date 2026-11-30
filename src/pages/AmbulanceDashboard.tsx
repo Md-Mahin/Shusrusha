@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import AmbulanceFleetAnimation from "../components/AmbulanceFleetAnimation";
 import {
   Ambulance,
   MapPin,
@@ -20,6 +21,9 @@ export default function AmbulanceDashboard() {
 
   return (
     <div className="space-y-8">
+      {/* 0. Top Animated Fleet Command & Dispatch Radar Banner */}
+      <AmbulanceFleetAnimation />
+
       {/* ---------------------------------------------------- */}
       {/* 1. HEADER & STATUS SWITCHER                          */}
       {/* ---------------------------------------------------- */}

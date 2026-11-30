@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AmbulanceGearAnimation from "../components/AmbulanceGearAnimation";
 import {
   Activity,
   Gauge,
@@ -14,6 +15,9 @@ export default function AmbulanceEquipment() {
 
   return (
     <div className="space-y-6">
+      {/* 0. Top Animated Life Support Gear & O2 Manifold Banner */}
+      <AmbulanceGearAnimation />
+
       {/* Header */}
       <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
