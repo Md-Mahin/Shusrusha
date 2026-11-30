@@ -10,6 +10,7 @@ import {
   Clock
 } from "lucide-react";
 import { useState } from "react";
+import PharmacyDispenseAnimation from "../components/PharmacyDispenseAnimation";
 
 const initialInventory = [
   {
@@ -83,6 +84,9 @@ export default function PharmacyDashboard() {
           Add Medicine
         </button>
       </div>
+
+      {/* Automated Medicine Dispensing & Packing Animation */}
+      <PharmacyDispenseAnimation />
 
       <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 flex items-center justify-between gap-4">
         <div>

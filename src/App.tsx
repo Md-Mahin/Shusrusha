@@ -5,6 +5,7 @@ import Emergency from "./pages/Emergency";
 import Pharmacies from "./pages/Pharmacies";
 import MedicalRecords from "./pages/MedicalRecords";
 import AIAssistant from "./pages/AIAssistant";
+import HealthEducation from "./pages/HealthEducation";
 import PharmacyDashboard from "./pages/PharmacyDashboard";
 import SettingsPage from "./pages/Settings";
 import SignedOut from "./pages/SignedOut";
@@ -29,6 +30,7 @@ function App() {
           <Route path="/patient/pharmacies" element={<Pharmacies />} />
           <Route path="/patient/medical-records" element={<MedicalRecords />} />
           <Route path="/patient/ai-assistant" element={<AIAssistant />} />
+          <Route path="/patient/health-education" element={<HealthEducation />} />
           <Route path="/patient/settings" element={<SettingsPage />} />
         </Route>
         <Route path="/pharmacy" element={<PharmacyLayout />}>

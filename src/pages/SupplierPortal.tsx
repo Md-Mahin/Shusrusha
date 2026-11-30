@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
 import logo from "../assets/Logo.jpg";
@@ -71,9 +72,9 @@ export default function SupplierPortal() {
     <div className="min-h-screen bg-[#F5FAF8]">
       <header className="bg-white border-b border-[#E7EFEB] px-5 md:px-8 py-4">
         <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3 hover:opacity-90 transition cursor-pointer" title="Go to initial page">
             <img src={logo} alt="Shusrusha logo" className="h-20 w-40 rounded-xl object-contain object-left" />
-          </div>
+          </Link>
         </div>
       </header>
       <PortalNavigation />

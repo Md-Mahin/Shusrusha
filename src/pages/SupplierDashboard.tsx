@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import SupplierWarehouseAnimation from "../components/SupplierWarehouseAnimation";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -96,6 +97,9 @@ export default function SupplierDashboard() {
           <span>Active Fleet: <b>6 Vans Dispatched</b></span>
         </div>
       </section>
+
+      {/* Wholesale Depot Forklift & Loading Dock Animation */}
+      <SupplierWarehouseAnimation />
 
       {/* KPI Overview Grid */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

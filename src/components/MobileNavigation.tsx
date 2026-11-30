@@ -5,6 +5,7 @@ import {
   CalendarClock,
   ClipboardList,
   FileText,
+  GraduationCap,
   LayoutDashboard,
   Package,
   Pill,
@@ -18,6 +19,7 @@ const patientLinks = [
   { label: "Pharmacy", path: "/patient/pharmacies", icon: Pill },
   { label: "Records", path: "/patient/medical-records", icon: FileText },
   { label: "AI", path: "/patient/ai-assistant", icon: Bot },
+  { label: "Learn", path: "/patient/health-education", icon: GraduationCap },
 ];
 
 const pharmacyLinks = [
@@ -42,7 +44,12 @@ export default function MobileNavigation() {
     : pathname.startsWith("/supplier")
       ? supplierLinks
       : patientLinks;
-  const gridColumns = links === pharmacyLinks ? "grid-cols-4" : "grid-cols-5";
+  const gridColumns =
+    links === pharmacyLinks
+      ? "grid-cols-4"
+      : links === supplierLinks
+        ? "grid-cols-5"
+        : "grid-cols-6";
 
   return (
     <nav aria-label="Portal navigation" className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-[#E7EFEB] md:hidden">

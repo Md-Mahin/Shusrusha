@@ -11,6 +11,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import HospitalTransitAnimation from "../components/HospitalTransitAnimation";
 
 const hospitals = [
   {
@@ -56,6 +57,9 @@ export default function PatientDashboard() {
           Dhaka, Bangladesh
         </div>
       </section>
+
+      {/* Medical Stretcher Transit Animation */}
+      <HospitalTransitAnimation />
 
       <section className="bg-[#087F68] rounded-3xl p-7 md:p-9 text-white relative overflow-hidden">
         <div className="relative z-10 max-w-xl">

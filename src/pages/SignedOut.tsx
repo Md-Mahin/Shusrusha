@@ -6,7 +6,9 @@ export default function SignedOut() {
   return (
     <main className="min-h-screen bg-[#F5FAF8] flex items-center justify-center p-5">
       <section className="w-full max-w-lg bg-white border border-[#E7EFEB] rounded-3xl p-8 text-center shadow-sm">
-        <img src={logo} alt="Shusrusha logo" className="mx-auto h-11 w-11 rounded-xl object-contain" />
+        <Link to="/" className="inline-block hover:opacity-90 transition cursor-pointer" title="Go to initial page">
+          <img src={logo} alt="Shusrusha logo" className="mx-auto h-11 w-11 rounded-xl object-contain" />
+        </Link>
         <h1 className="mt-5 text-2xl font-bold text-[#172D2A]">You’re signed out</h1>
         <p className="mt-2 text-sm text-gray-500">This prototype has no connected login session. You can return to either demo workspace.</p>
         <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">

@@ -1,16 +1,16 @@
 
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Ambulance,
   Pill,
   FileText,
   Bot,
+  GraduationCap,
   Settings,
   LogOut
 } from "lucide-react";
 import logo from "../assets/Logo.jpg";
-import DeployVersionBadge from "./DeployVersionBadge";
 
 const patientLinks = [
   { name: "Dashboard", path: "/patient", icon: LayoutDashboard },
@@ -18,6 +18,7 @@ const patientLinks = [
   { name: "Pharmacies", path: "/patient/pharmacies", icon: Pill },
   { name: "Medical Records", path: "/patient/medical-records", icon: FileText },
   { name: "AI Assistant", path: "/patient/ai-assistant", icon: Bot },
+  { name: "Health Education", path: "/patient/health-education", icon: GraduationCap },
 ];
 
 const pharmacyLinks = [
@@ -35,9 +36,9 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
   return (
     <aside className="hidden md:flex w-64 h-screen sticky top-0 bg-white border-r border-[#E7EFEB] flex-col justify-between p-5 shrink-0 z-30">
       <div className="flex-1 min-h-0 flex flex-col overflow-y-auto pr-1">
-        <div className="flex items-center gap-3 mb-8 shrink-0">
+        <Link to="/" className="flex items-center gap-3 mb-8 shrink-0 hover:opacity-90 transition cursor-pointer" title="Go to initial page">
           <img src={logo} alt="Shusrusha logo" className="h-16 w-36 object-contain object-left" />
-        </div>
+        </Link>
 
         <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3 shrink-0">
           MAIN MENU
@@ -88,8 +89,6 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
           <LogOut size={18} />
           <span>Logout</span>
         </button>
-
-        <DeployVersionBadge />
       </div>
     </aside>
   );

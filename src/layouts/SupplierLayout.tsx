@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   CalendarClock,
   ClipboardList,
@@ -13,7 +13,6 @@ import {
 import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
-import DeployVersionBadge from "../components/DeployVersionBadge";
 import logo from "../assets/Logo.jpg";
 
 const supplierLinks = [
@@ -32,7 +31,11 @@ export default function SupplierLayout() {
       {/* Fixed Left Sidebar */}
       <aside className="hidden md:flex w-64 h-screen sticky top-0 bg-white border-r border-[#E7EFEB] flex-col justify-between p-5 shrink-0 z-30">
         <div className="flex-1 min-h-0 flex flex-col overflow-y-auto pr-1">
-          <div className="flex flex-col items-start mb-6 shrink-0">
+          <Link
+            to="/"
+            className="flex flex-col items-start mb-6 shrink-0 hover:opacity-90 transition cursor-pointer"
+            title="Go to initial page"
+          >
             <img
               src={logo}
               alt="Shusrusha logo"
@@ -42,7 +45,7 @@ export default function SupplierLayout() {
               <Truck size={13} />
               <span>Supplier Portal</span>
             </div>
-          </div>
+          </Link>
 
           <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3 shrink-0">
             Wholesale Hub
@@ -102,7 +105,6 @@ export default function SupplierLayout() {
             <LogOut size={18} />
             <span>Logout</span>
           </button>
-          <DeployVersionBadge />
         </div>
       </aside>
 

@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   ClipboardList,
   LayoutDashboard,
@@ -26,7 +26,11 @@ export default function PharmacyLayout() {
     <div className="min-h-screen bg-[#F5FAF8] flex">
       <aside className="hidden md:flex w-64 h-screen sticky top-0 bg-white border-r border-[#E7EFEB] flex-col justify-between p-5 shrink-0 z-30">
         <div className="flex-1 min-h-0 flex flex-col overflow-y-auto pr-1">
-          <div className="flex flex-col items-start mb-8 shrink-0">
+          <Link
+            to="/"
+            className="flex flex-col items-start mb-8 shrink-0 hover:opacity-90 transition cursor-pointer"
+            title="Go to initial page"
+          >
             <img
               src={logo}
               alt="Shusrusha logo"
@@ -35,7 +39,7 @@ export default function PharmacyLayout() {
             <p className="text-xs text-gray-400 mt-2">
               Pharmacy Portal
             </p>
-          </div>
+          </Link>
 
           <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3 shrink-0">
             Workspace
