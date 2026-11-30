@@ -40,7 +40,7 @@ export default function PharmacyRestockAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#FEF3C7" />
 
             {/* 1. CENTRAL LOGISTICS DELIVERY VAN & CARGO CRATE */}
-            <g transform="translate(142, 28)">
+            <g transform="translate(142, 59)">
               {/* Truck Cargo Box */}
               <rect x="0" y="8" width="62" height="48" rx="5" fill="#FFFFFF" stroke="#087F68" strokeWidth="2.5" />
               {/* Cargo Door Lines */}
@@ -86,9 +86,9 @@ export default function PharmacyRestockAnimation() {
                 scale: [0.98, 1.02, 0.98]
               }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transformOrigin: "115px 55px" }}
+              style={{ transformOrigin: "112px 105px" }}
             >
-              <g transform="translate(95, 38)">
+              <g transform="translate(95, 87)">
                 {/* Wooden Pallet Base */}
                 <rect x="0" y="32" width="34" height="6" rx="1.5" fill="#B45309" stroke="#92400E" strokeWidth="1" />
                 {/* Heavy Batch Crate */}
@@ -107,14 +107,14 @@ export default function PharmacyRestockAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(12, 50)">
+              <g transform="translate(10, 42)">
                 <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#D97706" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#FEF3C7" />
-                <circle cx="15" cy="17" r="2.5" fill="#D97706" />
-                <text x="68" y="15" textAnchor="middle" fill="#92400E" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+                <circle cx="13" cy="17" r="5" fill="#FEF3C7" />
+                <circle cx="13" cy="17" r="2.5" fill="#D97706" />
+                <text x="24" y="14.5" textAnchor="start" fill="#92400E" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   B2B REPLENISH: ACTIVE
                 </text>
-                <text x="68" y="26" textAnchor="middle" fill="#B45309" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#B45309" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Distributor Fleet Dispatched
                 </text>
               </g>
@@ -125,14 +125,14 @@ export default function PharmacyRestockAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(254, 45)">
-                <rect x="0" y="0" width="118" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#DFF5EE" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="64" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(246, 42)">
+                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="6" fill="#DFF5EE" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   RESTOCK: 4 ORDERS
                 </text>
-                <text x="64" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   1 Pending · 1 Approved
                 </text>
               </g>

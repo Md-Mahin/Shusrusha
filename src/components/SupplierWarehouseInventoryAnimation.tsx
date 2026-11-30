@@ -40,7 +40,7 @@ export default function SupplierWarehouseInventoryAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#D2EFE5" />
 
             {/* 1. INDUSTRIAL HIGH-BAY WAREHOUSE RACK (Center) */}
-            <g transform="translate(142, 20)">
+            <g transform="translate(142, 34)">
               {/* Vertical Steel Uprights */}
               <rect x="0" y="4" width="6" height="84" rx="2" fill="#1E293B" />
               <rect x="94" y="4" width="6" height="84" rx="2" fill="#1E293B" />
@@ -95,14 +95,14 @@ export default function SupplierWarehouseInventoryAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(10, 50)">
+              <g transform="translate(10, 48)">
                 <rect x="0" y="0" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#DFF5EE" />
-                <path d="M13 17 L14.5 18.5 L17.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="68" y="15" textAnchor="middle" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+                <circle cx="13" cy="17" r="5" fill="#DFF5EE" />
+                <path d="M11 17 L12.5 18.5 L15.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   DEPOT BUFFER: 4,800 CTN
                 </text>
-                <text x="68" y="26" textAnchor="middle" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   6 Core SKUs · 1 Low Buffer
                 </text>
               </g>
@@ -113,14 +113,14 @@ export default function SupplierWarehouseInventoryAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(254, 45)">
-                <rect x="0" y="0" width="120" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="64" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(248, 45)">
+                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   DGDA SEAL: 100% PASS
                 </text>
-                <text x="64" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Govt Quality Verified
                 </text>
               </g>

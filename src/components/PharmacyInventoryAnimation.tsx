@@ -40,7 +40,7 @@ export default function PharmacyInventoryAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#D2EFE5" />
 
             {/* 1. DISPENSARY STOCK SHELVES & MEDICINE PACKAGES */}
-            <g transform="translate(142, 22)">
+            <g transform="translate(142, 42)">
               {/* Shelf Back Rack */}
               <rect x="0" y="4" width="96" height="76" rx="6" fill="#FFFFFF" stroke="#087F68" strokeWidth="2.5" />
               {/* Shelf Divider Bar */}
@@ -102,14 +102,14 @@ export default function PharmacyInventoryAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(16, 50)">
-                <rect x="0" y="0" width="118" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#DFF5EE" />
-                <path d="M13 17 L14.5 18.5 L17.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="64" y="15" textAnchor="middle" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(10, 48)">
+                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="5" fill="#DFF5EE" />
+                <path d="M11 17 L12.5 18.5 L15.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   STOCK LEVEL: 94%
                 </text>
-                <text x="64" y="26" textAnchor="middle" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   5 Items · 2 Low Stock
                 </text>
               </g>
@@ -120,14 +120,14 @@ export default function PharmacyInventoryAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 2.9, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(254, 45)">
-                <rect x="0" y="0" width="118" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="64" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(248, 45)">
+                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   BARCODE SCAN: OK
                 </text>
-                <text x="64" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Verified Batch Valid
                 </text>
               </g>

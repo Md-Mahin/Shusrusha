@@ -40,7 +40,7 @@ export default function SupplierBatchTrackerAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#DBEAFE" />
 
             {/* 1. CENTRAL MEDICINE VIAL / BOTTLE WITH BATCH LOT CODE */}
-            <g transform="translate(136, 22)">
+            <g transform="translate(136, 38)">
               {/* Bottle Cap */}
               <rect x="18" y="4" width="28" height="10" rx="2.5" fill="#0284C7" stroke="#0369A1" strokeWidth="1.5" />
               {/* Bottle Neck */}
@@ -62,7 +62,7 @@ export default function SupplierBatchTrackerAnimation() {
             </g>
 
             {/* 2. CIRCULAR EXPIRY COUNTDOWN GAUGE (Center-Right) */}
-            <g transform="translate(205, 30)">
+            <g transform="translate(205, 46)">
               {/* Dial Track Ring */}
               <circle cx="32" cy="32" r="28" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="4" />
               {/* Safe Green Progress Ring Arc */}
@@ -108,14 +108,14 @@ export default function SupplierBatchTrackerAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(12, 50)">
-                <rect x="0" y="0" width="122" height="34" rx="8" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#E0F2FE" />
-                <circle cx="15" cy="17" r="2.5" fill="#0284C7" />
-                <text x="66" y="15" textAnchor="middle" fill="#0369A1" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(10, 48)">
+                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="5" fill="#E0F2FE" />
+                <circle cx="13" cy="17" r="2.5" fill="#0284C7" />
+                <text x="24" y="14.5" textAnchor="start" fill="#0369A1" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   BATCH: BEX-2024-NP9
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#0284C7" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#0284C7" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   15,000 Units Available
                 </text>
               </g>
@@ -126,14 +126,14 @@ export default function SupplierBatchTrackerAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(254, 45)">
-                <rect x="0" y="0" width="122" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="66" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(248, 45)">
+                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   EXPIRY: 215 DAYS
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Verified Safe to Dispense
                 </text>
               </g>

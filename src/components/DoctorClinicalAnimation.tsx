@@ -121,14 +121,14 @@ export default function DoctorClinicalAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(16, 75)">
-                <rect x="0" y="0" width="118" height="28" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="15" cy="14" r="5" fill="#DFF5EE" />
-                <circle cx="15" cy="14" r="2.5" fill="#087F68" />
-                <text x="62" y="13" textAnchor="middle" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(12, 72)">
+                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="5" fill="#DFF5EE" />
+                <circle cx="13" cy="17" r="2.5" fill="#087F68" />
+                <text x="24" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   OPD QUEUE: 4 ACTIVE
                 </text>
-                <text x="62" y="22" textAnchor="middle" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Room 402 · 12 Remaining
                 </text>
               </g>
@@ -139,14 +139,14 @@ export default function DoctorClinicalAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(252, 40)">
-                <rect x="0" y="0" width="118" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="16" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M13 17 L15.5 19.5 L19.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="64" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(248, 40)">
+                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   ECG: NORMAL SINUS
                 </text>
-                <text x="64" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   76 BPM · 126/82 mmHg
                 </text>
               </g>

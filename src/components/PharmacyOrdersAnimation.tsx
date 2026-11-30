@@ -43,9 +43,9 @@ export default function PharmacyOrdersAnimation() {
             <motion.g
               animate={{ y: [-2, 2, -2] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transformOrigin: "190px 65px" }}
+              style={{ transformOrigin: "190px 105px" }}
             >
-              <g transform="translate(150, 24)">
+              <g transform="translate(150, 42)">
                 {/* Paper Bag Handle */}
                 <path
                   d="M26 18 C26 6, 54 6, 54 18"
@@ -84,9 +84,9 @@ export default function PharmacyOrdersAnimation() {
                 rotate: [-8, 4, -8]
               }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transformOrigin: "140px 50px" }}
+              style={{ transformOrigin: "140px 105px" }}
             >
-              <g transform="translate(120, 32)">
+              <g transform="translate(120, 80)">
                 <rect x="0" y="8" width="22" height="34" rx="4" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.8" />
                 <rect x="5" y="2" width="12" height="6" rx="2" fill="#0284C7" />
                 <rect x="4" y="18" width="14" height="12" rx="1" fill="#BAE6FD" />
@@ -98,14 +98,14 @@ export default function PharmacyOrdersAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(14, 50)">
-                <rect x="0" y="0" width="122" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#DFF5EE" />
-                <path d="M13 17 L14.5 18.5 L17.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="66" y="15" textAnchor="middle" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(10, 48)">
+                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="5" fill="#DFF5EE" />
+                <path d="M11 17 L12.5 18.5 L15.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   DISPATCH: 5 ORDERS
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   1 Pending · 1 Processing
                 </text>
               </g>
@@ -116,14 +116,14 @@ export default function PharmacyOrdersAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(252, 45)">
-                <rect x="0" y="0" width="122" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="66" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(248, 45)">
+                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   READY FOR PICKUP
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Sealed & Barcoded
                 </text>
               </g>

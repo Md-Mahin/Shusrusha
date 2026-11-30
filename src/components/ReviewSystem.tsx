@@ -275,8 +275,7 @@ export default function ReviewSystem({
                 ? [
                     { id: "all" as const, label: "All Audits & Feedback", icon: Filter },
                     { id: "pharmacy" as const, label: "Pharmacies", icon: Pill },
-                    { id: "supplier" as const, label: "Drug Companies & Suppliers", icon: Building2 },
-                    { id: "doctor" as const, label: "Patient Reviews for Me", icon: UserCheck }
+                    { id: "supplier" as const, label: "Drug Companies & Suppliers", icon: Building2 }
                   ]
                 : [
                     { id: "all" as const, label: "All Reviews", icon: Filter },
@@ -598,14 +597,14 @@ export default function ReviewSystem({
                     {/* Ambulances and Doctors can ONLY be reviewed by Patients */}
                     {authorRole === "Patient" && (
                       <>
-                        <optgroup label="Ambulance Services (Patient Reviews Only)">
+                        <optgroup label="Ambulances">
                           {REVIEWABLE_ENTITIES.filter((e) => e.category === "ambulance").map((e) => (
                             <option key={e.id} value={e.id}>
                               {e.name} ({e.subtitle})
                             </option>
                           ))}
                         </optgroup>
-                        <optgroup label="Doctors & Consultants (Patient Reviews Only)">
+                        <optgroup label="Doctors">
                           {REVIEWABLE_ENTITIES.filter((e) => e.category === "doctor").map((e) => (
                             <option key={e.id} value={e.id}>
                               {e.name}

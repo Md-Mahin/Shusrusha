@@ -106,14 +106,14 @@ export default function DoctorAppointmentsAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(12, 50)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#4F46E5" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#EEF2FF" />
-                <circle cx="15" cy="17" r="2.5" fill="#EF4444" />
-                <text x="68" y="15" textAnchor="middle" fill="#312E81" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(10, 48)">
+                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#4F46E5" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="5" fill="#EEF2FF" />
+                <circle cx="13" cy="17" r="2.5" fill="#EF4444" />
+                <text x="24" y="14.5" textAnchor="start" fill="#312E81" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   TRIAGE: RED / YLW / GRN
                 </text>
-                <text x="68" y="26" textAnchor="middle" fill="#6366F1" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#6366F1" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   2 Urgent · 12 Stable OPD
                 </text>
               </g>
@@ -124,14 +124,14 @@ export default function DoctorAppointmentsAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(258, 48)">
-                <rect x="0" y="0" width="114" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="64" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(248, 45)">
+                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   TOKEN: #TK-04
                 </text>
-                <text x="64" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Mahin R. · 10:30 AM
                 </text>
               </g>

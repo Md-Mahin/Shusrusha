@@ -123,14 +123,14 @@ export default function SupplierDemandAIAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(12, 50)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#9333EA" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#F3E8FF" />
-                <path d="M12 19 L15 14 L18 19" stroke="#9333EA" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <text x="66" y="15" textAnchor="middle" fill="#6B21A8" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(10, 48)">
+                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#9333EA" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="5" fill="#F3E8FF" />
+                <path d="M10 19 L13 14 L16 19" stroke="#9333EA" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#6B21A8" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   AI PREDICT: +145% SURGE
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#9333EA" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#9333EA" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Dengue IV Saline Peak
                 </text>
               </g>
@@ -141,14 +141,14 @@ export default function SupplierDemandAIAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(252, 45)">
+              <g transform="translate(248, 45)">
                 <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#E11D48" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#FEE2E2" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#E11D48" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="66" y="15" textAnchor="middle" fill="#9F1239" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+                <circle cx="13" cy="17" r="6" fill="#FEE2E2" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#E11D48" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#9F1239" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   EPIDEMIC BUFFER: READY
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#BE123C" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#BE123C" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Pre-order 1,200 Cartons
                 </text>
               </g>

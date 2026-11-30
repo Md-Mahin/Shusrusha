@@ -40,7 +40,7 @@ export default function AmbulanceGearAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#D1FAE5" />
 
             {/* 1. MEDICAL O2 CYLINDER TANK (Center-Left) */}
-            <g transform="translate(136, 20)">
+            <g transform="translate(136, 38)">
               {/* Cylinder Valve / Top Manifold */}
               <rect x="10" y="2" width="12" height="8" rx="2" fill="#047857" stroke="#065F46" strokeWidth="1.2" />
               <rect x="8" y="10" width="16" height="4" rx="1.5" fill="#10B981" />
@@ -57,7 +57,7 @@ export default function AmbulanceGearAnimation() {
             </g>
 
             {/* 2. CIRCULAR PRESSURE DIAL & FLOWMETER (Center-Right) */}
-            <g transform="translate(180, 24)">
+            <g transform="translate(178, 42)">
               {/* Dial Body */}
               <circle cx="36" cy="36" r="28" fill="#FFFFFF" stroke="#059669" strokeWidth="2.5" />
               <circle cx="36" cy="36" r="23" fill="#F0FDF4" />
@@ -93,14 +93,14 @@ export default function AmbulanceGearAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(10, 50)">
+              <g transform="translate(10, 48)">
                 <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#059669" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#D1FAE5" />
-                <circle cx="15" cy="17" r="2.5" fill="#059669" />
-                <text x="68" y="15" textAnchor="middle" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+                <circle cx="13" cy="17" r="5" fill="#D1FAE5" />
+                <circle cx="13" cy="17" r="2.5" fill="#059669" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   O2 CYLINDER: 1450 PSI
                 </text>
-                <text x="68" y="26" textAnchor="middle" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   88% Full · Dual Manifold
                 </text>
               </g>
@@ -111,14 +111,14 @@ export default function AmbulanceGearAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(254, 45)">
+              <g transform="translate(248, 45)">
                 <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="66" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   ALS VENTILATOR: 100%
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Certified Pre-Shift Pass
                 </text>
               </g>

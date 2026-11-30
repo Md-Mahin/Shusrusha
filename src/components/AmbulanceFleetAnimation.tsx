@@ -40,7 +40,7 @@ export default function AmbulanceFleetAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#FCE7F3" />
 
             {/* 1. CENTRAL ICU HIGH-ROOF AMBULANCE */}
-            <g transform="translate(140, 24)">
+            <g transform="translate(140, 59)">
               {/* Ambulance Main Boxy Body */}
               <rect x="0" y="10" width="68" height="46" rx="5" fill="#FFFFFF" stroke="#E11D48" strokeWidth="2.5" />
               {/* Rear Door Line */}
@@ -126,14 +126,14 @@ export default function AmbulanceFleetAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(12, 50)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#E11D48" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#FFE4E6" />
-                <circle cx="15" cy="17" r="2.5" fill="#E11D48" />
-                <text x="66" y="15" textAnchor="middle" fill="#9F1239" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(10, 42)">
+                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#E11D48" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="5" fill="#FFE4E6" />
+                <circle cx="13" cy="17" r="2.5" fill="#E11D48" />
+                <text x="24" y="14.5" textAnchor="start" fill="#9F1239" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   DISPATCH: UNIT-04 ICU
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#BE123C" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#BE123C" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   ALS Life Support Onboard
                 </text>
               </g>
@@ -144,14 +144,14 @@ export default function AmbulanceFleetAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(252, 45)">
+              <g transform="translate(248, 42)">
                 <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="66" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   RADAR: DHANMONDI 27
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Station Standby Ready
                 </text>
               </g>

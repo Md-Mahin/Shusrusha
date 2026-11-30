@@ -82,9 +82,9 @@ export default function SupplierRequestsAnimation() {
                 y: [-1, 2, -1]
               }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transformOrigin: "105px 60px" }}
+              style={{ transformOrigin: "105px 105px" }}
             >
-              <g transform="translate(90, 42)">
+              <g transform="translate(90, 84)">
                 {/* Pallet Base */}
                 <rect x="0" y="34" width="32" height="5" rx="1.5" fill="#B45309" />
                 {/* Stacked Bulk Box 1 */}
@@ -100,14 +100,14 @@ export default function SupplierRequestsAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(12, 50)">
-                <rect x="0" y="0" width="122" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="5" fill="#DFF5EE" />
-                <circle cx="15" cy="17" r="2.5" fill="#087F68" />
-                <text x="66" y="15" textAnchor="middle" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(10, 48)">
+                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+                <circle cx="13" cy="17" r="5" fill="#DFF5EE" />
+                <circle cx="13" cy="17" r="2.5" fill="#087F68" />
+                <text x="24" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   B2B QUEUE: 4 ACTIVE
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   2 Pending · 2 Accepted
                 </text>
               </g>
@@ -118,14 +118,14 @@ export default function SupplierRequestsAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(252, 45)">
+              <g transform="translate(248, 45)">
                 <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="15" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M12 17 L14.5 19.5 L18.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="66" y="15" textAnchor="middle" fill="#065F46" fontSize="8" fontWeight="900" fontFamily="sans-serif">
+                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
+                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
                   STATUS: DISPATCH READY
                 </text>
-                <text x="66" y="26" textAnchor="middle" fill="#047857" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
                   Verified Depot Lot Allocated
                 </text>
               </g>
