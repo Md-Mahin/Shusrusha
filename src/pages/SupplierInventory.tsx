@@ -1,0 +1,546 @@
+import { useMemo, useState, type FormEvent } from "react";
+import {
+  AlertTriangle,
+  Boxes,
+  CheckCircle2,
+  Package,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+  X,
+} from "lucide-react";
+
+type StockStatus = "Plentiful" | "Adequate" | "Low Buffer";
+
+type WholesaleProduct = {
+  id: number;
+  name: string;
+  generic: string;
+  category: string;
+  manufacturer: string;
+  stockCartons: number;
+  unitsPerCarton: number;
+  wholesalePrice: number;
+  moq: number;
+  status: StockStatus;
+};
+
+const initialInventory: WholesaleProduct[] = [
+  {
+    id: 1,
+    name: "Napa 500mg",
+    generic: "Paracetamol",
+    category: "Pain Relief",
+    manufacturer: "Beximco Pharmaceuticals",
+    stockCartons: 1500,
+    unitsPerCarton: 100,
+    wholesalePrice: 12,
+    moq: 50,
+    status: "Plentiful",
+  },
+  {
+    id: 2,
+    name: "Normal Saline 1000ml",
+    generic: "0.9% Sodium Chloride IV",
+    category: "Infusion & Fluids",
+    manufacturer: "Beximco Infusions Ltd.",
+    stockCartons: 240,
+    unitsPerCarton: 20,
+    wholesalePrice: 70,
+    moq: 20,
+    status: "Low Buffer",
+  },
+  {
+    id: 3,
+    name: "Seclo 20mg",
+    generic: "Omeprazole",
+    category: "Gastric",
+    manufacturer: "Square Pharmaceuticals",
+    stockCartons: 800,
+    unitsPerCarton: 50,
+    wholesalePrice: 65,
+    moq: 25,
+    status: "Adequate",
+  },
+  {
+    id: 4,
+    name: "Ace 500mg",
+    generic: "Paracetamol",
+    category: "Pain Relief",
+    manufacturer: "Square Pharmaceuticals",
+    stockCartons: 1200,
+    unitsPerCarton: 100,
+    wholesalePrice: 10,
+    moq: 50,
+    status: "Plentiful",
+  },
+  {
+    id: 5,
+    name: "Monas 10mg",
+    generic: "Montelukast",
+    category: "Respiratory",
+    manufacturer: "Incepta Pharmaceuticals",
+    stockCartons: 120,
+    unitsPerCarton: 30,
+    wholesalePrice: 15,
+    moq: 15,
+    status: "Low Buffer",
+  },
+  {
+    id: 6,
+    name: "Napa Extend 665mg",
+    generic: "Paracetamol Modified Release",
+    category: "Pain Relief",
+    manufacturer: "Beximco Pharmaceuticals",
+    stockCartons: 600,
+    unitsPerCarton: 80,
+    wholesalePrice: 25,
+    moq: 20,
+    status: "Adequate",
+  },
+  {
+    id: 7,
+    name: "Ciprocin 500mg",
+    generic: "Ciprofloxacin",
+    category: "Antibiotics",
+    manufacturer: "Square Pharmaceuticals",
+    stockCartons: 450,
+    unitsPerCarton: 40,
+    wholesalePrice: 140,
+    moq: 10,
+    status: "Adequate",
+  },
+  {
+    id: 8,
+    name: "Oral Rehydration Salts (ORS)",
+    generic: "Electrolyte Formula",
+    category: "Infusion & Fluids",
+    manufacturer: "SMC Enterprise Ltd.",
+    stockCartons: 2100,
+    unitsPerCarton: 200,
+    wholesalePrice: 6,
+    moq: 100,
+    status: "Plentiful",
+  },
+];
+
+const categories = [
+  "All",
+  "Pain Relief",
+  "Gastric",
+  "Infusion & Fluids",
+  "Respiratory",
+  "Antibiotics",
+] as const;
+
+export default function SupplierInventory() {
+  const [inventory, setInventory] = useState<WholesaleProduct[]>(initialInventory);
+  const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState<string>("All");
+  const [showModal, setShowModal] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+
+  // Form state
+  const [name, setName] = useState("");
+  const [generic, setGeneric] = useState("");
+  const [category, setCategory] = useState("Pain Relief");
+  const [manufacturer, setManufacturer] = useState("Square Pharmaceuticals");
+  const [stockCartons, setStockCartons] = useState("100");
+  const [wholesalePrice, setWholesalePrice] = useState("15");
+  const [moq, setMoq] = useState("20");
+
+  const filteredInventory = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return inventory.filter((item) => {
+      const matchesSearch =
+        item.name.toLowerCase().includes(q) ||
+        item.generic.toLowerCase().includes(q) ||
+        item.manufacturer.toLowerCase().includes(q);
+      const matchesCategory =
+        categoryFilter === "All" || item.category === categoryFilter;
+      return matchesSearch && matchesCategory;
+    });
+  }, [inventory, search, categoryFilter]);
+
+  function resetForm() {
+    setName("");
+    setGeneric("");
+    setCategory("Pain Relief");
+    setManufacturer("Square Pharmaceuticals");
+    setStockCartons("100");
+    setWholesalePrice("15");
+    setMoq("20");
+    setEditingId(null);
+    setShowModal(false);
+  }
+
+  function handleSave(e: FormEvent) {
+    e.preventDefault();
+    const stock = Number(stockCartons) || 0;
+    const status: StockStatus =
+      stock > 500 ? "Plentiful" : stock > 200 ? "Adequate" : "Low Buffer";
+
+    if (editingId) {
+      setInventory((prev) =>
+        prev.map((item) =>
+          item.id === editingId
+            ? {
+                ...item,
+                name: name.trim(),
+                generic: generic.trim(),
+                category,
+                manufacturer,
+                stockCartons: stock,
+                wholesalePrice: Number(wholesalePrice) || 0,
+                moq: Number(moq) || 10,
+                status,
+              }
+            : item
+        )
+      );
+    } else {
+      const newItem: WholesaleProduct = {
+        id: Date.now(),
+        name: name.trim(),
+        generic: generic.trim(),
+        category,
+        manufacturer,
+        stockCartons: stock,
+        unitsPerCarton: 50,
+        wholesalePrice: Number(wholesalePrice) || 0,
+        moq: Number(moq) || 10,
+        status,
+      };
+      setInventory((prev) => [newItem, ...prev]);
+    }
+    resetForm();
+  }
+
+  function handleEdit(item: WholesaleProduct) {
+    setEditingId(item.id);
+    setName(item.name);
+    setGeneric(item.generic);
+    setCategory(item.category);
+    setManufacturer(item.manufacturer);
+    setStockCartons(item.stockCartons.toString());
+    setWholesalePrice(item.wholesalePrice.toString());
+    setMoq(item.moq.toString());
+    setShowModal(true);
+  }
+
+  function handleDelete(id: number) {
+    setInventory((prev) => prev.filter((item) => item.id !== id));
+  }
+
+  const totalSKUs = inventory.length;
+  const lowBufferCount = inventory.filter((i) => i.status === "Low Buffer").length;
+
+  return (
+    <div className="space-y-7">
+      {/* Header */}
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium text-gray-500">Warehouse Operations</p>
+          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
+            Wholesale Depot Inventory
+          </h1>
+          <p className="text-gray-500 mt-1">
+            Manage bulk medication stocks, DGDA-registered manufacturers, and wholesale pricing.
+          </p>
+        </div>
+
+        <button
+          onClick={() => {
+            resetForm();
+            setShowModal(true);
+          }}
+          className="px-5 py-3 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white font-semibold text-xs flex items-center justify-center gap-2 transition self-start sm:self-auto shadow-sm"
+        >
+          <Plus size={16} />
+          <span>Add Bulk SKU</span>
+        </button>
+      </section>
+
+      {/* KPI Stats */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <div className="flex items-center justify-between text-gray-500 text-xs">
+            <span>ACTIVE SKUS</span>
+            <Package size={18} className="text-[#087F68]" />
+          </div>
+          <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">{totalSKUs}</h3>
+          <p className="text-xs text-gray-400 mt-1">Registered pharmaceuticals</p>
+        </div>
+
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <div className="flex items-center justify-between text-gray-500 text-xs">
+            <span>TOTAL STOCK CARTONS</span>
+            <Boxes size={18} className="text-blue-600" />
+          </div>
+          <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">
+            {inventory.reduce((sum, item) => sum + item.stockCartons, 0).toLocaleString()}
+          </h3>
+          <p className="text-xs text-gray-400 mt-1">Stored across central depot</p>
+        </div>
+
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
+          <div className="flex items-center justify-between text-gray-500 text-xs">
+            <span>LOW BUFFER ALERTS</span>
+            <AlertTriangle size={18} className="text-orange-500" />
+          </div>
+          <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">{lowBufferCount}</h3>
+          <p className="text-xs text-gray-400 mt-1">Require manufacturer restock</p>
+        </div>
+      </section>
+
+      {/* Filter and Search Bar */}
+      <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          {/* Category Filter Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setCategoryFilter(cat)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                  categoryFilter === cat
+                    ? "bg-[#087F68] text-white shadow-sm"
+                    : "bg-gray-50 text-gray-600 hover:bg-gray-100"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Search Box */}
+          <div className="flex items-center gap-2 bg-[#F5FAF8] border border-[#EEF2F0] rounded-xl px-3.5 py-2.5 sm:w-72">
+            <Search size={16} className="text-gray-400 shrink-0" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by name, generic, or pharma..."
+              className="bg-transparent outline-none text-xs w-full text-gray-700"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Inventory Table */}
+      <div className="bg-white border border-[#E7EFEB] rounded-2xl overflow-hidden shadow-sm">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-[#F5FAF8] border-b border-[#E7EFEB] text-gray-500 uppercase font-semibold">
+              <tr>
+                <th className="px-5 py-4">Medicine & Generic</th>
+                <th className="px-4 py-4">Manufacturer</th>
+                <th className="px-4 py-4">Category</th>
+                <th className="px-4 py-4">Depot Stock</th>
+                <th className="px-4 py-4">Wholesale Price</th>
+                <th className="px-4 py-4">MOQ</th>
+                <th className="px-4 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#EEF2F0]">
+              {filteredInventory.map((item) => (
+                <tr key={item.id} className="hover:bg-gray-50/70 transition">
+                  <td className="px-5 py-4">
+                    <p className="font-bold text-[#172D2A] text-sm">{item.name}</p>
+                    <p className="text-gray-400 mt-0.5">{item.generic}</p>
+                  </td>
+                  <td className="px-4 py-4 font-medium text-gray-700">
+                    {item.manufacturer}
+                  </td>
+                  <td className="px-4 py-4">
+                    <span className="px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium text-[11px]">
+                      {item.category}
+                    </span>
+                  </td>
+                  <td className="px-4 py-4">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-gray-800">
+                        {item.stockCartons.toLocaleString()} cartons
+                      </span>
+                      <span
+                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                          item.status === "Plentiful"
+                            ? "bg-green-50 text-green-700"
+                            : item.status === "Adequate"
+                            ? "bg-blue-50 text-blue-700"
+                            : "bg-red-50 text-red-700"
+                        }`}
+                      >
+                        {item.status}
+                      </span>
+                    </div>
+                  </td>
+                  <td className="px-4 py-4 font-semibold text-[#087F68]">
+                    ৳{item.wholesalePrice} <span className="text-gray-400 font-normal">/ unit</span>
+                  </td>
+                  <td className="px-4 py-4 text-gray-600 font-medium">
+                    {item.moq} boxes
+                  </td>
+                  <td className="px-4 py-4 text-right">
+                    <div className="flex items-center justify-end gap-2">
+                      <button
+                        onClick={() => handleEdit(item)}
+                        className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition"
+                        title="Edit product"
+                      >
+                        <Pencil size={15} />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(item.id)}
+                        className="p-1.5 rounded-lg text-red-400 hover:text-red-700 hover:bg-red-50 transition"
+                        title="Remove product"
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Modal Dialog for Add / Edit */}
+      {showModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg p-6 space-y-5 shadow-xl">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-bold text-[#172D2A]">
+                {editingId ? "Edit Wholesale SKU" : "Add New Wholesale SKU"}
+              </h3>
+              <button
+                onClick={resetForm}
+                className="text-gray-400 hover:text-gray-600 p-1"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSave} className="space-y-4 text-xs">
+              <div>
+                <label className="block font-semibold text-gray-700 mb-1">
+                  Medicine Brand Name
+                </label>
+                <input
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g., Napa 500mg, Seclo 20mg"
+                  className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-gray-700 mb-1">
+                  Generic Composition
+                </label>
+                <input
+                  required
+                  value={generic}
+                  onChange={(e) => setGeneric(e.target.value)}
+                  placeholder="e.g., Paracetamol, Omeprazole"
+                  className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-gray-700 mb-1">
+                    Category
+                  </label>
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68] bg-white"
+                  >
+                    {categories.filter((c) => c !== "All").map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-gray-700 mb-1">
+                    Manufacturer
+                  </label>
+                  <input
+                    required
+                    value={manufacturer}
+                    onChange={(e) => setManufacturer(e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block font-semibold text-gray-700 mb-1">
+                    Stock (Cartons)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    required
+                    value={stockCartons}
+                    onChange={(e) => setStockCartons(e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-gray-700 mb-1">
+                    Price (৳/unit)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={wholesalePrice}
+                    onChange={(e) => setWholesalePrice(e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-gray-700 mb-1">
+                    MOQ (Boxes)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={moq}
+                    onChange={(e) => setMoq(e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68]"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-3 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 font-semibold hover:bg-gray-50 transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white font-semibold transition"
+                >
+                  {editingId ? "Save Changes" : "Create SKU"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

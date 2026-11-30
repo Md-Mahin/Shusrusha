@@ -2,12 +2,14 @@ import { NavLink, useLocation } from "react-router-dom";
 import {
   Ambulance,
   Bot,
+  CalendarClock,
   ClipboardList,
   FileText,
   LayoutDashboard,
   Package,
   Pill,
   ShoppingCart,
+  TrendingUp,
   UserRound,
 } from "lucide-react";
 
@@ -27,9 +29,11 @@ const pharmacyLinks = [
 ];
 
 const supplierLinks = [
-  { label: "Supplier", path: "/supplier", icon: LayoutDashboard },
-  { label: "Patient", path: "/patient", icon: UserRound },
-  { label: "Pharmacy", path: "/pharmacy", icon: Pill },
+  { label: "Home", path: "/supplier", icon: LayoutDashboard },
+  { label: "Requests", path: "/supplier/requests", icon: ClipboardList },
+  { label: "Inventory", path: "/supplier/inventory", icon: Package },
+  { label: "Demand AI", path: "/supplier/demand-ai", icon: TrendingUp },
+  { label: "Batches", path: "/supplier/batch-tracker", icon: CalendarClock },
 ];
 
 export default function MobileNavigation() {
@@ -39,11 +43,7 @@ export default function MobileNavigation() {
     : pathname.startsWith("/supplier")
       ? supplierLinks
       : patientLinks;
-  const gridColumns = links === pharmacyLinks
-    ? "grid-cols-4"
-    : links === supplierLinks
-      ? "grid-cols-3"
-      : "grid-cols-5";
+  const gridColumns = links === pharmacyLinks ? "grid-cols-4" : "grid-cols-5";
 
   return (
     <nav aria-label="Portal navigation" className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-[#E7EFEB] md:hidden">

@@ -23,58 +23,60 @@ export default function PharmacyLayout() {
 
   return (
     <div className="min-h-screen bg-[#F5FAF8] flex">
-      <aside className="hidden md:flex w-64 min-h-screen bg-white border-r border-[#E7EFEB] flex-col p-5">
-        <div className="flex flex-col items-start mb-10">
-          <img
-            src={logo}
-            alt="Shusrusha logo"
-            className="h-17 w-40 object-contain object-left"
-          />
+      <aside className="hidden md:flex w-64 h-screen sticky top-0 bg-white border-r border-[#E7EFEB] flex-col justify-between p-5 shrink-0 z-30">
+        <div className="flex-1 min-h-0 flex flex-col overflow-y-auto pr-1">
+          <div className="flex flex-col items-start mb-8 shrink-0">
+            <img
+              src={logo}
+              alt="Shusrusha logo"
+              className="h-16 w-36 object-contain object-left"
+            />
+            <p className="text-xs text-gray-400 mt-2">
+              Pharmacy Portal
+            </p>
+          </div>
 
-          <p className="text-xs text-gray-400 mt-2">
-            Pharmacy Portal
+          <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3 shrink-0">
+            Workspace
           </p>
+
+          <nav className="space-y-1.5 shrink-0">
+            {links.map(({ name, path, icon: Icon }) => (
+              <NavLink
+                key={path}
+                to={path}
+                end={path === "/pharmacy"}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${isActive
+                    ? "bg-[#E5F5EF] text-[#087F68]"
+                    : "text-gray-500 hover:bg-gray-50 hover:text-gray-700"
+                  }`
+                }
+              >
+                <Icon size={18} />
+                <span>{name}</span>
+              </NavLink>
+            ))}
+          </nav>
         </div>
 
-
-        <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3">
-          Workspace
-        </p>
-
-        <nav className="space-y-2">
-          {links.map(({ name, path, icon: Icon }) => (
-            <NavLink
-              key={path}
-              to={path}
-              end={path === "/pharmacy"}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${isActive
-                  ? "bg-[#E5F5EF] text-[#087F68]"
-                  : "text-gray-500 hover:bg-gray-50"
-                }`
-              }
-            >
-              <Icon size={19} />
-              {name}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="mt-auto space-y-2">
+        <div className="shrink-0 pt-4 border-t border-[#EEF2F0] space-y-1.5 mt-auto">
           <NavLink
             to="/pharmacy/settings"
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition ${isActive ? "bg-[#E5F5EF] text-[#087F68]" : "text-gray-500 hover:bg-gray-50"
+              `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${isActive ? "bg-[#E5F5EF] text-[#087F68]" : "text-gray-500 hover:bg-gray-50 hover:text-gray-700"
               }`
             }
           >
-            <Settings size={19} /> Settings
+            <Settings size={18} />
+            <span>Settings</span>
           </NavLink>
           <button
             onClick={() => navigate("/signed-out")}
-            className="flex items-center gap-3 px-4 py-3 text-sm text-red-500 hover:bg-red-50 rounded-xl w-full text-left"
+            className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 rounded-xl w-full text-left transition"
           >
-            <LogOut size={19} /> Logout
+            <LogOut size={18} />
+            <span>Logout</span>
           </button>
         </div>
       </aside>

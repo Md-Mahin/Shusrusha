@@ -12,7 +12,12 @@ import PharmacyLayout from "./layouts/PharmacyLayout";
 import MedicineInventory from "./pages/MedicineInventory";
 import RestockRequests from "./pages/RestockRequests";
 import PharmacyOrders from "./pages/PharmacyOrders";
-import SupplierPortal from "./pages/SupplierPortal";
+import SupplierLayout from "./layouts/SupplierLayout";
+import SupplierDashboard from "./pages/SupplierDashboard";
+import SupplierRequests from "./pages/SupplierRequests";
+import SupplierInventory from "./pages/SupplierInventory";
+import SupplierDemandAI from "./pages/SupplierDemandAI";
+import SupplierBatchTracker from "./pages/SupplierBatchTracker";
 
 function App() {
   return (
@@ -33,8 +38,15 @@ function App() {
           <Route path="orders" element={<PharmacyOrders />} />
           <Route path="settings" element={<SettingsPage accountType="Pharmacy" />} />
         </Route>
+        <Route path="/supplier" element={<SupplierLayout />}>
+          <Route index element={<SupplierDashboard />} />
+          <Route path="requests" element={<SupplierRequests />} />
+          <Route path="inventory" element={<SupplierInventory />} />
+          <Route path="demand-ai" element={<SupplierDemandAI />} />
+          <Route path="batch-tracker" element={<SupplierBatchTracker />} />
+          <Route path="settings" element={<SettingsPage accountType="Supplier" />} />
+        </Route>
         <Route path="/signed-out" element={<SignedOut />} />
-        <Route path="/supplier" element={<SupplierPortal />} />
         <Route path="/" element={<Navigate to="/patient" replace />} />
         <Route path="*" element={<Navigate to="/patient" replace />} />
       </Routes>
@@ -42,4 +54,4 @@ function App() {
   );
 }
 
-export default App
+export default App;

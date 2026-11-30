@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Bell, Check, Shield, UserRound } from "lucide-react";
 
-type SettingsProps = { accountType?: "Patient" | "Pharmacy" };
+type SettingsProps = { accountType?: "Patient" | "Pharmacy" | "Supplier" };
 
 export default function SettingsPage({ accountType = "Patient" }: SettingsProps) {
   const [notifications, setNotifications] = useState(true);
