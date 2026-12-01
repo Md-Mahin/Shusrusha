@@ -109,14 +109,14 @@ export default function PharmacyRestockAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(10, 42)">
-                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#D97706" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="5" fill="#FEF3C7" />
-                <circle cx="13" cy="17" r="2.5" fill="#D97706" />
-                <text x="24" y="14.5" textAnchor="start" fill="#92400E" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(6, 42)">
+                <rect x="0" y="0" width="130" height="34" rx="8" fill="#FFFFFF" stroke="#D97706" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="4.5" fill="#FEF3C7" />
+                <circle cx="11" cy="17" r="2.3" fill="#D97706" />
+                <text x="20" y="14.5" textAnchor="start" fill="#92400E" fontSize="6.7" fontWeight="900" fontFamily="sans-serif">
                   B2B REPLENISH: ACTIVE
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#B45309" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="20" y="25" textAnchor="start" fill="#B45309" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   Distributor Fleet Dispatched
                 </text>
               </g>

@@ -42,7 +42,7 @@ export default function AmbulanceGearAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#D1FAE5" />
 
             {/* 1. MEDICAL O2 CYLINDER TANK (Center-Left) */}
-            <g transform="translate(136, 38)">
+            <g transform="translate(142, 38)">
               {/* Cylinder Valve / Top Manifold */}
               <rect x="10" y="2" width="12" height="8" rx="2" fill="#047857" stroke="#065F46" strokeWidth="1.2" />
               <rect x="8" y="10" width="16" height="4" rx="1.5" fill="#10B981" />
@@ -59,7 +59,7 @@ export default function AmbulanceGearAnimation() {
             </g>
 
             {/* 2. CIRCULAR PRESSURE DIAL & FLOWMETER (Center-Right) */}
-            <g transform="translate(178, 42)">
+            <g transform="translate(174, 42)">
               {/* Dial Body */}
               <circle cx="36" cy="36" r="28" fill="#FFFFFF" stroke="#059669" strokeWidth="2.5" />
               <circle cx="36" cy="36" r="23" fill="#F0FDF4" />
@@ -69,19 +69,25 @@ export default function AmbulanceGearAnimation() {
               <line x1="55" y1="36" x2="51" y2="36" stroke="#059669" strokeWidth="1.5" />
               <line x1="17" y1="36" x2="21" y2="36" stroke="#059669" strokeWidth="1.5" />
 
-              {/* Needle Gauge (Pulsing at safe pressure zone) */}
-              <motion.line
-                x1="36"
-                y1="36"
-                x2="48"
-                y2="24"
-                stroke="#E11D48"
-                strokeWidth="2"
-                strokeLinecap="round"
-                animate={{ rotate: [-8, 6, -8] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                style={{ transformOrigin: "36px 36px" }}
-              />
+              {/* Needle Gauge (Pulsing around center 36,36) */}
+              <g transform="translate(36, 36)">
+                <motion.g
+                  animate={{ rotate: [-8, 6, -8] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ transformOrigin: "50% 50%", transformBox: "fill-box" }}
+                >
+                  <circle cx="0" cy="0" r="14" fill="transparent" />
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="12"
+                    y2="-12"
+                    stroke="#E11D48"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </motion.g>
+              </g>
               <circle cx="36" cy="36" r="3" fill="#172D2A" />
 
               {/* 1450 PSI Label */}
@@ -95,14 +101,14 @@ export default function AmbulanceGearAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(10, 48)">
-                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#059669" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="5" fill="#D1FAE5" />
-                <circle cx="13" cy="17" r="2.5" fill="#059669" />
-                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(6, 48)">
+                <rect x="0" y="0" width="130" height="34" rx="8" fill="#FFFFFF" stroke="#059669" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="4.8" fill="#D1FAE5" />
+                <circle cx="11" cy="17" r="2.3" fill="#059669" />
+                <text x="20" y="14.5" textAnchor="start" fill="#065F46" fontSize="6.7" fontWeight="900" fontFamily="sans-serif">
                   O2 CYLINDER: 1450 PSI
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="20" y="25" textAnchor="start" fill="#047857" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   88% Full · Dual Manifold
                 </text>
               </g>
@@ -113,14 +119,14 @@ export default function AmbulanceGearAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(248, 45)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(246, 45)">
+                <rect x="0" y="0" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="5.5" fill="#ECFDF5" />
+                <path d="M8.5 17 L10.5 19 L14 15" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="20" y="14.5" textAnchor="start" fill="#065F46" fontSize="6.7" fontWeight="900" fontFamily="sans-serif">
                   ALS VENTILATOR: 100%
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="20" y="25" textAnchor="start" fill="#047857" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   Certified Pre-Shift Pass
                 </text>
               </g>

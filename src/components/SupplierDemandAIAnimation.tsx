@@ -87,8 +87,8 @@ export default function SupplierDemandAIAnimation() {
               <circle cx="96" cy="16" r="2" fill="#FFFFFF" />
 
               {/* AI Confidence Meter Tag */}
-              <rect x="8" y="70" width="46" height="12" rx="3" fill="#F3E8FF" />
-              <text x="31" y="79" textAnchor="middle" fill="#7E22CE" fontSize="6.5" fontWeight="900" fontFamily="sans-serif">
+              <rect x="8" y="69" width="60" height="12" rx="3" fill="#F3E8FF" />
+              <text x="38" y="77.5" textAnchor="middle" fill="#7E22CE" fontSize="5.8" fontWeight="900" fontFamily="sans-serif">
                 94% CONFIDENCE
               </text>
             </g>
@@ -125,14 +125,14 @@ export default function SupplierDemandAIAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(10, 48)">
-                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#9333EA" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="5" fill="#F3E8FF" />
-                <path d="M10 19 L13 14 L16 19" stroke="#9333EA" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#6B21A8" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(6, 48)">
+                <rect x="0" y="0" width="132" height="34" rx="8" fill="#FFFFFF" stroke="#9333EA" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="4.8" fill="#F3E8FF" />
+                <path d="M8 19 L11 14 L14 19" stroke="#9333EA" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <text x="20" y="14.5" textAnchor="start" fill="#6B21A8" fontSize="6.5" fontWeight="900" fontFamily="sans-serif">
                   AI PREDICT: +145% SURGE
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#9333EA" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="20" y="25" textAnchor="start" fill="#9333EA" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   Dengue IV Saline Peak
                 </text>
               </g>
@@ -143,14 +143,14 @@ export default function SupplierDemandAIAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(248, 45)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#E11D48" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="6" fill="#FEE2E2" />
-                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#E11D48" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#9F1239" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(246, 45)">
+                <rect x="0" y="0" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#E11D48" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="5.5" fill="#FEE2E2" />
+                <path d="M8.5 17 L10.5 19 L14 15" stroke="#E11D48" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="20" y="14.5" textAnchor="start" fill="#9F1239" fontSize="6.6" fontWeight="900" fontFamily="sans-serif">
                   EPIDEMIC BUFFER: READY
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#BE123C" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="20" y="25" textAnchor="start" fill="#BE123C" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   Pre-order 1,200 Cartons
                 </text>
               </g>

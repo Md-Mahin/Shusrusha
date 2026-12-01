@@ -145,8 +145,9 @@ export default function PharmacyInventoryAnimation() {
               style={{ transformOrigin: "275px 95px" }}
             >
               <g transform="translate(268, 88)">
-                <rect x="0" y="0" width="12" height="22" rx="6" fill="#087F68" />
-                <rect x="0" y="11" width="12" height="11" rx="6" fill="#FFFFFF" stroke="#087F68" strokeWidth="1" />
+                <path d="M0 12 V6 A6 6 0 0 1 12 6 V12 Z" fill="#087F68" />
+                <path d="M0 12 H12 V18 A6 6 0 0 1 0 18 Z" fill="#FFFFFF" />
+                <rect x="0" y="0" width="12" height="24" rx="6" stroke="#087F68" strokeWidth="1" fill="none" />
               </g>
             </motion.g>
 
@@ -159,8 +160,8 @@ export default function PharmacyInventoryAnimation() {
               style={{ transformOrigin: "320px 98px" }}
             >
               <g transform="translate(315, 92)">
-                <rect x="0" y="0" width="10" height="20" rx="5" fill="#F59E0B" />
-                <rect x="0" y="10" width="10" height="10" rx="5" fill="#E11D48" />
+                <path d="M0 10 V5 A5 5 0 0 1 10 5 V10 Z" fill="#F59E0B" />
+                <path d="M0 10 H10 V15 A5 5 0 0 1 0 15 Z" fill="#E11D48" />
               </g>
             </motion.g>
           </svg>

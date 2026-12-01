@@ -120,14 +120,14 @@ export default function SupplierRequestsAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(248, 45)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(246, 45)">
+                <rect x="0" y="0" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="5.5" fill="#ECFDF5" />
+                <path d="M8.5 17 L10.5 19 L14 15" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="20" y="14.5" textAnchor="start" fill="#065F46" fontSize="6.7" fontWeight="900" fontFamily="sans-serif">
                   STATUS: DISPATCH READY
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="20" y="25" textAnchor="start" fill="#047857" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   Verified Depot Lot Allocated
                 </text>
               </g>

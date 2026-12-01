@@ -214,17 +214,17 @@ export default function SupplierWarehouseAnimation() {
               </g>
 
               {/* Upper Tier Carton (Normal Saline IV 1000ml) */}
-              <g transform="translate(168, 23)">
-                <rect x="0" y="0" width="30" height="18" rx="2" fill="#dff5ee" stroke="#087f68" strokeWidth="1" />
-                <rect x="2" y="2" width="26" height="4" rx="1" fill="#ffffff" />
+              <g transform="translate(166, 23)">
+                <rect x="0" y="0" width="34" height="18" rx="2" fill="#dff5ee" stroke="#087f68" strokeWidth="1" />
+                <rect x="2" y="2" width="30" height="4" rx="1" fill="#ffffff" />
+                {/* Strapping band */}
+                <line x1="12" y1="0" x2="12" y2="18" stroke="#087f68" strokeWidth="1.2" />
                 {/* Saline IV Drop Icon */}
-                <path d="M8 8 C8 6, 11 6, 11 8 C11 11, 8 13, 8 8" fill="#087f68" />
+                <path d="M5 10 C5 8, 8 8, 8 10 C8 13, 5 15, 5 10" fill="#087f68" />
                 {/* Label text */}
-                <text x="14" y="11" fontSize="4.5" fontWeight="bold" fill="#087f68" fontFamily="monospace">
+                <text x="23" y="12.5" textAnchor="middle" fontSize="3.8" fontWeight="bold" fill="#087f68" fontFamily="monospace">
                   IV-1000
                 </text>
-                {/* Strapping band */}
-                <line x1="15" y1="0" x2="15" y2="18" stroke="#087f68" strokeWidth="1.2" />
               </g>
 
               {/* Floating RFID Dispatch Pulse Badge */}
@@ -232,8 +232,8 @@ export default function SupplierWarehouseAnimation() {
                 animate={{ y: [0, -3, 0], opacity: [0.7, 1, 0.7] }}
                 transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
               >
-                <rect x="174" y="12" width="18" height="7" rx="3.5" fill="#ffffff" stroke="#087f68" strokeWidth="0.8" />
-                <text x="183" y="17.5" textAnchor="middle" fontSize="5" fontWeight="bold" fill="#087f68" fontFamily="monospace">
+                <rect x="170" y="11" width="26" height="8" rx="4" fill="#ffffff" stroke="#087f68" strokeWidth="0.8" />
+                <text x="183" y="16.5" textAnchor="middle" fontSize="4.1" fontWeight="bold" fill="#087f68" fontFamily="monospace">
                   RFID ⚡
                 </text>
               </motion.g>

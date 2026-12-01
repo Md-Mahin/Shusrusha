@@ -97,14 +97,14 @@ export default function SupplierWarehouseInventoryAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(10, 48)">
-                <rect x="0" y="0" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="5" fill="#DFF5EE" />
-                <path d="M11 17 L12.5 18.5 L15.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(6, 48)">
+                <rect x="0" y="0" width="132" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="4.8" fill="#DFF5EE" />
+                <path d="M9 17 L10.5 18.5 L13.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="20" y="14.5" textAnchor="start" fill="#087F68" fontSize="6.5" fontWeight="900" fontFamily="sans-serif">
                   DEPOT BUFFER: 4,800 CTN
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="20" y="25" textAnchor="start" fill="#4B5563" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   6 Core SKUs · 1 Low Buffer
                 </text>
               </g>
@@ -115,14 +115,14 @@ export default function SupplierWarehouseInventoryAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(248, 45)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(246, 45)">
+                <rect x="0" y="0" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="5.5" fill="#ECFDF5" />
+                <path d="M8.5 17 L10.5 19 L14 15" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="20" y="14.5" textAnchor="start" fill="#065F46" fontSize="6.8" fontWeight="900" fontFamily="sans-serif">
                   DGDA SEAL: 100% PASS
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="20" y="25" textAnchor="start" fill="#047857" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   Govt Quality Verified
                 </text>
               </g>

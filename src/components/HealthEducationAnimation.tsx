@@ -39,10 +39,10 @@ export default function HealthEducationAnimation() {
             xmlns="http://www.w3.org/2000/svg"
           >
             {/* Ground shadow */}
-            <ellipse cx="190" cy="126" rx="130" ry="8" fill="#CFECE3" />
+            <ellipse cx="185" cy="126" rx="150" ry="8" fill="#CFECE3" />
 
             {/* 1. PULSING CPR HEART WITH RHYTHM RING */}
-            <g transform="translate(65, 32)">
+            <g transform="translate(38, 28)">
               {/* Outer Pulse Wave */}
               <motion.circle
                 cx="30"
@@ -75,9 +75,9 @@ export default function HealthEducationAnimation() {
             <motion.g
               animate={{ y: [-2, 2, -2] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transformOrigin: "185px 75px" }}
+              style={{ transformOrigin: "166px 75px" }}
             >
-              <g transform="translate(145, 36)">
+              <g transform="translate(128, 36)">
                 {/* Kit Handle */}
                 <path d="M28 12 L28 4 L48 4 L48 12" stroke="#087F68" strokeWidth="3" fill="none" strokeLinecap="round" />
 
@@ -95,15 +95,15 @@ export default function HealthEducationAnimation() {
             </motion.g>
 
             {/* 3. PEDIATRIC VACCINE SYRINGE WITH DROPLET (Right) */}
-            <motion.g
-              animate={{
-                y: [-3, 3, -3],
-                rotate: [-20, -15, -20]
-              }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transformOrigin: "265px 50px" }}
-            >
-              <g transform="translate(240, 24)">
+            <g transform="translate(232, 6)">
+              <motion.g
+                animate={{
+                  y: [-3, 3, -3],
+                  rotate: [-18, -12, -18]
+                }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                style={{ transformOrigin: "40px 50px", transformBox: "fill-box" }}
+              >
                 {/* Syringe Needle */}
                 <line x1="0" y1="50" x2="16" y2="50" stroke="#94A3B8" strokeWidth="1.5" />
 
@@ -134,16 +134,16 @@ export default function HealthEducationAnimation() {
                   }}
                   transition={{ duration: 1.4, repeat: Infinity, ease: "easeIn" }}
                 />
-              </g>
-            </motion.g>
+              </motion.g>
+            </g>
 
-            {/* 4. WHO EPI IMMUNIZATION BADGE (Rightmost) */}
-            <g transform="translate(294, 44)">
-              <rect x="0" y="0" width="76" height="32" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-              <text x="38" y="15" textAnchor="middle" fill="#087F68" fontSize="8" fontWeight="800" fontFamily="sans-serif">
+            {/* 4. WHO EPI IMMUNIZATION BADGE (Below Syringe) */}
+            <g transform="translate(234, 84)">
+              <rect x="0" y="0" width="76" height="30" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+              <text x="38" y="13.5" textAnchor="middle" fill="#087F68" fontSize="8" fontWeight="800" fontFamily="sans-serif">
                 WHO EPI
               </text>
-              <text x="38" y="25" textAnchor="middle" fill="#055B4B" fontSize="7" fontWeight="700" fontFamily="sans-serif">
+              <text x="38" y="23.5" textAnchor="middle" fill="#055B4B" fontSize="7" fontWeight="700" fontFamily="sans-serif">
                 0-15 MO DOSES
               </text>
             </g>

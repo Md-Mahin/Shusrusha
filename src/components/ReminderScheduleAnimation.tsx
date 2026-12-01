@@ -65,18 +65,25 @@ export default function ReminderScheduleAnimation() {
               />
 
               {/* Moving Minute Hand */}
-              <motion.line
-                x1="45"
-                y1="45"
-                x2="63"
-                y2="28"
-                stroke="#087F68"
-                strokeWidth="2"
-                strokeLinecap="round"
-                animate={{ rotate: [0, 360] }}
-                transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-                style={{ transformOrigin: "45px 45px" }}
-              />
+              <g transform="translate(45, 45)">
+                <motion.g
+                  animate={{ rotate: [0, 360] }}
+                  transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+                  style={{ transformOrigin: "50% 50%", transformBox: "fill-box" }}
+                >
+                  {/* Symmetric bounding-box anchor keeps rotation locked cleanly to (0,0) */}
+                  <circle cx="0" cy="0" r="24" fill="transparent" />
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="16"
+                    y2="-17"
+                    stroke="#087F68"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </motion.g>
+              </g>
 
               {/* Center Pin */}
               <circle cx="45" cy="45" r="3.5" fill="#F59E0B" />
@@ -185,8 +192,9 @@ export default function ReminderScheduleAnimation() {
               style={{ transformOrigin: "265px 95px" }}
             >
               <g transform="translate(260, 88)">
-                <rect x="0" y="0" width="12" height="24" rx="6" fill="#087F68" />
-                <rect x="0" y="12" width="12" height="12" rx="6" fill="#FFFFFF" stroke="#087F68" strokeWidth="1" />
+                <path d="M0 12 V6 A6 6 0 0 1 12 6 V12 Z" fill="#087F68" />
+                <path d="M0 12 H12 V18 A6 6 0 0 1 0 18 Z" fill="#FFFFFF" />
+                <rect x="0" y="0" width="12" height="24" rx="6" stroke="#087F68" strokeWidth="1" fill="none" />
                 <circle cx="6" cy="6" r="1.5" fill="#FFF" opacity="0.6" />
               </g>
             </motion.g>
@@ -200,8 +208,8 @@ export default function ReminderScheduleAnimation() {
               style={{ transformOrigin: "320px 98px" }}
             >
               <g transform="translate(315, 92)">
-                <rect x="0" y="0" width="10" height="20" rx="5" fill="#F59E0B" />
-                <rect x="0" y="10" width="10" height="10" rx="5" fill="#E11D48" />
+                <path d="M0 10 V5 A5 5 0 0 1 10 5 V10 Z" fill="#F59E0B" />
+                <path d="M0 10 H10 V15 A5 5 0 0 1 0 15 Z" fill="#E11D48" />
               </g>
             </motion.g>
           </svg>

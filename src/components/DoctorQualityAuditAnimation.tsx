@@ -61,17 +61,18 @@ export default function DoctorQualityAuditAnimation() {
                   fill="#FEF3C7"
                 />
 
-                {/* Stethoscope wrapping around shield */}
-                <path
-                  d="M10 20 C18 10, 38 10, 46 20 C50 35, 38 46, 28 48"
+                {/* Complete Green Ring around Chestpiece inside Shield */}
+                <circle
+                  cx="28"
+                  cy="30"
+                  r="13"
                   stroke="#087F68"
                   strokeWidth="2.5"
-                  strokeLinecap="round"
                   fill="none"
                 />
                 {/* Chestpiece in center of shield */}
-                <circle cx="28" cy="30" r="7" fill="#FFFFFF" stroke="#087F68" strokeWidth="2" />
-                <circle cx="28" cy="30" r="3.5" fill="#F59E0B" />
+                <circle cx="28" cy="30" r="6.5" fill="#FFFFFF" stroke="#087F68" strokeWidth="2" />
+                <circle cx="28" cy="30" r="3" fill="#F59E0B" />
 
                 {/* Verification Badge */}
                 <circle cx="28" cy="50" r="6.5" fill="#10B981" />
@@ -154,9 +155,13 @@ export default function DoctorQualityAuditAnimation() {
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
               <g transform="translate(16, 48)">
-                <rect x="0" y="0" width="112" height="34" rx="8" fill="#FFFFFF" stroke="#F59E0B" strokeWidth="1.5" />
-                <path d="M88 34 L98 42 L94 34 Z" fill="#FFFFFF" stroke="#F59E0B" strokeWidth="1.5" strokeLinejoin="round" />
-                <line x1="87" y1="34" x2="95" y2="34" stroke="#FFFFFF" strokeWidth="2" />
+                <path
+                  d="M8 0 H104 A8 8 0 0 1 112 8 V26 A8 8 0 0 1 104 34 H95 L98 42 L87 34 H8 A8 8 0 0 1 0 26 V8 A8 8 0 0 1 8 0 Z"
+                  fill="#FFFFFF"
+                  stroke="#F59E0B"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
                 <text x="56" y="16" textAnchor="middle" fill="#172D2A" fontSize="8.5" fontWeight="800" fontFamily="sans-serif">
                   &quot;Authentic Batch&quot;
                 </text>
@@ -172,9 +177,13 @@ export default function DoctorQualityAuditAnimation() {
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
               <g transform="translate(254, 48)">
-                <rect x="0" y="0" width="112" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <path d="M22 34 L12 42 L16 34 Z" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" strokeLinejoin="round" />
-                <line x1="15" y1="34" x2="23" y2="34" stroke="#FFFFFF" strokeWidth="2" />
+                <path
+                  d="M8 0 H104 A8 8 0 0 1 112 8 V26 A8 8 0 0 1 104 34 H25 L14 42 L17 34 H8 A8 8 0 0 1 0 26 V8 A8 8 0 0 1 8 0 Z"
+                  fill="#FFFFFF"
+                  stroke="#087F68"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
                 <text x="56" y="16" textAnchor="middle" fill="#172D2A" fontSize="8.5" fontWeight="800" fontFamily="sans-serif">
                   DOCTOR AUDIT 5.0
                 </text>

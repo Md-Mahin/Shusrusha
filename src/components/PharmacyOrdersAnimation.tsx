@@ -141,8 +141,9 @@ export default function PharmacyOrdersAnimation() {
               style={{ transformOrigin: "265px 95px" }}
             >
               <g transform="translate(258, 88)">
-                <rect x="0" y="0" width="12" height="22" rx="6" fill="#087F68" />
-                <rect x="0" y="11" width="12" height="11" rx="6" fill="#FFFFFF" stroke="#087F68" strokeWidth="1" />
+                <path d="M0 12 V6 A6 6 0 0 1 12 6 V12 Z" fill="#087F68" />
+                <path d="M0 12 H12 V18 A6 6 0 0 1 0 18 Z" fill="#FFFFFF" />
+                <rect x="0" y="0" width="12" height="24" rx="6" stroke="#087F68" strokeWidth="1" fill="none" />
               </g>
             </motion.g>
           </svg>

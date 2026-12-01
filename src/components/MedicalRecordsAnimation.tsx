@@ -100,7 +100,7 @@ export default function MedicalRecordsAnimation() {
               <g transform="translate(195, 30)">
                 {/* Rubber Tubing */}
                 <path
-                  d="M10 20 C25 20, 20 60, 40 60 C60 60, 55 35, 70 35"
+                  d="M10 20 C25 20, 20 60, 40 60 C56 60, 58 46, 65 38"
                   stroke="#1E293B"
                   strokeWidth="4"
                   strokeLinecap="round"
@@ -110,14 +110,30 @@ export default function MedicalRecordsAnimation() {
                 <circle cx="10" cy="20" r="11" fill="#E2E8F0" stroke="#475569" strokeWidth="2" />
                 <circle cx="10" cy="20" r="7" fill="#087F68" />
 
-                {/* Binaural headset arc */}
+                {/* Binaural Y-junction */}
+                <circle cx="65" cy="38" r="2.6" fill="#475569" />
+
+                {/* Left Binaural Arm & Earpiece */}
                 <path
-                  d="M70 35 L78 15 L88 20"
+                  d="M65 38 C59 27, 56 16, 61 8 L66 9"
                   stroke="#64748B"
-                  strokeWidth="3"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
+                  strokeLinejoin="round"
                   fill="none"
                 />
+                <circle cx="66" cy="9" r="2.2" fill="#1E293B" />
+
+                {/* Right Binaural Arm & Earpiece */}
+                <path
+                  d="M65 38 C74 31, 82 22, 83 12 L78 11"
+                  stroke="#64748B"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+                <circle cx="78" cy="11" r="2.2" fill="#1E293B" />
               </g>
             </motion.g>
 

@@ -42,37 +42,37 @@ export default function DoctorAppointmentsAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#EAEAF9" />
 
             {/* 1. CLINICAL APPOINTMENT CALENDAR PAD (Center-Left) */}
-            <g transform="translate(130, 22)">
+            <g transform="translate(142, 22)">
               {/* Pad Base */}
-              <rect x="0" y="8" width="76" height="74" rx="8" fill="#FFFFFF" stroke="#4F46E5" strokeWidth="2.5" />
+              <rect x="0" y="8" width="72" height="74" rx="8" fill="#FFFFFF" stroke="#4F46E5" strokeWidth="2.5" />
               {/* Pad Top Binder */}
-              <rect x="0" y="8" width="76" height="18" rx="4" fill="#4F46E5" />
-              <circle cx="20" cy="17" r="2.5" fill="#FFFFFF" />
-              <circle cx="56" cy="17" r="2.5" fill="#FFFFFF" />
+              <rect x="0" y="8" width="72" height="18" rx="4" fill="#4F46E5" />
+              <circle cx="18" cy="17" r="2.5" fill="#FFFFFF" />
+              <circle cx="54" cy="17" r="2.5" fill="#FFFFFF" />
 
               {/* Date & Time Text inside Calendar */}
-              <text x="38" y="44" textAnchor="middle" fill="#1E1B4B" fontSize="18" fontWeight="900" fontFamily="sans-serif">
+              <text x="36" y="44" textAnchor="middle" fill="#1E1B4B" fontSize="18" fontWeight="900" fontFamily="sans-serif">
                 29
               </text>
-              <text x="38" y="58" textAnchor="middle" fill="#6366F1" fontSize="7.5" fontWeight="800" fontFamily="sans-serif">
+              <text x="36" y="58" textAnchor="middle" fill="#6366F1" fontSize="7.2" fontWeight="800" fontFamily="sans-serif">
                 NOV · SUNDAY
               </text>
 
               {/* Queue Progress Bar */}
-              <rect x="12" y="66" width="52" height="6" rx="3" fill="#EEF2FF" />
-              <rect x="12" y="66" width="34" height="6" rx="3" fill="#10B981" />
+              <rect x="10" y="66" width="52" height="6" rx="3" fill="#EEF2FF" />
+              <rect x="10" y="66" width="34" height="6" rx="3" fill="#10B981" />
             </g>
 
             {/* 2. THREE-TIER TRIAGE SIGNAL TOWER (Center-Right) */}
-            <g transform="translate(225, 20)">
+            <g transform="translate(224, 20)">
               {/* Triage Tower Case */}
-              <rect x="0" y="4" width="30" height="78" rx="6" fill="#1E293B" stroke="#475569" strokeWidth="2" />
+              <rect x="0" y="4" width="28" height="78" rx="6" fill="#1E293B" stroke="#475569" strokeWidth="2" />
 
               {/* RED TIER: Critical / Emergency */}
               <motion.circle
-                cx="15"
+                cx="14"
                 cy="18"
-                r="7"
+                r="6.5"
                 fill="#EF4444"
                 animate={{
                   scale: [1, 1.25, 1],
@@ -80,13 +80,13 @@ export default function DoctorAppointmentsAnimation() {
                 }}
                 transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
               />
-              <circle cx="15" cy="18" r="3" fill="#FEE2E2" />
+              <circle cx="14" cy="18" r="2.8" fill="#FEE2E2" />
 
               {/* YELLOW TIER: Urgent */}
               <motion.circle
-                cx="15"
+                cx="14"
                 cy="42"
-                r="6.5"
+                r="6"
                 fill="#F59E0B"
                 animate={{ opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
@@ -94,9 +94,9 @@ export default function DoctorAppointmentsAnimation() {
 
               {/* GREEN TIER: Routine Stable */}
               <motion.circle
-                cx="15"
+                cx="14"
                 cy="66"
-                r="6.5"
+                r="6"
                 fill="#10B981"
                 animate={{ opacity: [0.9, 0.4, 0.9] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
@@ -108,14 +108,14 @@ export default function DoctorAppointmentsAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(10, 48)">
-                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#4F46E5" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="5" fill="#EEF2FF" />
-                <circle cx="13" cy="17" r="2.5" fill="#EF4444" />
-                <text x="24" y="14.5" textAnchor="start" fill="#312E81" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(6, 48)">
+                <rect x="0" y="0" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#4F46E5" strokeWidth="1.5" />
+                <circle cx="11" cy="17" r="4.5" fill="#EEF2FF" />
+                <circle cx="11" cy="17" r="2.3" fill="#EF4444" />
+                <text x="21" y="14.5" textAnchor="start" fill="#312E81" fontSize="6.7" fontWeight="900" fontFamily="sans-serif">
                   TRIAGE: RED / YLW / GRN
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#6366F1" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="21" y="25" textAnchor="start" fill="#6366F1" fontSize="6.3" fontWeight="700" fontFamily="sans-serif">
                   2 Urgent · 12 Stable OPD
                 </text>
               </g>
@@ -126,14 +126,14 @@ export default function DoctorAppointmentsAnimation() {
               animate={{ y: [-3, 3, -3] }}
               transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
-              <g transform="translate(248, 45)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(262, 45)">
+                <rect x="0" y="0" width="112" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="12" cy="17" r="5.5" fill="#ECFDF5" />
+                <path d="M9.5 17 L11.5 19 L15 15" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="22" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.2" fontWeight="900" fontFamily="sans-serif">
                   TOKEN: #TK-04
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="22" y="25" textAnchor="start" fill="#047857" fontSize="6.3" fontWeight="700" fontFamily="sans-serif">
                   Mahin R. · 10:30 AM
                 </text>
               </g>
@@ -141,7 +141,7 @@ export default function DoctorAppointmentsAnimation() {
 
             {/* 5. LIVE PULSE RING BEACON */}
             <motion.circle
-              cx="240"
+              cx="238"
               cy="38"
               r="18"
               stroke="#EF4444"

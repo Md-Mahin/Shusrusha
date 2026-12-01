@@ -64,29 +64,51 @@ export default function PatientDashboard() {
       <HospitalTransitAnimation />
 
       <section className="bg-[#087F68] rounded-3xl p-7 md:p-9 text-white relative overflow-hidden">
-        <div className="relative z-10 max-w-xl">
-          <div className="flex items-center gap-2 text-sm text-green-100 mb-4">
-            <HeartPulse size={18} />
-            {t("SHUSRUSHA EMERGENCY SUPPORT")}
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2 text-sm text-green-100 mb-4">
+              <HeartPulse size={18} />
+              {t("SHUSRUSHA EMERGENCY SUPPORT")}
+            </div>
+
+            <h3 className="text-2xl md:text-3xl font-bold leading-tight">
+              {t("Need medical help?")}
+              <br />
+              {t("We're here for you.")}
+            </h3>
+
+            <p className="text-green-100 text-sm mt-3 leading-relaxed">
+              {t("Find nearby emergency facilities, check hospital availability, and access emergency assistance.")}
+            </p>
           </div>
 
-          <h3 className="text-2xl md:text-3xl font-bold leading-tight">
-            {t("Need medical help?")}
-            <br />
-            {t("We're here for you.")}
-          </h3>
+          <div className="relative shrink-0 self-start">
+            {/* Ambient glowing dragon's-breath halo */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-1.5 rounded-2xl overflow-hidden blur-md opacity-90 flex items-center justify-center"
+            >
+              <div className="w-[260%] aspect-square shrink-0 dragon-breath-rotor" />
+            </div>
 
-          <p className="text-green-100 text-sm mt-3 leading-relaxed">
-            {t("Find nearby emergency facilities, check hospital availability, and access emergency assistance.")}
-          </p>
+            {/* Crisp revolving fire border around the red CTA */}
+            <div className="relative p-[3px] rounded-2xl overflow-hidden bg-red-950/60 shadow-[0_0_24px_rgba(239,68,68,0.55)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              >
+                <div className="w-[260%] aspect-square shrink-0 dragon-breath-rotor" />
+              </div>
 
-          <Link
-            to="/patient/emergency"
-            className="inline-flex items-center gap-2 bg-white text-[#087F68] font-semibold text-sm px-5 py-3 rounded-xl mt-6 hover:bg-green-50 transition"
-          >
-            {t("Get Emergency Help")}
-            <ArrowUpRight size={17} />
-          </Link>
+              <Link
+                to="/patient/emergency"
+                className="relative z-10 inline-flex items-center gap-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-base md:text-lg px-6 py-3.5 rounded-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                {t("Get Emergency Help")}
+                <ArrowUpRight size={20} strokeWidth={2.5} />
+              </Link>
+            </div>
+          </div>
         </div>
 
         <div className="absolute -right-10 -bottom-24 w-72 h-72 rounded-full border-[35px] border-white/10" />

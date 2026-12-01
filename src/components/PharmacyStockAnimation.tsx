@@ -118,8 +118,9 @@ export default function PharmacyStockAnimation() {
               style={{ transformOrigin: "260px 48px" }}
             >
               <g transform="translate(250, 40)">
-                <rect x="0" y="0" width="14" height="28" rx="7" fill="#087F68" />
-                <rect x="0" y="14" width="14" height="14" rx="7" fill="#FFFFFF" stroke="#087F68" strokeWidth="1" />
+                <path d="M0 14 V7 A7 7 0 0 1 14 7 V14 Z" fill="#087F68" />
+                <path d="M0 14 H14 V21 A7 7 0 0 1 0 21 Z" fill="#FFFFFF" />
+                <rect x="0" y="0" width="14" height="28" rx="7" stroke="#087F68" strokeWidth="1" fill="none" />
                 <circle cx="7" cy="7" r="1.5" fill="#FFF" opacity="0.6" />
               </g>
             </motion.g>
@@ -134,8 +135,8 @@ export default function PharmacyStockAnimation() {
               style={{ transformOrigin: "285px 75px" }}
             >
               <g transform="translate(275, 68)">
-                <rect x="0" y="0" width="12" height="24" rx="6" fill="#F59E0B" />
-                <rect x="0" y="12" width="12" height="12" rx="6" fill="#E11D48" />
+                <path d="M0 12 V6 A6 6 0 0 1 12 6 V12 Z" fill="#F59E0B" />
+                <path d="M0 12 H12 V18 A6 6 0 0 1 0 18 Z" fill="#E11D48" />
               </g>
             </motion.g>
 

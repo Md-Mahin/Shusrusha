@@ -42,38 +42,38 @@ export default function DoctorPrescriptionsAnimation() {
             <ellipse cx="190" cy="126" rx="130" ry="8" fill="#CEEFE4" />
 
             {/* 1. CENTRAL E-PRESCRIPTION SHEET */}
-            <g transform="translate(145, 20)">
+            <g transform="translate(140, 20)">
               {/* Rx Sheet Board */}
-              <rect x="0" y="4" width="88" height="96" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="2.5" />
+              <rect x="0" y="4" width="98" height="96" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="2.5" />
 
               {/* Rx Top Header Bar */}
-              <rect x="0" y="4" width="88" height="16" rx="4" fill="#087F68" />
-              <text x="44" y="15" textAnchor="middle" fill="#FFFFFF" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <rect x="0" y="4" width="98" height="16" rx="4" fill="#087F68" />
+              <text x="49" y="14.5" textAnchor="middle" fill="#FFFFFF" fontSize="6.2" fontWeight="900" fontFamily="sans-serif">
                 SHUSRUSHA CLINICAL Rx
               </text>
 
               {/* Latin Rx Symbol */}
-              <g transform="translate(10, 24)">
+              <g transform="translate(12, 24)">
                 <text x="0" y="16" fill="#087F68" fontSize="16" fontWeight="900" fontFamily="serif">
                   ℞
                 </text>
               </g>
 
               {/* Prescribed Drug Rows */}
-              <g transform="translate(28, 28)">
-                <rect x="0" y="0" width="46" height="4" rx="2" fill="#087F68" />
-                <rect x="0" y="6" width="32" height="3" rx="1.5" fill="#93C5FD" />
+              <g transform="translate(32, 28)">
+                <rect x="0" y="0" width="52" height="4" rx="2" fill="#087F68" />
+                <rect x="0" y="6" width="36" height="3" rx="1.5" fill="#93C5FD" />
               </g>
 
               <g transform="translate(12, 48)">
-                <line x1="0" y1="0" x2="64" y2="0" stroke="#E2E8F0" strokeWidth="1" />
-                <rect x="0" y="6" width="48" height="3.5" rx="1.5" fill="#087F68" />
-                <rect x="0" y="12" width="28" height="3" rx="1.5" fill="#CBD5E1" />
+                <line x1="0" y1="0" x2="74" y2="0" stroke="#E2E8F0" strokeWidth="1" />
+                <rect x="0" y="6" width="54" height="3.5" rx="1.5" fill="#087F68" />
+                <rect x="0" y="12" width="32" height="3" rx="1.5" fill="#CBD5E1" />
               </g>
 
               {/* Animated Doctor Signature Line */}
               <motion.path
-                d="M12 76 C18 72, 22 80, 28 74 C34 70, 38 78, 48 72 C54 70, 60 74, 68 71"
+                d="M12 76 C18 72, 24 80, 30 74 C36 70, 42 78, 52 72 C58 70, 64 74, 72 71"
                 stroke="#087F68"
                 strokeWidth="2"
                 strokeLinecap="round"
@@ -83,8 +83,8 @@ export default function DoctorPrescriptionsAnimation() {
               />
 
               {/* Official Verified Stamp Badge */}
-              <circle cx="66" cy="80" r="9" fill="#EFFDF5" stroke="#10B981" strokeWidth="1.5" strokeDasharray="3 2" />
-              <path d="M62 80 L65 83 L70 77" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="74" cy="80" r="9" fill="#EFFDF5" stroke="#10B981" strokeWidth="1.5" strokeDasharray="3 2" />
+              <path d="M70 80 L73 83 L78 77" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </g>
 
             {/* 2. DIGITAL FOUNTAIN STYLUS PEN (Drawing Signature) */}
@@ -97,7 +97,7 @@ export default function DoctorPrescriptionsAnimation() {
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
               style={{ transformOrigin: "215px 95px" }}
             >
-              <g transform="translate(195, 70)">
+              <g transform="translate(198, 70)">
                 {/* Pen Nib */}
                 <polygon points="12,28 16,36 20,28" fill="#F59E0B" />
                 <line x1="16" y1="28" x2="16" y2="35" stroke="#172D2A" strokeWidth="0.5" />
@@ -112,14 +112,14 @@ export default function DoctorPrescriptionsAnimation() {
               animate={{ y: [3, -3, 3] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <g transform="translate(10, 48)">
-                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="5" fill="#DFF5EE" />
-                <path d="M11 17 L12.5 18.5 L15.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+              <g transform="translate(8, 48)">
+                <rect x="0" y="0" width="122" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
+                <circle cx="12" cy="17" r="5" fill="#DFF5EE" />
+                <path d="M10 17 L11.5 18.5 L14.5 15" stroke="#087F68" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="22" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.2" fontWeight="900" fontFamily="sans-serif">
                   CERTIFIED Rx SIGN
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="22" y="25" textAnchor="start" fill="#4B5563" fontSize="6.4" fontWeight="700" fontFamily="sans-serif">
                   BMDC Reg: A-74190
                 </text>
               </g>
@@ -131,13 +131,13 @@ export default function DoctorPrescriptionsAnimation() {
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
               <g transform="translate(248, 45)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
+                <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
+                <circle cx="12" cy="17" r="5.5" fill="#ECFDF5" />
+                <path d="M9.5 17 L11.5 19 L15 15" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="22" y="14.5" textAnchor="start" fill="#065F46" fontSize="6.8" fontWeight="900" fontFamily="sans-serif">
                   DISPENSARY SYNC: OK
                 </text>
-                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
+                <text x="22" y="25" textAnchor="start" fill="#047857" fontSize="6.2" fontWeight="700" fontFamily="sans-serif">
                   Routed to Model Pharmacy
                 </text>
               </g>
@@ -153,8 +153,8 @@ export default function DoctorPrescriptionsAnimation() {
               style={{ transformOrigin: "275px 95px" }}
             >
               <g transform="translate(268, 88)">
-                <rect x="0" y="0" width="12" height="22" rx="6" fill="#F59E0B" />
-                <rect x="0" y="11" width="12" height="11" rx="6" fill="#E11D48" />
+                <path d="M0 12 V6 A6 6 0 0 1 12 6 V12 Z" fill="#F59E0B" />
+                <path d="M0 12 H12 V18 A6 6 0 0 1 0 18 Z" fill="#E11D48" />
               </g>
             </motion.g>
           </svg>

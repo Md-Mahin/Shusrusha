@@ -152,9 +152,13 @@ export default function ReviewNetworkAnimation() {
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
               <g transform="translate(16, 48)">
-                <rect x="0" y="0" width="108" height="34" rx="8" fill="#FFFFFF" stroke="#F59E0B" strokeWidth="1.5" />
-                <path d="M86 34 L96 42 L92 34 Z" fill="#FFFFFF" stroke="#F59E0B" strokeWidth="1.5" strokeLinejoin="round" />
-                <line x1="85" y1="34" x2="93" y2="34" stroke="#FFFFFF" strokeWidth="2" />
+                <path
+                  d="M8 0 H100 A8 8 0 0 1 108 8 V26 A8 8 0 0 1 100 34 H93 L96 42 L85 34 H8 A8 8 0 0 1 0 26 V8 A8 8 0 0 1 8 0 Z"
+                  fill="#FFFFFF"
+                  stroke="#F59E0B"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
                 <text x="54" y="16" textAnchor="middle" fill="#172D2A" fontSize="8.5" fontWeight="800" fontFamily="sans-serif">
                   &quot;Authentic Meds&quot;
                 </text>
@@ -170,9 +174,13 @@ export default function ReviewNetworkAnimation() {
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
             >
               <g transform="translate(254, 48)">
-                <rect x="0" y="0" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <path d="M22 34 L12 42 L16 34 Z" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" strokeLinejoin="round" />
-                <line x1="15" y1="34" x2="23" y2="34" stroke="#FFFFFF" strokeWidth="2" />
+                <path
+                  d="M8 0 H102 A8 8 0 0 1 110 8 V26 A8 8 0 0 1 102 34 H23 L12 42 L15 34 H8 A8 8 0 0 1 0 26 V8 A8 8 0 0 1 8 0 Z"
+                  fill="#FFFFFF"
+                  stroke="#087F68"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
                 <text x="55" y="16" textAnchor="middle" fill="#172D2A" fontSize="8.5" fontWeight="800" fontFamily="sans-serif">
                   &quot;Fast 8m Arrival&quot;
                 </text>
