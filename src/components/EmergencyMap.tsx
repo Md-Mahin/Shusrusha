@@ -895,7 +895,7 @@ export default function EmergencyMap({
       </div>
 
       {/* Leaflet Map Frame */}
-      <div className="relative rounded-2xl overflow-hidden border border-[#E7EFEB] shadow-sm bg-gray-100">
+      <div className="relative isolate z-0 rounded-2xl overflow-hidden border border-[#E7EFEB] shadow-sm bg-gray-100">
         <div
           ref={mapContainerRef}
           style={{ height: "460px", width: "100%", zIndex: 1 }}

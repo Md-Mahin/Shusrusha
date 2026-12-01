@@ -36,7 +36,7 @@ export default function Topbar({
   const localizedPlaceholder = t(searchPlaceholder);
 
   return (
-    <header className="h-[76px] bg-white border-b border-[#E7EFEB] flex items-center justify-between gap-3 px-4 md:px-8">
+    <header className="relative z-20 h-[76px] bg-white border-b border-[#E7EFEB] flex items-center justify-between gap-3 px-4 md:px-8">
       <div className="flex items-center gap-2 bg-[#F5FAF8] rounded-xl px-3 sm:px-4 py-2.5 flex-1 max-w-[200px] sm:max-w-[270px] md:max-w-[288px]">
         <Search size={18} className="text-gray-400 shrink-0" />
         <input

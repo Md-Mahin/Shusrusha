@@ -112,19 +112,21 @@ export default function SupplierLayout() {
 
       {/* Main Content Area (Scrollable) */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <Topbar
-          role="supplier"
-          accountName="HealthCare Distributors"
-          accountType="Supplier"
-          avatarInitials="HD"
-          badge={
-            <span className="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 shrink-0">
-              {t("DGDA License: #WH-8842")}
-            </span>
-          }
-          searchPlaceholder="Search inventory, wholesale batches, restock..."
-        />
-        <PortalNavigation />
+        <div className="sticky top-0 z-30">
+          <Topbar
+            role="supplier"
+            accountName="HealthCare Distributors"
+            accountType="Supplier"
+            avatarInitials="HD"
+            badge={
+              <span className="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 shrink-0">
+                {t("DGDA License: #WH-8842")}
+              </span>
+            }
+            searchPlaceholder="Search inventory, wholesale batches, restock..."
+          />
+          <PortalNavigation />
+        </div>
 
         <main className="p-5 pb-24 md:p-8 max-w-[1600px] w-full mx-auto">
           <Outlet />

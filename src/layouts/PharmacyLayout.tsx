@@ -89,14 +89,16 @@ export default function PharmacyLayout() {
       </aside>
 
       <div className="flex-1 min-w-0">
-        <Topbar
-          role="pharmacy"
-          accountName="MediCare Pharmacy"
-          accountType="Pharmacy"
-          avatarInitials="MP"
-          searchPlaceholder="Search medicines, inventory, orders..."
-        />
-        <PortalNavigation />
+        <div className="sticky top-0 z-30">
+          <Topbar
+            role="pharmacy"
+            accountName="MediCare Pharmacy"
+            accountType="Pharmacy"
+            avatarInitials="MP"
+            searchPlaceholder="Search medicines, inventory, orders..."
+          />
+          <PortalNavigation />
+        </div>
 
         <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
           <Outlet />

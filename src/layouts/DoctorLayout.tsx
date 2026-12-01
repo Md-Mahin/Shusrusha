@@ -98,20 +98,22 @@ export default function DoctorLayout() {
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0">
-        <Topbar
-          accountName="Dr. Ayesha Rahman"
-          accountType="Consultant Cardiologist"
-          role="doctor"
-          avatarInitials="AR"
-          badge={
-            <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#087F68] border border-emerald-200 text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{t("OPD Clinic: Active")}</span>
-            </div>
-          }
-        />
+        <div className="sticky top-0 z-30">
+          <Topbar
+            accountName="Dr. Ayesha Rahman"
+            accountType="Consultant Cardiologist"
+            role="doctor"
+            avatarInitials="AR"
+            badge={
+              <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#087F68] border border-emerald-200 text-xs font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>{t("OPD Clinic: Active")}</span>
+              </div>
+            }
+          />
 
-        <PortalNavigation />
+          <PortalNavigation />
+        </div>
 
         <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
           <Outlet />
