@@ -186,7 +186,7 @@ export default function HealthEducation() {
 
               <div className="w-full bg-white rounded-xl p-2.5 border border-[#dff5ee] text-[11px] text-gray-600 space-y-1 text-left">
                 <p>• <b>{t("Depth:", "গভীরতা:")}</b> {t("Push down 2 inches (5 cm) hard and fast in center of chest.", "বুকের মাঝখানে ২ ইঞ্চি (৫ সেমি) গভীরে দ্রুত চাপ দিন।")}</p>
-                <p>• <b>{t("Song Rhythm:", "তাল:")}</b> {isBn ? <><i>"Stayin' Alive"</i> গানের তালে চাপ দিন।</> : <>Match the beat of <i>"Stayin' Alive"</i> by Bee Gees.</>}</p>
+                <p>• <b>{t("Pace Rhythm:", "চাপের গতি:")}</b> {t("About 2 steady compressions per second (100–120 BPM).", "প্রতি সেকেন্ডে প্রায় ২ বার করে একটানা চাপ দিন (মিনিটে ১০০–১২০ বার)।")}</p>
                 <p>• <b>{t("Recoil:", "প্রত্যাবর্তন:")}</b> {t("Allow chest to completely rise between each compression.", "প্রতি চাপের পর বুক সম্পূর্ণ উপরে উঠতে দিন।")}</p>
               </div>
             </div>

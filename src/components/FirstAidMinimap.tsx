@@ -185,7 +185,7 @@ export const FIRST_AID_HOTSPOTS: FirstAidHotspot[] = [
       "Lock elbows straight, shoulders directly over chest; compress hard and fast at 100–120 BPM.",
       "Compress 5–6 cm (2–2.4 inches) deep and allow full chest recoil between every push."
     ],
-    proTip: "Compress to the beat of 'Stayin' Alive' (104 BPM). Minimize pauses to under 10 seconds until AED arrives.",
+    proTip: "Maintain a steady rhythm of about 2 compressions per second (100–120 BPM). Minimize pauses to under 10 seconds until AED arrives.",
     targetAnchor: "#first-aid-section"
   },
   {

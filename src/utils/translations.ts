@@ -646,7 +646,7 @@ export const BN_TRANSLATIONS: Record<string, string> = {
   "Position heel of one hand in center of bare chest (lower half of sternum); interlock other hand.": "বুকের মাঝখানে এক হাতের গোড়ালি রেখে অন্য হাতের আঙুল দিয়ে আটকে ধরুন।",
   "Lock elbows straight, shoulders directly over chest; compress hard and fast at 100–120 BPM.": "কনুই সোজা রেখে কাঁধ বুকের ঠিক উপরে আনুন; মিনিটে ১০০–১২০ গতিতে জোরে চাপ দিন।",
   "Compress 5–6 cm (2–2.4 inches) deep and allow full chest recoil between every push.": "৫–৬ সেমি (২–২.৪ ইঞ্চি) গভীরে চাপ দিন এবং প্রতি চাপের পর বুক পুরোপুরি উঠতে দিন।",
-  "Compress to the beat of 'Stayin' Alive' (104 BPM). Minimize pauses to under 10 seconds until AED arrives.": "'Stayin' Alive' (১০৪ BPM) তালে চাপ দিন। AED না আসা পর্যন্ত বিরতি ১০ সেকেন্ডের কম রাখুন।",
+  "Maintain a steady rhythm of about 2 compressions per second (100–120 BPM). Minimize pauses to under 10 seconds until AED arrives.": "প্রতি সেকেন্ডে প্রায় ২ বার করে একটানা চাপ দিন (মিনিটে ১০০–১২০ বার)। AED না আসা পর্যন্ত বিরতি ১০ সেকেন্ডের কম রাখুন।",
   "Lower Limb Splinting & Bandaging": "পায়ের স্প্লিন্টিং ও ব্যান্ডেজ",
   "Immobilizes fractured tibia/fibula or patella, preventing laceration of arteries and mitigating traumatic shock.": "পায়ের ভাঙা হাড় স্থির রাখে, রক্তনালীর ক্ষতি এবং ট্রমাটিক শক রোধ করে।",
   "Gently support the limb above and below the suspected fracture line without straightening it.": "ভাঙা স্থান সোজা করার চেষ্টা না করে তার উপরে ও নিচে আলতোভাবে ধরে রাখুন।",
