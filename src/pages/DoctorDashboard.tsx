@@ -85,10 +85,7 @@ export default function DoctorDashboard() {
   const activePatient = PATIENT_QUEUE[activePatientIndex];
 
   return (
-    <div className="space-y-8">
-      {/* 0. Top Animated Clinical Diagnostics & Vitals Banner */}
-      <DoctorClinicalAnimation />
-
+    <div className="space-y-7">
       {/* ---------------------------------------------------- */}
       {/* 1. WELCOME & CLINIC STATUS                           */}
       {/* ---------------------------------------------------- */}
@@ -125,6 +122,9 @@ export default function DoctorDashboard() {
           </Link>
         </div>
       </section>
+
+      {/* Clinical Rounds & ECG Telemetry Corridor Animation */}
+      <DoctorClinicalAnimation />
 
       {/* ---------------------------------------------------- */}
       {/* 2. STATS OVERVIEW CARDS                              */}

@@ -20,10 +20,7 @@ export default function AmbulanceDashboard() {
   const [requestAccepted, setRequestAccepted] = useState(false);
 
   return (
-    <div className="space-y-8">
-      {/* 0. Top Animated Fleet Command & Dispatch Radar Banner */}
-      <AmbulanceFleetAnimation />
-
+    <div className="space-y-7">
       {/* ---------------------------------------------------- */}
       {/* 1. HEADER & STATUS SWITCHER                          */}
       {/* ---------------------------------------------------- */}
@@ -62,6 +59,9 @@ export default function AmbulanceDashboard() {
           ))}
         </div>
       </section>
+
+      {/* ICU Ambulance Rapid Response Corridor Animation */}
+      <AmbulanceFleetAnimation />
 
       {/* ---------------------------------------------------- */}
       {/* 2. FLEET & EQUIPMENT VITALS                          */}

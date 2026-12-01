@@ -1,176 +1,288 @@
 import { motion } from "motion/react";
-import { Stethoscope } from "lucide-react";
 
 export default function DoctorClinicalAnimation() {
   return (
-    <div className="w-full bg-[#F2FAF7] border border-[#CFEBE1] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
-      {/* Background ambient medical particles */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-25"
-        style={{
-          backgroundImage: "radial-gradient(#087F68 0.75px, transparent 0.75px)",
-          backgroundSize: "20px 20px"
+    <div
+      className="relative w-full h-24 sm:h-28 rounded-2xl overflow-hidden border border-[#dff5ee] bg-white shadow-xs select-none flex items-center"
+      style={{ backgroundColor: "#ffffff", borderColor: "#dff5ee" }}
+      aria-label="Clinical rounds with attending doctor, mobile ECG telemetry cart, and resident consultant"
+    >
+      {/* Background Outpatient Clinic Corridor Rhythm */}
+      <div className="absolute inset-0 pointer-events-none flex items-center justify-between px-8 opacity-30">
+        <div className="h-full w-px bg-[#dff5ee]" />
+        <div className="h-full w-px bg-[#dff5ee]" />
+        <div className="h-full w-px bg-[#dff5ee]" />
+        <div className="h-full w-px bg-[#dff5ee]" />
+        <div className="h-full w-px bg-[#dff5ee]" />
+        <div className="h-full w-px bg-[#dff5ee]" />
+      </div>
+
+      {/* Clinic Wall Watermark Text */}
+      <div className="absolute top-2.5 left-4 flex items-center gap-2 pointer-events-none">
+        <span className="w-2 h-2 rounded-full bg-[#087f68] animate-ping" />
+        <span className="text-[10px] sm:text-xs font-bold tracking-wider text-[#087f68] uppercase font-mono">
+          Shusrusha Outpatient Wing · Clinical Rounds & Diagnostics
+        </span>
+      </div>
+
+      {/* Top-Right Clinic Status Pill */}
+      <div className="hidden sm:flex absolute top-2.5 right-4 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#dff5ee] border border-[#087f68]/20">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#087f68]" />
+        <span className="text-[9px] font-bold text-[#087f68] tracking-wide uppercase">
+          OPD Room 402 · Active
+        </span>
+      </div>
+
+      {/* Bottom Clinic Floor Track Line */}
+      <div className="absolute bottom-3 left-0 right-0 h-[2px] bg-[#b1b7c2]/40" />
+
+      {/* Ambient Floor ECG Pulse Rhythm */}
+      <svg
+        className="absolute bottom-1 left-0 w-full h-6 pointer-events-none opacity-20"
+        preserveAspectRatio="none"
+        viewBox="0 0 1000 24"
+      >
+        <path
+          d="M0,12 L160,12 L170,5 L175,19 L180,3 L185,21 L190,12 L420,12 L430,5 L435,19 L440,3 L445,21 L450,12 L680,12 L690,5 L695,19 L700,3 L705,21 L710,12 L1000,12"
+          fill="none"
+          stroke="#087f68"
+          strokeWidth="1.5"
+        />
+      </svg>
+
+      {/* Animated Moving Clinical Rounds Team & Telemetry Cart (Gliding Left to Right) */}
+      <motion.div
+        className="absolute bottom-1 flex items-end will-change-transform"
+        initial={{ x: "-390px" }}
+        animate={{ x: "calc(100vw + 60px)" }}
+        transition={{
+          repeat: Infinity,
+          duration: 12,
+          ease: "linear",
         }}
-      />
-
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
-        {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
-            <Stethoscope size={14} className="text-[#087F68]" />
-            <span>Outpatient Cardiology & Internal Medicine</span>
-          </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Clinical Diagnostics & Real-Time Patient Vitals
-          </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            Live telemetry monitoring, automated ECG rhythm analysis, multi-parameter vital signs verification, and active patient consultation queue.
-          </p>
-        </div>
-
-        {/* Center / Right Animated Stethoscope, ECG Monitor & Vitals SVG */}
-        <div className="w-full md:w-auto flex items-center justify-center">
-          <svg
-            viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+      >
+        <svg
+          viewBox="0 0 380 82"
+          className="w-[380px] h-[82px] overflow-visible"
+          fill="none"
+        >
+          {/* ======================================================== */}
+          {/* 1. ATTENDING CARDIOLOGIST PUSHING ECG CART (LEFTMOST)    */}
+          {/* ======================================================== */}
+          <motion.g
+            animate={{ y: [0, -2, 0] }}
+            transition={{ repeat: Infinity, duration: 0.45, ease: "easeInOut" }}
           >
-            {/* Ground shadow */}
-            <ellipse cx="190" cy="126" rx="130" ry="8" fill="#D2EFE5" />
+            {/* Legs & Clinical Shoes */}
+            <line x1="36" y1="52" x2="30" y2="70" stroke="#087f68" strokeWidth="4" strokeLinecap="round" />
+            <line x1="44" y1="52" x2="50" y2="70" stroke="#087f68" strokeWidth="4" strokeLinecap="round" />
+            <ellipse cx="28" cy="72" rx="4" ry="2" fill="#ffffff" stroke="#b1b7c2" strokeWidth="1" />
+            <ellipse cx="52" cy="72" rx="4" ry="2" fill="#ffffff" stroke="#b1b7c2" strokeWidth="1" />
 
-            {/* 1. CENTRAL ECG MONITOR SCREEN (Gently Pulsing) */}
-            <g transform="translate(142, 22)">
-              {/* Monitor Frame */}
-              <rect x="0" y="4" width="96" height="74" rx="8" fill="#172D2A" stroke="#087F68" strokeWidth="2.5" />
-              {/* Screen Inner Glass */}
-              <rect x="4" y="8" width="88" height="66" rx="5" fill="#0C1B18" />
+            {/* White Doctor Lab Coat & #087f68 Scrubs */}
+            <path
+              d="M32 30 L48 30 L51 54 L29 54 Z"
+              fill="#ffffff"
+              stroke="#b1b7c2"
+              strokeWidth="1.2"
+            />
+            <path d="M37 30 L43 30 L42 40 L38 40 Z" fill="#087f68" />
 
-              {/* Grid Lines on Screen */}
-              <line x1="4" y1="24" x2="92" y2="24" stroke="#10B981" strokeWidth="0.5" strokeOpacity="0.2" />
-              <line x1="4" y1="40" x2="92" y2="40" stroke="#10B981" strokeWidth="0.5" strokeOpacity="0.2" />
-              <line x1="4" y1="56" x2="92" y2="56" stroke="#10B981" strokeWidth="0.5" strokeOpacity="0.2" />
-              <line x1="26" y1="8" x2="26" y2="74" stroke="#10B981" strokeWidth="0.5" strokeOpacity="0.2" />
-              <line x1="48" y1="8" x2="48" y2="74" stroke="#10B981" strokeWidth="0.5" strokeOpacity="0.2" />
-              <line x1="70" y1="8" x2="70" y2="74" stroke="#10B981" strokeWidth="0.5" strokeOpacity="0.2" />
+            {/* Stethoscope Draped on Shoulders */}
+            <path
+              d="M36 26 C36 35, 44 35, 44 26"
+              stroke="#087f68"
+              strokeWidth="1.4"
+              fill="none"
+            />
+            <circle cx="40" cy="36" r="1.8" fill="#087f68" />
 
-              {/* Glowing Dynamic ECG Trace Waveform */}
-              <motion.path
-                d="M6 42 L22 42 L26 42 L30 24 L34 58 L38 34 L42 42 L52 42 L56 36 L60 42 L90 42"
-                stroke="#10B981"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-                animate={{ opacity: [0.7, 1, 0.7] }}
-                transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-              />
+            {/* Forward Arm Holding ECG Telemetry Cart Handle */}
+            <path
+              d="M42 35 L62 40 L76 41"
+              stroke="#ffffff"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M42 35 L62 40 L76 41"
+              stroke="#b1b7c2"
+              strokeWidth="1"
+              fill="none"
+            />
+            <circle cx="76" cy="41" r="2.8" fill="#dff5ee" stroke="#087f68" strokeWidth="1" />
 
-              {/* Sweeping Laser Dot on ECG Line */}
-              <motion.circle
-                cx="34"
-                cy="58"
-                r="3"
-                fill="#34D399"
-                animate={{ scale: [1, 1.5, 1], opacity: [0.6, 1, 0.6] }}
-                transition={{ duration: 0.8, repeat: Infinity }}
-              />
+            {/* Doctor Head & Cap */}
+            <circle cx="40" cy="18" r="7" fill="#087f68" />
+            <rect x="38" y="19" width="7" height="4" rx="1.5" fill="#dff5ee" />
+            <path d="M33 17 C33 10, 47 10, 47 17 Z" fill="#dff5ee" />
+          </motion.g>
 
-              {/* Monitor Top Status LED */}
-              <circle cx="84" cy="14" r="2.5" fill="#10B981" />
+          {/* ======================================================== */}
+          {/* 2. MOBILE CARDIOLOGY ECG & DIAGNOSTIC TELEMETRY CART     */}
+          {/* ======================================================== */}
+          <g>
+            {/* Push Handle Bar */}
+            <path
+              d="M72 41 L82 41 L82 50"
+              stroke="#b1b7c2"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              fill="none"
+            />
 
-              {/* Monitor Bottom Stand */}
-              <rect x="40" y="78" width="16" height="14" rx="2" fill="#087F68" />
-              <rect x="30" y="90" width="36" height="4" rx="2" fill="#055B4B" />
+            {/* Cart Structural Frame & Dual Shelves */}
+            <rect x="82" y="38" width="96" height="29" rx="3" fill="#ffffff" stroke="#b1b7c2" strokeWidth="1.5" />
+            {/* Upper Tray Divider */}
+            <rect x="82" y="38" width="96" height="5" rx="2" fill="#087f68" />
+            {/* Mid Tray Divider */}
+            <line x1="82" y1="54" x2="178" y2="54" stroke="#b1b7c2" strokeWidth="1.5" />
+
+            {/* Diagnostic Drawer & Lab Reagent Racks inside Cart */}
+            <rect x="88" y="45" width="38" height="7" rx="1.5" fill="#dff5ee" stroke="#087f68" strokeWidth="0.8" />
+            <circle cx="107" cy="48.5" r="1.2" fill="#087f68" />
+            {/* Blood / Pathology Sample Vials */}
+            <rect x="134" y="45" width="4" height="8" rx="1.5" fill="#087f68" />
+            <rect x="141" y="45" width="4" height="8" rx="1.5" fill="#dff5ee" stroke="#087f68" strokeWidth="0.8" />
+            <rect x="148" y="45" width="4" height="8" rx="1.5" fill="#087f68" />
+            <rect x="155" y="45" width="4" height="8" rx="1.5" fill="#dff5ee" stroke="#087f68" strokeWidth="0.8" />
+
+            {/* Lower Oxygen Support Tank / Defibrillator Unit */}
+            <rect x="88" y="57" width="44" height="8" rx="2" fill="#dff5ee" stroke="#087f68" strokeWidth="0.9" />
+            <rect x="138" y="57" width="32" height="8" rx="2" fill="#087f68" />
+            <line x1="142" y1="61" x2="164" y2="61" stroke="#dff5ee" strokeWidth="1.2" strokeDasharray="3 2" />
+
+            {/* Top Live Cardiology ECG Waveform Monitor */}
+            <rect x="92" y="13" width="52" height="25" rx="3" fill="#ffffff" stroke="#b1b7c2" strokeWidth="1.5" />
+            <rect x="95" y="16" width="36" height="19" rx="1.5" fill="#087f68" />
+            {/* Animated ECG Heartbeat Trace on Monitor Screen */}
+            <motion.path
+              d="M97 26 L103 26 L106 21 L109 31 L112 19 L115 29 L118 26 L129 26"
+              stroke="#dff5ee"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+              animate={{ opacity: [0.6, 1, 0.6] }}
+              transition={{ repeat: Infinity, duration: 0.9, ease: "easeInOut" }}
+            />
+            {/* Monitor Side Control Dials & BPM */}
+            <circle cx="137" cy="20" r="2" fill="#087f68" />
+            <circle cx="137" cy="26" r="2" fill="#dff5ee" stroke="#087f68" strokeWidth="0.8" />
+            <rect x="134" y="30" width="6" height="3" rx="1" fill="#087f68" />
+
+            {/* Stethoscope Kit Box on Top Right of Cart */}
+            <rect x="150" y="24" width="22" height="14" rx="2" fill="#dff5ee" stroke="#087f68" strokeWidth="1" />
+            <path d="M161 28 L161 34 M158 31 L164 31" stroke="#087f68" strokeWidth="1.5" strokeLinecap="round" />
+
+            {/* Floating Live Telemetry Pill above Monitor */}
+            <motion.g
+              animate={{ y: [0, -2.5, 0], opacity: [0.85, 1, 0.85] }}
+              transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+            >
+              <rect x="100" y="2" width="36" height="8" rx="4" fill="#ffffff" stroke="#087f68" strokeWidth="0.9" />
+              <text x="118" y="8" textAnchor="middle" fontSize="5" fontWeight="bold" fill="#087f68" fontFamily="monospace">
+                76 BPM · OK
+              </text>
+            </motion.g>
+
+            {/* Spinning Rear Caster Wheel (Floor mount at 94, 72) */}
+            <g transform="translate(94, 72)">
+              <motion.g
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 0.6, ease: "linear" }}
+              >
+                <circle cx="0" cy="0" r="5.5" fill="#ffffff" stroke="#087f68" strokeWidth="2.2" />
+                <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#b1b7c2" strokeWidth="1" />
+                <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#b1b7c2" strokeWidth="1" />
+                <circle cx="0" cy="0" r="2" fill="#087f68" />
+              </motion.g>
             </g>
 
-            {/* 2. STETHOSCOPE OVERLAY (Left) */}
-            <motion.g
-              animate={{ rotate: [-2, 2, -2] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-              style={{ transformOrigin: "90px 45px" }}
-            >
-              <g transform="translate(68, 25)">
-                {/* Stethoscope Chestpiece */}
-                <circle cx="20" cy="65" r="14" fill="#E2E8F0" stroke="#475569" strokeWidth="2" />
-                <circle cx="20" cy="65" r="9" fill="#087F68" />
-                <circle cx="20" cy="65" r="4" fill="#A7F3D0" />
+            {/* Spinning Front Caster Wheel (Floor mount at 166, 72) */}
+            <g transform="translate(166, 72)">
+              <motion.g
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 0.6, ease: "linear" }}
+              >
+                <circle cx="0" cy="0" r="5.5" fill="#ffffff" stroke="#087f68" strokeWidth="2.2" />
+                <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#b1b7c2" strokeWidth="1" />
+                <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#b1b7c2" strokeWidth="1" />
+                <circle cx="0" cy="0" r="2" fill="#087f68" />
+              </motion.g>
+            </g>
+          </g>
 
-                {/* Rubber Tube Arch */}
-                <path
-                  d="M20 51 C20 25, 55 25, 75 42"
-                  stroke="#1E293B"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  fill="none"
-                />
+          {/* ======================================================== */}
+          {/* 3. CLINICAL RESIDENT WITH E-PRESCRIPTION TABLET (RIGHT)  */}
+          {/* ======================================================== */}
+          <motion.g
+            animate={{ y: [0, -2, 0] }}
+            transition={{ repeat: Infinity, duration: 0.45, ease: "easeInOut", delay: 0.2 }}
+          >
+            {/* Legs & Shoes */}
+            <line x1="214" y1="52" x2="208" y2="70" stroke="#087f68" strokeWidth="3.8" strokeLinecap="round" />
+            <line x1="222" y1="52" x2="228" y2="70" stroke="#087f68" strokeWidth="3.8" strokeLinecap="round" />
+            <ellipse cx="206" cy="72" rx="3.8" ry="1.8" fill="#ffffff" stroke="#b1b7c2" strokeWidth="1" />
+            <ellipse cx="230" cy="72" rx="3.8" ry="1.8" fill="#ffffff" stroke="#b1b7c2" strokeWidth="1" />
 
-                {/* Ear Tubes */}
-                <path
-                  d="M60 14 L48 24 L52 35"
-                  stroke="#64748B"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-              </g>
-            </motion.g>
+            {/* Scrubs & Coat */}
+            <path
+              d="M210 31 L226 31 L229 53 L207 53 Z"
+              fill="#dff5ee"
+              stroke="#087f68"
+              strokeWidth="1"
+            />
+            <line x1="218" y1="31" x2="218" y2="53" stroke="#ffffff" strokeWidth="1.5" />
 
-            {/* 3. OPD QUEUE ACTIVE BADGE (Left Float) */}
-            <motion.g
-              animate={{ y: [3, -3, 3] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <g transform="translate(12, 72)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="5" fill="#DFF5EE" />
-                <circle cx="13" cy="17" r="2.5" fill="#087F68" />
-                <text x="24" y="14.5" textAnchor="start" fill="#087F68" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
-                  OPD QUEUE: 4 ACTIVE
-                </text>
-                <text x="24" y="25" textAnchor="start" fill="#4B5563" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
-                  Room 402 · 12 Remaining
-                </text>
-              </g>
-            </motion.g>
+            {/* Holding Digital E-Prescription Tablet */}
+            <rect x="226" y="33" width="14" height="17" rx="2" fill="#ffffff" stroke="#b1b7c2" strokeWidth="1.2" />
+            <rect x="228" y="35" width="10" height="12" rx="1" fill="#087f68" />
+            <text x="233" y="42" textAnchor="middle" fontSize="5.5" fontWeight="bold" fill="#dff5ee" fontFamily="sans-serif">
+              Rx
+            </text>
+            <line x1="230" y1="45" x2="236" y2="45" stroke="#ffffff" strokeWidth="0.9" />
 
-            {/* 4. VITALS BP / NORMAL SINUS BADGE (Right Float) */}
-            <motion.g
-              animate={{ y: [-3, 3, -3] }}
-              transition={{ duration: 3.0, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-            >
-              <g transform="translate(248, 40)">
-                <rect x="0" y="0" width="124" height="34" rx="8" fill="#FFFFFF" stroke="#10B981" strokeWidth="1.5" />
-                <circle cx="13" cy="17" r="6" fill="#ECFDF5" />
-                <path d="M10 17 L12.5 19.5 L16.5 14.5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
-                <text x="24" y="14.5" textAnchor="start" fill="#065F46" fontSize="7.5" fontWeight="900" fontFamily="sans-serif">
-                  ECG: NORMAL SINUS
-                </text>
-                <text x="24" y="25" textAnchor="start" fill="#047857" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
-                  76 BPM · 126/82 mmHg
-                </text>
-              </g>
-            </motion.g>
+            {/* Arm holding Tablet */}
+            <path
+              d="M222 36 L228 42"
+              stroke="#dff5ee"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <circle cx="228" cy="42" r="2.2" fill="#087f68" />
 
-            {/* 5. FLOATING VITALS TELEMETRY SATELLITE (Right Lower) */}
-            <motion.g
-              animate={{
-                y: [4, -4, 4],
-                scale: [0.95, 1.05, 0.95]
-              }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            >
-              <g transform="translate(268, 88)">
-                <rect x="0" y="0" width="84" height="22" rx="6" fill="#FFFFFF" stroke="#087F68" strokeWidth="1.2" />
-                <circle cx="12" cy="11" r="3" fill="#10B981" />
-                <text x="48" y="14.5" textAnchor="middle" fill="#087F68" fontSize="7" fontWeight="900" fontFamily="sans-serif">
-                  SpO2: 99% AIR
-                </text>
-              </g>
-            </motion.g>
-          </svg>
-        </div>
-      </div>
+            {/* Resident Head & Clinical Cap */}
+            <circle cx="218" cy="18" r="6.8" fill="#087f68" />
+            <path d="M211 16 L225 16 L223 11 L213 11 Z" fill="#ffffff" stroke="#b1b7c2" strokeWidth="0.9" />
+            <rect x="217" y="12.5" width="2" height="2" fill="#087f68" />
+          </motion.g>
+
+          {/* ======================================================== */}
+          {/* 4. CONSULTATION ROOM 402 TELEMETRY STATION (FAR RIGHT)   */}
+          {/* ======================================================== */}
+          <g transform="translate(274, 22)">
+            {/* Consultation Wing Frame */}
+            <rect x="0" y="0" width="44" height="46" rx="4" fill="#ffffff" stroke="#b1b7c2" strokeWidth="1.5" />
+            <rect x="4" y="4" width="36" height="12" rx="2" fill="#dff5ee" />
+            <text x="22" y="12" textAnchor="middle" fontSize="6" fontWeight="bold" fill="#087f68" fontFamily="monospace">
+              OPD 402
+            </text>
+            {/* Door Medical Cross */}
+            <rect x="20" y="22" width="4" height="14" rx="1" fill="#087f68" />
+            <rect x="15" y="27" width="14" height="4" rx="1" fill="#087f68" />
+            {/* Active Occupancy Dot */}
+            <motion.circle
+              cx="36"
+              cy="40"
+              r="2.5"
+              fill="#087f68"
+              animate={{ opacity: [0.3, 1, 0.3] }}
+              transition={{ repeat: Infinity, duration: 1.2 }}
+            />
+          </g>
+        </svg>
+      </motion.div>
     </div>
   );
 }
