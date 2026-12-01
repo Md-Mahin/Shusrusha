@@ -359,7 +359,7 @@ export default function SupplierInventory() {
                   </td>
                   <td className="px-4 py-4">
                     <span className="px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium text-[11px]">
-                      {item.category}
+                      {t(item.category)}
                     </span>
                   </td>
                   <td className="px-4 py-4">

@@ -177,7 +177,7 @@ export default function MedicineInventory() {
                 const status = getStockStatus(medicine.stock);
                 return <tr key={medicine.id} className="border-b border-gray-100">
                   <td className="py-4 font-semibold text-sm text-gray-800">{medicine.name}</td>
-                  <td className="py-4 text-sm text-gray-500">{medicine.category}</td>
+                  <td className="py-4 text-sm text-gray-500">{t(medicine.category)}</td>
                   <td className="py-4 text-sm">{medicine.stock} {t("units", "টি")}</td>
                   <td className="py-4 text-sm">৳{medicine.price.toFixed(2)}</td>
                   <td className="py-4"><span className={`text-xs px-3 py-2 rounded-lg ${status === "In Stock" ? "bg-green-50 text-green-700" : status === "Low Stock" ? "bg-orange-50 text-orange-700" : "bg-red-50 text-red-700"}`}>{t(status)}</span></td>

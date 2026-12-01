@@ -462,7 +462,7 @@ export default function VaccinationGuide() {
                           </span>
                         </div>
                         <h4 className="font-extrabold text-sm text-[#172D2A]">{item.name}</h4>
-                        <p className="text-[11px] text-gray-500 line-clamp-1">{item.urgency}</p>
+                        <p className="text-[11px] text-gray-500 line-clamp-1">{t(item.urgency)}</p>
                       </div>
                       <ChevronRight size={16} className={isSelected ? "text-[#087F68]" : "text-gray-300"} />
                     </button>
@@ -477,14 +477,14 @@ export default function VaccinationGuide() {
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-red-100 text-red-700">
                     <Clock size={12} />
-                    <span>{currentDaily.urgency}</span>
+                    <span>{t(currentDaily.urgency)}</span>
                   </div>
                   <h3 className="text-xl font-black text-[#172D2A]">{currentDaily.name}</h3>
                 </div>
 
                 <div className="text-left sm:text-right">
                   <span className="text-[11px] text-gray-400 block font-semibold">{t("Action Window", "ব্যবস্থার সময়সীমা")}</span>
-                  <span className="text-xs font-bold text-gray-800">{currentDaily.actionWindow}</span>
+                  <span className="text-xs font-bold text-gray-800">{t(currentDaily.actionWindow)}</span>
                 </div>
               </div>
 
@@ -503,7 +503,7 @@ export default function VaccinationGuide() {
                       <span className="w-4 h-4 rounded-full bg-[#E5F5EF] text-[#087F68] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                         {i + 1}
                       </span>
-                      <span className="leading-snug">{sc}</span>
+                      <span className="leading-snug">{t(sc)}</span>
                     </div>
                   ))}
                 </div>
@@ -516,7 +516,7 @@ export default function VaccinationGuide() {
                   <span>{t("Immediate Medical Protocol:", "তাৎক্ষণিক চিকিৎসা প্রোটোকল:")}</span>
                 </h4>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-normal">
-                  {currentDaily.protocol}
+                  {t(currentDaily.protocol)}
                 </p>
               </div>
 
@@ -527,7 +527,7 @@ export default function VaccinationGuide() {
                     <AlertOctagon size={14} />
                     <span>{t("Fatal Risk If Ignored", "অবহেলায় প্রাণঘাতী ঝুঁকি")}</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed text-red-800">{currentDaily.dangerIfIgnored}</p>
+                  <p className="text-[11px] leading-relaxed text-red-800">{t(currentDaily.dangerIfIgnored)}</p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/60 text-emerald-900 space-y-1">
@@ -535,7 +535,7 @@ export default function VaccinationGuide() {
                     <ShieldCheck size={14} />
                     <span>{t("Booster & Long-Term Shield", "বুস্টার ও দীর্ঘমেয়াদী সুরক্ষা")}</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed text-emerald-800">{currentDaily.boosterSchedule}</p>
+                  <p className="text-[11px] leading-relaxed text-emerald-800">{t(currentDaily.boosterSchedule)}</p>
                 </div>
               </div>
             </div>
@@ -574,7 +574,7 @@ export default function VaccinationGuide() {
                 }`}
               >
                 <Calendar size={13} />
-                <span>{b.ageLabel}</span>
+                <span>{t(b.ageLabel)}</span>
               </button>
             ))}
           </div>
@@ -588,13 +588,13 @@ export default function VaccinationGuide() {
                 </div>
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#087F68]">{t("Milestone Timeline", "বয়সভিত্তিক ধাপ")}</span>
-                  <h3 className="text-lg font-black text-[#172D2A]">{currentBaby.ageLabel}</h3>
+                  <h3 className="text-lg font-black text-[#172D2A]">{t(currentBaby.ageLabel)}</h3>
                 </div>
               </div>
 
               <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2 max-w-md">
                 <Info size={15} className="text-amber-600 shrink-0" />
-                <span><b>{t("Care Note:", "যত্ন নির্দেশনা:")}</b> {currentBaby.keyCareTip}</span>
+                <span><b>{t("Care Note:", "যত্ন নির্দেশনা:")}</b> {t(currentBaby.keyCareTip)}</span>
               </div>
             </div>
 
@@ -619,13 +619,13 @@ export default function VaccinationGuide() {
                     </div>
 
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
-                      📍 {vac.site}
+                      📍 {t(vac.site)}
                     </span>
                   </div>
 
                   <div className="pt-2 border-t border-gray-100 text-xs text-gray-600 space-y-1">
                     <span className="font-bold text-gray-700 block">{t("Protection:", "সুরক্ষা:")}</span>
-                    <p className="text-[11px] leading-relaxed text-gray-600">{vac.protectsAgainst}</p>
+                    <p className="text-[11px] leading-relaxed text-gray-600">{t(vac.protectsAgainst)}</p>
                   </div>
                 </div>
               ))}

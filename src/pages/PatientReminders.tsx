@@ -191,7 +191,7 @@ export default function PatientReminders() {
 
           <div className="pt-2 flex items-center justify-between border-t border-gray-100 text-xs">
             <span className="text-[11px] text-gray-400 font-medium">
-              {vaccination.doseNumber}
+              {t(vaccination.doseNumber)}
             </span>
             <Link
               to="/patient/health-education"
@@ -229,7 +229,7 @@ export default function PatientReminders() {
               {appointment.doctorName}
             </div>
             <div className="text-gray-500 truncate">
-              {appointment.specialty}
+              {t(appointment.specialty)}
             </div>
             <div className="text-gray-500 flex items-center gap-1.5">
               <Calendar size={13} className="text-gray-400 shrink-0" />
@@ -288,23 +288,23 @@ export default function PatientReminders() {
               <div className="font-bold text-gray-800 text-sm flex items-center justify-between">
                 <span>{nextMedication.name}</span>
                 <span className="text-[11px] text-gray-400 font-normal">
-                  {nextMedication.timing}
+                  {t(nextMedication.timing)}
                 </span>
               </div>
               <div className="text-gray-500">
-                {nextMedication.generic} · {nextMedication.dosage}
+                {nextMedication.generic} · {t(nextMedication.dosage)}
               </div>
               <div className="text-gray-500 flex items-center gap-1.5">
                 <Clock size={13} className="text-rose-500 shrink-0" />
-                <span className="font-semibold text-rose-700">{nextMedication.countdown}</span>
+                <span className="font-semibold text-rose-700">{t(nextMedication.countdown)}</span>
               </div>
               <div className="text-gray-400 text-[11px] italic">
-                &ldquo;{nextMedication.instruction}&rdquo;
+                &ldquo;{t(nextMedication.instruction)}&rdquo;
               </div>
 
               <div className="pt-2 flex items-center justify-between border-t border-gray-100 text-xs">
                 <span className="text-[11px] text-gray-400">
-                  {nextMedication.takenToday ? nextMedication.takenAt : t("Pending dose", "ডোজ বাকি আছে")}
+                  {nextMedication.takenToday ? (nextMedication.takenAt ? t(nextMedication.takenAt) : t("Taken", "খাওয়া হয়েছে")) : t("Pending dose", "ডোজ বাকি আছে")}
                 </span>
                 <button
                   onClick={() => handleToggleMed(nextMedication.id, nextMedication.name)}
@@ -466,7 +466,7 @@ export default function PatientReminders() {
                         <div className="flex items-start justify-between gap-2 mb-2">
                           <div>
                             <span className="text-[10px] font-extrabold text-[#087F68] uppercase tracking-wider">
-                              {med.timing}
+                              {t(med.timing)}
                             </span>
                             <h4 className="font-black text-sm text-[#172D2A]">
                               {med.name}
@@ -489,10 +489,10 @@ export default function PatientReminders() {
 
                         <div className="text-xs text-gray-600 space-y-1 mb-3 pt-2 border-t border-gray-100">
                           <p className="font-semibold text-gray-700">
-                            {med.dosage}
+                            {t(med.dosage)}
                           </p>
                           <p className="text-gray-400 text-[11px]">
-                            {med.instruction}
+                            {t(med.instruction)}
                           </p>
                         </div>
 
@@ -501,7 +501,7 @@ export default function PatientReminders() {
                             {isTaken ? (
                               <span className="text-emerald-700 font-semibold flex items-center gap-1">
                                 <CheckCircle2 size={12} />
-                                {med.takenAt || t("Taken", "খাওয়া হয়েছে")}
+                                {med.takenAt ? t(med.takenAt) : t("Taken", "খাওয়া হয়েছে")}
                               </span>
                             ) : (
                               <span className="text-amber-700 font-semibold flex items-center gap-1">
@@ -567,7 +567,7 @@ export default function PatientReminders() {
                 </span>
               </div>
               <p className="text-gray-600">
-                {vaccination.notes}
+                {t(vaccination.notes)}
               </p>
               <div className="grid grid-cols-2 gap-2 pt-2 text-gray-500">
                 <div>
@@ -587,7 +587,7 @@ export default function PatientReminders() {
 
             <div className="flex items-center justify-between pt-2">
               <span className="text-gray-400 text-[11px]">
-                {t("Target:", "লক্ষ্য:")} {vaccination.targetAge} · {t("WHO EPI Compliant", "WHO EPI অনুমোদিত")}
+                {t("Target:", "লক্ষ্য:")} {t(vaccination.targetAge)} · {t("WHO EPI Compliant", "WHO EPI অনুমোদিত")}
               </span>
               <Link
                 to="/patient/health-education"
@@ -638,7 +638,7 @@ export default function PatientReminders() {
               </div>
 
               <p className="text-gray-600">
-                {appointment.notes}
+                {t(appointment.notes)}
               </p>
 
               <div className="grid grid-cols-2 gap-2 pt-2 text-gray-500">

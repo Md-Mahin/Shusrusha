@@ -501,8 +501,8 @@ export default function FirstAidMinimap() {
                         }`}
                       >
                         {isSpotLocked && <Lock size={9} />}
-                        <span>{spot.title}</span>
-                        {isSpotLocked && <span className="text-[9px] opacity-80">(Locked)</span>}
+                        <span>{t(spot.title)}</span>
+                        {isSpotLocked && <span className="text-[9px] opacity-80">({t("Locked", "লক করা")})</span>}
                       </motion.div>
                     )}
                   </div>
@@ -568,7 +568,7 @@ export default function FirstAidMinimap() {
                     {activeSpot.num}
                   </span>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#087F68]">
-                    {activeSpot.categoryLabel}
+                    {t(activeSpot.categoryLabel)}
                   </span>
                 </div>
 
@@ -599,7 +599,7 @@ export default function FirstAidMinimap() {
                   </button>
 
                   <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-[#D5EAE2] text-gray-700 shadow-2xs">
-                    {activeSpot.tag}
+                    {t(activeSpot.tag)}
                   </span>
                 </div>
               </div>
@@ -607,10 +607,10 @@ export default function FirstAidMinimap() {
               {/* Title & Intro */}
               <div className="space-y-1.5">
                 <h3 className="text-lg sm:text-xl font-extrabold text-[#172D2A] leading-snug">
-                  {activeSpot.title}
+                  {t(activeSpot.title)}
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  {activeSpot.intro}
+                  {t(activeSpot.intro)}
                 </p>
               </div>
 
@@ -630,7 +630,7 @@ export default function FirstAidMinimap() {
                       <span className="w-5 h-5 rounded-full bg-[#EAF7F2] text-[#087F68] font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
-                      <span className="leading-snug">{step}</span>
+                      <span className="leading-snug">{t(step)}</span>
                     </div>
                   ))}
                 </div>
@@ -641,7 +641,7 @@ export default function FirstAidMinimap() {
                 <AlertTriangle size={16} className="text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold">{t("Crucial Safety Rule:", "গুরুত্বপূর্ণ সতর্কতা:")} </span>
-                  <span className="text-amber-800">{activeSpot.proTip}</span>
+                  <span className="text-amber-800">{t(activeSpot.proTip)}</span>
                 </div>
               </div>
             </motion.div>
