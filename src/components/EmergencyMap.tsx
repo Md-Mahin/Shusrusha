@@ -13,6 +13,7 @@ import {
   LocateFixed,
   Loader2
 } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export type HospitalInfo = {
   id: string;
@@ -399,6 +400,7 @@ export default function EmergencyMap({
   focusedHospitalId,
   onLocationChange
 }: EmergencyMapProps) {
+  const { t, isBn } = useLanguage();
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const ambulanceMarkersRef = useRef<Record<string, L.Marker>>({});
@@ -774,7 +776,7 @@ export default function EmergencyMap({
             </span>
             <h3 className="font-bold text-[#172D2A] text-base flex items-center gap-1.5 whitespace-nowrap">
               <Compass size={17} className="text-[#087F68]" />
-              Live Emergency Radar & Dhaka Traffic Corridors
+              {t("Live Emergency Radar & Dhaka Traffic Corridors", "লাইভ জরুরি রাডার ও ঢাকা ট্র্যাফিক করিডোর")}
             </h3>
           </div>
 
@@ -785,24 +787,24 @@ export default function EmergencyMap({
                 onClick={handleFindMyLocation}
                 disabled={isLocating}
                 className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#087F68] hover:bg-[#066553] active:scale-95 text-white flex items-center gap-1.5 transition shadow-xs cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
-                title="Detect your device's actual GPS location"
+                title={t("Detect your device's actual GPS location", "আপনার ডিভাইসের সঠিক GPS অবস্থান শনাক্ত করুন")}
               >
                 {isLocating ? (
                   <>
                     <Loader2 size={13} className="animate-spin" />
-                    <span>Acquiring GPS...</span>
+                    <span>{t("Acquiring GPS...", "GPS খোঁজা হচ্ছে...")}</span>
                   </>
                 ) : (
                   <>
                     <LocateFixed size={13} />
-                    <span>Find My Current Location</span>
+                    <span>{t("Find My Current Location", "আমার বর্তমান অবস্থান খুঁজুন")}</span>
                   </>
                 )}
               </button>
             ) : (
               <span className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1.5 shadow-2xs whitespace-nowrap shrink-0">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                Location ({userLocation[0].toFixed(3)}, {userLocation[1].toFixed(3)})
+                {t("Location", "অবস্থান")} ({userLocation[0].toFixed(3)}, {userLocation[1].toFixed(3)})
               </span>
             )}
 
@@ -814,7 +816,7 @@ export default function EmergencyMap({
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
-              All Units (4)
+              {t("All Units (4)", "সকল ইউনিট (৪)")}
             </button>
 
             <button
@@ -826,16 +828,16 @@ export default function EmergencyMap({
               }`}
             >
               <ShieldCheck size={13} />
-              <span>Available Only (3)</span>
+              <span>{t("Available Only (3)", "শুধুমাত্র উপলব্ধ (৩)")}</span>
             </button>
 
             <button
               onClick={recenterMap}
               className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1 transition cursor-pointer whitespace-nowrap shrink-0"
-              title="Recenter Map View"
+              title={t("Recenter Map View", "ম্যাপ কেন্দ্রস্থলে আনুন")}
             >
               <Maximize2 size={13} />
-              <span>Recenter</span>
+              <span>{t("Recenter", "রিসেন্টার")}</span>
             </button>
           </div>
         </div>
@@ -843,8 +845,13 @@ export default function EmergencyMap({
         {/* Subtitle Text - strictly kept in a SINGLE LINE */}
         <p className="text-xs text-gray-500 whitespace-nowrap overflow-hidden text-ellipsis">
           {locationMode === "gps"
-            ? `Live device GPS location locked (${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}) with real-time transit telemetry and active corridors.`
-            : "Active routes mapped from your location (Shahbagh) with real-time transit telemetry and animated demo ambulances."}
+            ? isBn
+              ? `লাইভ ডিভাইস GPS অবস্থান যুক্ত (${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}) এবং রিয়েল-টাইম ট্র্যাফিক করিডোর সক্রিয়।`
+              : `Live device GPS location locked (${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}) with real-time transit telemetry and active corridors.`
+            : t(
+                "Active routes mapped from your location (Shahbagh) with real-time transit telemetry and animated demo ambulances.",
+                "আপনার অবস্থান (শাহবাগ) থেকে সক্রিয় রুট, লাইভ ট্র্যাফিক ও অ্যাম্বুলেন্সের গতিবিধি দেখানো হচ্ছে।"
+              )}
         </p>
 
         {/* GPS Error notification if user denies location */}
@@ -855,7 +862,7 @@ export default function EmergencyMap({
               onClick={() => setGpsError(null)}
               className="text-amber-900 font-bold hover:underline cursor-pointer"
             >
-              Dismiss
+              {t("Dismiss", "বাতিল")}
             </button>
           </div>
         )}
@@ -864,25 +871,25 @@ export default function EmergencyMap({
         <div className="pt-2.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs whitespace-nowrap">
           <div className="flex items-center gap-4 flex-wrap">
             <span className="text-gray-400 font-medium flex items-center gap-1">
-              <Layers size={13} /> Corridor Traffic:
+              <Layers size={13} /> {t("Corridor Traffic:", "করিডোর ট্র্যাফিক:")}
             </span>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
-              <span className="text-gray-700 font-medium">Free Flow (&gt;35 km/h)</span>
+              <span className="text-gray-700 font-medium">{t("Free Flow (>35 km/h)", "স্বাভাবিক (>35 km/h)")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
-              <span className="text-gray-700 font-medium">Moderate (15-30 km/h)</span>
+              <span className="text-gray-700 font-medium">{t("Moderate (15-30 km/h)", "মাঝারি (15-30 km/h)")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
-              <span className="text-gray-700 font-medium">Heavy Congestion (&lt;15 km/h)</span>
+              <span className="text-gray-700 font-medium">{t("Heavy Congestion (<15 km/h)", "তীব্র যানজট (<15 km/h)")}</span>
             </div>
           </div>
 
           <div className="text-[11px] text-gray-500 flex items-center gap-1">
             <Clock size={12} className="text-[#087F68]" />
-            Telemetry updated live every 80ms
+            {t("Telemetry updated live every 80ms", "প্রতি 80ms-এ লাইভ আপডেট")}
           </div>
         </div>
       </div>
@@ -902,13 +909,13 @@ export default function EmergencyMap({
             <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
           </span>
           <span className="text-xs font-bold text-gray-800">
-            Live Dhaka Corridor Dispatch Grid
+            {t("Live Dhaka Corridor Dispatch Grid", "লাইভ ঢাকা করিডোর ডিসপ্যাচ গ্রিড")}
           </span>
         </div>
 
         {/* Floating Map Help note */}
         <div className="absolute bottom-3 left-3 z-[1000] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-gray-200 text-[10px] text-gray-600 shadow-xs hidden sm:block">
-          💡 Click any hospital or moving ambulance icon to inspect equipment and place emergency calls.
+          💡 {t("Click any hospital or moving ambulance icon to inspect equipment and place emergency calls.", "সরঞ্জাম দেখতে ও জরুরি কল করতে যেকোনো হাসপাতাল বা চলমান অ্যাম্বুলেন্স আইকনে ক্লিক করুন।")}
         </div>
       </div>
 
@@ -918,15 +925,15 @@ export default function EmergencyMap({
           <div>
             <h4 className="text-sm font-bold text-[#172D2A] flex items-center gap-1.5">
               <Ambulance size={16} className="text-[#087F68]" />
-              Tracked Fleet: Ongoing Ambulances ({displayedAmbulances.length})
+              {t("Tracked Fleet: Ongoing Ambulances", "ট্র্যাককৃত বহর: চলমান অ্যাম্বুলেন্স")} ({displayedAmbulances.length})
             </h4>
             <p className="text-xs text-gray-500 mt-0.5">
-              Select any ongoing ambulance to fly to its live GPS location or place an instant phone call.
+              {t("Select any ongoing ambulance to fly to its live GPS location or place an instant phone call.", "লাইভ GPS অবস্থান দেখতে বা তাৎক্ষণিক কল করতে যেকোনো অ্যাম্বুলেন্স নির্বাচন করুন।")}
             </p>
           </div>
 
           <span className="text-xs bg-[#F5FAF8] text-[#087F68] font-semibold px-2.5 py-1 rounded-full border border-[#D5EADB] w-fit">
-            Simulated Dynamic Transit
+            {t("Simulated Dynamic Transit", "সিমুলেটেড ডাইনামিক ট্রানজিট")}
           </span>
         </div>
 
@@ -964,11 +971,11 @@ export default function EmergencyMap({
                               : "bg-red-100 text-red-800"
                           }`}
                         >
-                          {amb.isAvailable ? "Available" : "Dispatched"}
+                          {amb.isAvailable ? t("Available", "উপলব্ধ") : t("Dispatched", "প্রেরিত")}
                         </span>
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        {amb.plateNumber} · Speed: <span className="font-semibold text-gray-700">{amb.speed}</span> · Fare: <span className="font-bold text-[#087F68]">{amb.estimatedFare}</span>
+                        {amb.plateNumber} · {t("Speed:", "গতি:")} <span className="font-semibold text-gray-700">{amb.speed}</span> · {t("Fare:", "ভাড়া:")} <span className="font-bold text-[#087F68]">{amb.estimatedFare}</span>
                       </p>
                     </div>
                   </div>
@@ -978,7 +985,7 @@ export default function EmergencyMap({
                 <div className="mt-3 bg-gray-50 border border-gray-100 rounded-lg p-2.5 text-xs text-gray-700">
                   <p className="font-semibold text-gray-800 flex items-center gap-1 text-[11px] mb-1">
                     <Activity size={12} className="text-[#087F68]" />
-                    {amb.type} Specifications:
+                    {amb.type} {t("Specifications:", "বৈশিষ্ট্য:")}
                   </p>
                   <p className="text-gray-600 text-[11px] leading-relaxed">
                     {amb.specifications}
@@ -989,10 +996,10 @@ export default function EmergencyMap({
                 <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                   <div className="space-y-0.5 text-xs text-gray-600">
                     <div>
-                      Driver: <span className="font-semibold text-gray-800">{amb.driverName}</span>
+                      {t("Driver:", "চালক:")} <span className="font-semibold text-gray-800">{amb.driverName}</span>
                     </div>
                     <div>
-                      Medical Crew: <span className="font-semibold text-[#087F68]">{amb.medicalOfficer}</span>
+                      {t("Medical Crew:", "মেডিকেল টিম:")} <span className="font-semibold text-[#087F68]">{amb.medicalOfficer}</span>
                     </div>
                   </div>
 
@@ -1002,7 +1009,7 @@ export default function EmergencyMap({
                       className="px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold flex items-center gap-1 transition"
                     >
                       <Compass size={13} />
-                      Track
+                      {t("Track", "ট্র্যাক")}
                     </button>
 
                     <a
@@ -1010,7 +1017,7 @@ export default function EmergencyMap({
                       className="px-3 py-1.5 bg-[#087F68] hover:bg-[#066553] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition shadow-xs"
                     >
                       <Phone size={13} />
-                      Call {amb.phone}
+                      {t("Call", "কল")} {amb.phone}
                     </a>
                   </div>
                 </div>
