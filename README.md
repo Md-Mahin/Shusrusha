@@ -18,9 +18,9 @@
 
 <br/>
 
-**Shusrusha (শুশ্রূষা)** is an intelligent healthcare orchestration platform engineered for Bangladesh. It bridges the critical divide between distressed patients, emergency response services, community pharmacies, and pharmaceutical suppliers through transparent real-time data and ethical clinical AI.
+**Shusrusha (শুশ্রূষা)** is an intelligent healthcare orchestration platform engineered for Bangladesh. It unites distressed patients, specialist doctors, emergency ICU ambulances, community pharmacies, and pharmaceutical suppliers in one bilingual (**English / বাংলা**) ecosystem powered by transparent real-time telemetry and clinical AI.
 
-[Explore Patient Prototype](#patient-experience) • [Pharmacy & B2B Portal](#b2b-supply-chain-portal) • [Business Model](#business-model) • [AI Architecture](#ai-architecture) • [Pitch Deck](file:///D:/Team%20Onuronon/Shusrusha%20-%20Team%20Onuronon.pdf)
+[Explore Patient Portal](#patient-experience) • [Doctor Portal](#doctor-portal) • [Pharmacy & B2B Portal](#b2b-supply-chain-portal) • [Ambulance Portal](#ambulance-portal) • [Platform UX & Bilingual Support](#platform-ux) • [Business Model](#business-model) • [AI Architecture](#ai-architecture)
 
 </div>
 
@@ -47,10 +47,12 @@
 
 In Bangladesh, healthcare delivery suffers from extreme **information asymmetry and logistical fragmentation**. During emergencies, families make panicked phone calls hunting for ICU beds, specialized ambulances, and life-saving medicines, while small pharmacies struggle with stockouts, counterfeit drugs, and manual restocking.
 
-**Shusrusha** unites these disjointed stakeholders into one singular digital nervous system:
-1. **For Patients:** Instant emergency triage, verified ICU/bed visibility, real-time local medicine price & availability comparison, and plain-language AI diagnostic report explanations.
-2. **For Pharmacies:** Real-time digital inventory, expiration tracking, customer order fulfillment, and automated B2B restock procurement directly from verified distributors.
-3. **For Medicine Companies & Wholesalers:** Direct visibility into retail demand spikes, seasonal disease forecasting, and frictionless B2B order dispatching.
+**Shusrusha** unites these disjointed stakeholders into one singular digital nervous system across **5 interactive role-based portals**:
+1. **For Patients (`/patient`):** Live emergency hospital ICU/CCU radar (Leaflet), blood bank donor matching, hospital-verified emergency donations, local pharmacy price comparison, medical records, automated health/vaccination/medication dose reminders, first-aid education, and verified healthcare reviews.
+2. **For Doctors (`/doctor`):** Live OPD queue & triage priority sorting (`Red` / `Yellow` / `Green`), patient vitals & AI diagnostic summaries, smart digital e-prescription (`Rx`) generation, and a role-scoped Pharmacy & Supplier Quality Audit center.
+3. **For Pharmacies (`/pharmacy`):** Real-time digital medicine ledger, stock-status alerts, customer order lifecycle tracking, and B2B restock requests directly to wholesale distributors.
+4. **For Medicine Companies & Wholesalers (`/supplier`):** Direct visibility into pharmacy restock queues, bulk SKU depot management, Gemini AI epidemic demand forecasting, and DGDA batch & expiry tracking.
+5. **For Emergency Ambulances (`/ambulance`):** Real-time 999 SOS dispatch acceptance, duty status switching, GPS trip & metered-fare logs, pre-shift oxygen/ventilator gear audits, and read-only verified patient feedback.
 
 ---
 
@@ -90,17 +92,18 @@ Patients cannot decipher dense laboratory reports (CBC, Lipid profiles, Radiolog
 <a id="the-solution"></a>
 ## 💡 The Shusrusha Solution
 
-Shusrusha functions as a 4-pillar unified ecosystem connecting the four critical endpoints of care:
+Shusrusha functions as a 5-portal unified ecosystem connecting every critical endpoint of care:
 
 ```mermaid
 flowchart TD
-    subgraph CareTier ["Healthcare Facilities & Patients"]
+    subgraph CareTier ["Clinical & Emergency Care Endpoints"]
         direction LR
         Patient["🧑‍⚕️ Patients<br/>& Families"]
-        Hospital["🏥 Hospitals<br/>& Clinics"]
+        Doctor["🩺 Doctors &<br/>OPD Clinics"]
+        Ambulance["🚑 ICU Ambulances<br/>& 999 Fleet"]
     end
 
-    Core["🩺 Shusrusha Unified Core Engine (শুশ্রূষা)<br/>Central Medical & Supply Exchange Platform"]
+    Core["🩺 Shusrusha Unified Core Engine (শুশ্রূষা)<br/>5-Portal Bilingual Medical & Supply Platform (EN / BN)"]
 
     subgraph SupplyTier ["Supply Chain & AI Diagnostics"]
         direction LR
@@ -109,18 +112,19 @@ flowchart TD
         AI["🤖 Gemini<br/>Clinical AI"]
     end
 
-    Patient <-->|"SOS & Search"| Core
-    Hospital <-->|"Live Beds & ICU"| Core
+    Patient <-->|"SOS, Records & Reminders"| Core
+    Doctor <-->|"Triage, E-Rx & Quality Audits"| Core
+    Ambulance <-->|"GPS Dispatch & Life Support"| Core
     Core <-->|"Live Stock & Restock"| Pharmacy
-    Core <-->|"Wholesale Restock"| Wholesaler
-    AI -.->|"Report OCR & Triage"| Core
+    Core <-->|"Wholesale & Batch Tracking"| Wholesaler
+    AI -.->|"Report OCR & Surge Forecast"| Core
 
     classDef coreStyle fill:#087F68,stroke:#044D3F,stroke-width:2px,color:#fff;
     classDef nodeStyle fill:#F5FAF8,stroke:#087F68,stroke-width:1.5px,color:#172D2A;
     classDef aiStyle fill:#1A237E,stroke:#087F68,stroke-width:1.5px,color:#fff;
 
     class Core coreStyle;
-    class Patient,Hospital,Pharmacy,Wholesaler nodeStyle;
+    class Patient,Doctor,Ambulance,Pharmacy,Wholesaler nodeStyle;
     class AI aiStyle;
 ```
 
@@ -179,18 +183,48 @@ sequenceDiagram
 ## ✨ Core Features (Prototype Walkthrough)
 
 <a id="patient-experience"></a>
-### 1. 🧑‍⚕️ Patient Experience
-* **Emergency Command Center (`/patient/emergency`):** One-tap emergency ambulance request simulation, distance calculations, and live ICU/CCU availability across major Dhaka hospitals (e.g., DMCH, Square, Evercare).
-* **Care & Medicine Discovery (`/patient/pharmacies`):** Real-time search by brand name or generic (Paracetamol, Omeprazole) comparing unit price and in-stock statuses across nearby pharmacies (Lazz Pharma, Popular, MediCare).
-* **Universal Medical Records (`/patient/medical-records`):** Centralized digital vault for diagnostic files (CBC, Chest X-Rays, Lipid profiles) with category tagging and simulated instant upload.
-* **AI Clinical Assistant (`/patient/ai-assistant`):** Interactive health education and conversational lab report summarization interface designed to alleviate patient anxiety and prepare relevant questions for doctors.
+### 1. 🧑‍⚕️ Patient Portal (`/patient/*`)
+* **Patient Dashboard (`/patient`):** Corridor transit banner, emergency quick-access hero, personal metrics (`08` stored reports, `03` active meds), nearby hospital status, and a direct **Health Reminders** glance card.
+* **Emergency Command Center (`/patient/emergency`):** Interactive **Leaflet Emergency Radar Map** (`EmergencyMap`) showing monitored Dhaka hospitals, live traffic tiers, animated ambulance routes, device GPS / Shahbagh hub anchoring, ICU/CCU bed counters, direct hospital call buttons, Google Maps turn-by-turn directions, and one-tap 999 SOS dispatch simulation.
+* **Blood Bank & Urgent Donor Matcher (`/patient/blood-bank`):** Filter certified volunteer donors by blood group (`O+`, `O-`, `A+`, `B+`, `AB+`, etc.) and component (`Whole Blood`, `Platelets PRP`, `Plasma FFP`), inspect hospital blood bag stock, and broadcast urgent blood requests.
+* **Emergency Medical Donations (`/patient/donations`):** Hospital-verified patient crowdfunding campaigns with target progress tracking, urgency badges, appeal creation modal, and mock bKash/Nagad contribution flows.
+* **Care & Medicine Discovery (`/patient/pharmacies`):** Real-time search by brand name or generic (`Napa 500mg`, `Seclo 20mg`, `Paracetamol`) comparing unit prices and in-stock status across nearby pharmacies.
+* **Universal Medical Records (`/patient/medical-records`):** Digital vault for diagnostic files (CBC, Chest X-Rays, Lipid Profile) with file upload that automatically extracts and syncs prescription schedules into Reminders.
+* **Health Reminders & Dose Alarms (`/patient/reminders`):** Dedicated reminder hub accessible under Medical Records showing the patient's upcoming **WHO vaccination schedule**, **next doctor appointment date & time**, and **prescription medication dose timers** (interactive mark-as-taken tracking and prescription upload).
+* **AI Clinical Assistant (`/patient/ai-assistant`):** Conversational symptom exploration, plain-language lab report summarization guidance, and health terminology support.
+* **Health Education & First Aid (`/patient/health-education`):** Categorized non-doctor emergency guides featuring an interactive **First Aid Minimap** (CPR at 110 BPM, Heimlich maneuver, trauma dressing) and a **WHO Pediatric Vaccination Guide**.
+* **Verified Healthcare Reviews (`/patient/reviews`):** Privacy-scoped review center where patients view reviews they submitted and rate **Pharmacies**, **Drug Companies & Suppliers**, **Ambulances**, and **Doctors**.
+
+<a id="doctor-portal"></a>
+### 2. 🩺 Doctor Portal (`/doctor/*`)
+* **Clinical Dashboard (`/doctor`):** Corridor diagnostic rounds strip (`DoctorClinicalAnimation`), live OPD queue (`4 patients`), patient vitals strip (`BP`, `Heart Rate`, `SpO₂`), Gemini AI clinical diagnostic summary, and one-click consultation completion & queue advancement.
+* **Appointments & Triage (`/doctor/appointments`):** Filterable outpatient schedule (`All`, `Waiting`, `Confirmed`, `Completed`) with triage priority indicators (`Red`, `Yellow`, `Green`) and patient notes.
+* **Smart E-Prescription Pad (`/doctor/prescriptions`):** Issue digital prescriptions (`℞`) with dosage, frequency (`1 + 0 + 1`), duration, dynamic medication builder, and pharmacy network sync confirmation.
+* **Doctor Quality Audit & Feedback (`/doctor/reviews`):** Role-enforced review center where doctors audit **Pharmacies** and **Drug Companies & Suppliers** (ambulances and fellow doctors are restricted to patient reviews only) and view feedback submitted by their own patients.
 
 <a id="b2b-supply-chain-portal"></a>
-### 2. 🏪 Pharmacy & B2B Supply Chain Portal
-* **Inventory Management (`/pharmacy/inventory`):** Dynamic inventory ledger with visual status indicators (`In Stock`, `Low Stock`, `Out of Stock`), pricing controls, and real-time search.
-* **Restock Procurement Pipeline (`/pharmacy/restock`):** Directional tracking of incoming and outgoing wholesale orders, connecting pharmacies directly to manufacturers (City Medicine Wholesale, MediSupply Ltd.).
-* **Prescription & Customer Orders (`/pharmacy/orders`):** Order lifecycle tracking across `Pending`, `Processing`, `Shipped`, `Delivered`, and `Cancelled` states.
-* **Wholesaler Dispatch Dashboard (`/supplier`):** Supplier portal allowing wholesale distributors to review incoming restock requests, check stock availability, and accept/reject shipments.
+### 3. 💊 Pharmacy & 🏭 Supplier B2B Portals (`/pharmacy/*`, `/supplier/*`)
+* **Pharmacy Dashboard & Inventory (`/pharmacy`, `/pharmacy/inventory`):** Automated dispensary conveyor banner, stock overview KPIs, full CRUD medicine ledger (`Add`, `Edit`, `Delete`), and stock status filters (`In Stock`, `Low Stock`, `Out of Stock`).
+* **Pharmacy Restock & Orders (`/pharmacy/restock`, `/pharmacy/orders`):** Grounded delivery fleet restock tracking (`Incoming` / `Outgoing`, `Pending` / `Approved` / `Rejected` / `Delivered`) and customer order lifecycle management.
+* **Supplier Operations Dashboard (`/supplier`):** Wholesale logistics corridor strip, KPI overview, pending pharmacy restock approvals, and depot buffer progress bars.
+* **Wholesale Requests & Inventory (`/supplier/requests`, `/supplier/inventory`):** Searchable pharmacy PO approval queue (`Accept` / `Reject`) and bulk depot SKU manager (`Plentiful`, `Adequate`, `Low Buffer`).
+* **Gemini AI Demand Forecast (`/supplier/demand-ai`):** Epidemiological surge prediction (`Saline +145%` Dengue projection), Dhaka cluster demand pressure meters, and one-click auto-drafted manufacturer purchase orders.
+* **Batch & Expiry Tracker (`/supplier/batch-tracker`):** Lot-level expiration countdowns (`Safe`, `Expiring`, `Critical`), DGDA seal compliance indicators, and clearance flagging.
+
+<a id="ambulance-portal"></a>
+### 4. 🚑 Ambulance Portal (`/ambulance/*`)
+* **Fleet Command Dashboard (`/ambulance`):** Duty status switcher (`Radar Available`, `En Route`, `Patient Onboard`, `Off Duty`), O₂ pressure & ventilator vitals, live 999 Code Red incoming dispatch card with pickup/hospital details and metered fare transparency, pre-shift life support checklist, and ICU ambulance corridor strip (`AmbulanceFleetAnimation`).
+* **Live Dispatches & Trips (`/ambulance/trips`):** Searchable log of emergency handoffs, ambulance categories (`ICU Ambulance`, `Cardiac ALS`, `Basic Non-AC`), onboard equipment used, and metered fares.
+* **Life Support Gear Audit (`/ambulance/equipment`):** Pre-shift inspection tracking for 1000L/portable O₂ cylinders, transport ventilator, biphasic AED, suction, and shift sign-off.
+* **Patient Feedback Center (`/ambulance/reviews`):** Read-only performance metrics (`4.9 / 5.0` rating, `7.8 Mins` avg ETA, `100% Pass` O₂ check, `Zero Surge` fare trust) and incoming patient ratings (ambulances cannot submit reviews).
+
+<a id="platform-ux"></a>
+### 5. 🌐 Platform UX, Bilingual Support & Architecture Highlights
+* **Instant Bilingual Switcher (`BN/EN`) with `Noto Sans Bengali`:** Topbar `BN/EN` toggle (left of Notifications, English default) switches navigation, dashboards, notifications, cards, and portals seamlessly into balanced, un-congested Bengali typography using Google's `Noto Sans Bengali` font (`LanguageContext` + persistent `localStorage`).
+* **Corridor & Topic-Specific Motion Graphics:** Built with `motion/react`, all 5 portal dashboards share a unified `#ffffff` / `#dff5ee` / `#087f68` / `#b1b7c2` corridor strip design directly below their headers, paired with custom animated topic banners across every subpage.
+* **Role-Aware Live Notification Popover:** Per-portal unread alerts dropdown (`NotificationDropdown`) tailored to Patient, Doctor, Pharmacy, Supplier, and Ambulance workflows.
+* **Strict Privacy & Role Governance in Reviews (`mockReviews.ts`):** Enforces domain policy across UI and data layers — patients see only their own submitted reviews, doctors audit only pharmacies/suppliers and read reviews from their own patients, and ambulance operators have strictly read-only incoming feedback.
+* **Production SPA Deployment (`vercel.json` + Cache Self-Healing):** Catch-all SPA rewrite (`/(.*) -> /index.html`), strict no-cache HTML headers with automatic stale-chunk cache purging (`main.tsx`), and build-time Git commit metadata inspection (`version.ts`).
 
 ---
 
@@ -310,11 +344,13 @@ Shusrusha directly advances three specific United Nations Sustainable Developmen
 ## 🛠️ Tech Stack & Round 1 Compliance
 
 ### Round 1 Frontend Prototype Stack (Current)
-- **Framework:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) (Strict typed, zero runtime type errors)
-- **Bundler:** [Vite](https://vitejs.dev/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Framework:** [React 19](https://react.dev/) (`19.3.x`) + [TypeScript](https://www.typescriptlang.org/) (Strict typed, zero runtime type errors)
+- **Bundler:** [Vite](https://vitejs.dev/) (`8.x`)
+- **Styling & Typography:** [Tailwind CSS v4](https://tailwindcss.com/) + `Inter` & `Noto Sans Bengali` (via Google Fonts)
+- **Animations & Micro-Interactions:** [Motion](https://motion.dev/) (`motion/react`)
+- **Interactive Maps:** [Leaflet](https://leafletjs.com/) (`leaflet` `1.9.4`)
 - **Icons & Visual Language:** [Lucide React](https://lucide.dev/)
-- **Routing:** [React Router v7](https://reactrouter.com/)
+- **Routing & Localization:** [React Router v7](https://reactrouter.com/) + Custom `LanguageContext` (`EN` / `BN`) & `vercel.json` SPA rewrites
 
 > [!NOTE]
 > ### 🛡️ Aethermind 2026 Round 1 Compliance Audit
@@ -383,7 +419,7 @@ flowchart TD
 <tr>
 <td style="white-space: nowrap;"><b>Phase&nbsp;1</b></td>
 <td><b>Prototype & Discovery</b></td>
-<td>Interactive 4-portal frontend, user journeys, and problem-solution fit validation.</td>
+<td>Interactive 5-portal frontend (Patient, Doctor, Pharmacy, Supplier, Ambulance), bilingual BN/EN UI, Leaflet emergency radar, and problem-solution fit validation.</td>
 </tr>
 <tr>
 <td style="white-space: nowrap;"><b>Phase&nbsp;2</b></td>
