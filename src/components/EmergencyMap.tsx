@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
   Ambulance,
   Phone,
   ShieldCheck,
-  Clock,
   Compass,
-  Layers,
-  Activity,
   Maximize2,
   LocateFixed,
   Loader2
@@ -335,7 +332,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
 ];
 
 // Distance between two GPS points in kilometers (Great-Circle / Haversine)
-function getGpsDistance(p1: [number, number], p2: [number, number]): number {
+export function getGpsDistance(p1: [number, number], p2: [number, number]): number {
   const dLat = (p2[0] - p1[0]) * (Math.PI / 180);
   const dLng = (p2[1] - p1[1]) * (Math.PI / 180);
   const lat1 = p1[0] * (Math.PI / 180);
@@ -348,8 +345,25 @@ function getGpsDistance(p1: [number, number], p2: [number, number]): number {
   return 6371 * c;
 }
 
+export type AmbulanceTier = "ALS" | "BLS" | "Mobile ICU" | "NeoCare";
+
+export const AMBULANCE_TIERS: AmbulanceTier[] = ["ALS", "BLS", "Mobile ICU", "NeoCare"];
+
+export function getAmbulanceTier(type: AmbulanceInfo["type"]): AmbulanceTier {
+  switch (type) {
+    case "ALS (Advanced Life Support)":
+      return "ALS";
+    case "BLS (Basic Life Support)":
+      return "BLS";
+    case "Mobile ICU":
+      return "Mobile ICU";
+    case "NeoCare (NICU)":
+      return "NeoCare";
+  }
+}
+
 // Distance-weighted kinematics interpolation for constant-velocity movement along road centerlines
-function calculatePositionAlongRoute(
+export function calculatePositionAlongRoute(
   waypoints: [number, number][],
   progress: number
 ): [number, number] {
@@ -392,12 +406,22 @@ function calculatePositionAlongRoute(
 interface EmergencyMapProps {
   onSelectHospital?: (hospital: HospitalInfo) => void;
   focusedHospitalId?: string | null;
+  focusedAmbulanceId?: string | null;
+  onSelectAmbulance?: (ambulance: AmbulanceInfo) => void;
+  ambulanceFilter?: "all" | "available";
+  onAmbulanceFilterChange?: (filter: "all" | "available") => void;
+  hideFleetDrawer?: boolean;
   onLocationChange?: (coords: [number, number], mode: "demo" | "gps") => void;
 }
 
 export default function EmergencyMap({
   onSelectHospital,
   focusedHospitalId,
+  focusedAmbulanceId,
+  onSelectAmbulance,
+  ambulanceFilter,
+  onAmbulanceFilterChange,
+  hideFleetDrawer = false,
   onLocationChange
 }: EmergencyMapProps) {
   const { t, isBn } = useLanguage();
@@ -408,7 +432,13 @@ export default function EmergencyMap({
   const userMarkerRef = useRef<L.Marker | null>(null);
 
   const [selectedAmbulance, setSelectedAmbulance] = useState<AmbulanceInfo | null>(null);
-  const [activeFilter, setActiveFilter] = useState<"all" | "available" | "traffic">("all");
+  const [internalFilter, setInternalFilter] = useState<"all" | "available" | "traffic">("all");
+  const activeFilter = ambulanceFilter ?? internalFilter;
+  const setFilter = (next: "all" | "available") => {
+    setInternalFilter(next);
+    onAmbulanceFilterChange?.(next);
+  };
+  const [preferredTiers, setPreferredTiers] = useState<AmbulanceTier[]>([]);
   const [simulationTick, setSimulationTick] = useState(0);
 
   // Live GPS vs Fixed Demo Location States
@@ -655,19 +685,22 @@ export default function EmergencyMap({
 
       const aMarker = L.marker(initialPos, { icon: ambIcon }).addTo(map);
 
+      const tier = getAmbulanceTier(amb.type);
       aMarker.bindPopup(`
         <div style="font-family: Inter, sans-serif; min-width: 220px; padding: 4px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px;">
             <strong style="color: #172D2A; font-size: 13px;">${amb.fullName}</strong>
-            <span style="font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 9999px; background: ${isAvail ? '#ECFDF5' : '#FFF1F2'}; color: ${isAvail ? '#047857' : '#BE123C'};">
-              ${isAvail ? t('AVAILABLE', 'উপলব্ধ') : t('DISPATCHED', 'প্রেরিত')}
-            </span>
+            <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+              <span style="font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 9999px; background: #F1F5F9; color: #334155;">
+                ${tier}
+              </span>
+              <span style="font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 9999px; background: ${isAvail ? '#ECFDF5' : '#FFF1F2'}; color: ${isAvail ? '#047857' : '#BE123C'};">
+                ${isAvail ? t('AVAILABLE', 'উপলব্ধ') : t('DISPATCHED', 'প্রেরিত')}
+              </span>
+            </div>
           </div>
-          <div style="font-size: 11px; color: #64748B; margin-bottom: 6px;">
-            ${amb.plateNumber} · ${t('Speed:', 'গতি:')} <b>${amb.speed}</b>
-          </div>
-          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 6px; font-size: 10px; color: #475569; margin-bottom: 8px;">
-            <b>${t('Spec:', 'বৈশিষ্ট্য:')}</b> ${amb.specifications}
+          <div style="font-size: 11px; color: #64748B; margin-bottom: 8px;">
+            ${amb.plateNumber}
           </div>
           <div style="font-size: 11px; color: #334155; margin-bottom: 2px;">
             ${t('Driver:', 'চালক:')} <b>${amb.driverName}</b>
@@ -684,6 +717,7 @@ export default function EmergencyMap({
 
       aMarker.on("click", () => {
         setSelectedAmbulance(amb);
+        onSelectAmbulance?.(amb);
       });
 
       ambulanceMarkersRef.current[amb.id] = aMarker;
@@ -740,11 +774,54 @@ export default function EmergencyMap({
     }
   }, [focusedHospitalId]);
 
-  // Filter ambulances
-  const displayedAmbulances = DEMO_AMBULANCES.filter((amb) => {
-    if (activeFilter === "available") return amb.isAvailable;
-    return true;
-  });
+  // Handle focus on specific ambulance when prop changes
+  useEffect(() => {
+    if (!focusedAmbulanceId || !mapInstanceRef.current) return;
+    const amb = DEMO_AMBULANCES.find((a) => a.id === focusedAmbulanceId);
+    const targetMarker = ambulanceMarkersRef.current[focusedAmbulanceId];
+    if (amb && targetMarker) {
+      setSelectedAmbulance(amb);
+      const latLng = targetMarker.getLatLng();
+      mapInstanceRef.current.flyTo(latLng, 15, { duration: 1 });
+      setTimeout(() => {
+        targetMarker.openPopup();
+      }, 1050);
+    }
+  }, [focusedAmbulanceId]);
+
+  const availableAmbulanceCount = useMemo(
+    () => DEMO_AMBULANCES.filter((amb) => amb.isAvailable).length,
+    []
+  );
+
+  const toggleTierPreference = (tier: AmbulanceTier) => {
+    setPreferredTiers((prev) =>
+      prev.includes(tier) ? prev.filter((item) => item !== tier) : [...prev, tier]
+    );
+  };
+
+  // Default sort: Available & nearest first; apply preferences when selected
+  const displayedAmbulances = useMemo(() => {
+    return DEMO_AMBULANCES.map((amb, idx) => {
+      const anchorPos = calculatePositionAlongRoute(amb.waypoints, idx * 0.25);
+      return {
+        amb,
+        tier: getAmbulanceTier(amb.type),
+        distanceKm: getGpsDistance(userLocation, anchorPos),
+      };
+    })
+      .filter(({ amb, tier }) => {
+        if (activeFilter === "available" && !amb.isAvailable) return false;
+        if (preferredTiers.length > 0 && !preferredTiers.includes(tier)) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        if (a.amb.isAvailable !== b.amb.isAvailable) {
+          return a.amb.isAvailable ? -1 : 1;
+        }
+        return a.distanceKm - b.distanceKm;
+      });
+  }, [activeFilter, preferredTiers, userLocation]);
 
   const focusAmbulanceOnMap = (amb: AmbulanceInfo) => {
     setSelectedAmbulance(amb);
@@ -809,26 +886,30 @@ export default function EmergencyMap({
             )}
 
             <button
-              onClick={() => setActiveFilter("all")}
+              type="button"
+              onClick={() => setFilter("all")}
+              aria-pressed={activeFilter === "all"}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
                 activeFilter === "all"
                   ? "bg-[#087F68] text-white shadow-xs"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
-              {t("All Units (4)", "সকল ইউনিট (৪)")}
+              {t("All Units", "সকল ইউনিট")} ({DEMO_AMBULANCES.length})
             </button>
 
             <button
-              onClick={() => setActiveFilter("available")}
+              type="button"
+              onClick={() => setFilter("available")}
+              aria-pressed={activeFilter === "available"}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                 activeFilter === "available"
                   ? "bg-emerald-600 text-white shadow-xs"
                   : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
               }`}
             >
-              <ShieldCheck size={13} />
-              <span>{t("Available Only (3)", "শুধুমাত্র উপলব্ধ (৩)")}</span>
+              <ShieldCheck size={13} aria-hidden="true" />
+              <span>{t("Available Only", "শুধুমাত্র উপলব্ধ")} ({availableAmbulanceCount})</span>
             </button>
 
             <button
@@ -842,17 +923,14 @@ export default function EmergencyMap({
           </div>
         </div>
 
-        {/* Subtitle Text - strictly kept in a SINGLE LINE */}
-        <p className="text-xs text-gray-500 whitespace-nowrap overflow-hidden text-ellipsis">
-          {locationMode === "gps"
-            ? isBn
+        {/* Subtitle Text - shown only when live GPS lock is active */}
+        {locationMode === "gps" && (
+          <p className="text-xs text-gray-500 whitespace-nowrap overflow-hidden text-ellipsis">
+            {isBn
               ? `লাইভ ডিভাইস GPS অবস্থান যুক্ত (${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}) এবং রিয়েল-টাইম ট্র্যাফিক করিডোর সক্রিয়।`
-              : `Live device GPS location locked (${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}) with real-time transit telemetry and active corridors.`
-            : t(
-                "Active routes mapped from your location (Shahbagh) with real-time transit telemetry and animated demo ambulances.",
-                "আপনার অবস্থান (শাহবাগ) থেকে সক্রিয় রুট, লাইভ ট্র্যাফিক ও অ্যাম্বুলেন্সের গতিবিধি দেখানো হচ্ছে।"
-              )}
-        </p>
+              : `Live device GPS location locked (${userLocation[0].toFixed(4)}, ${userLocation[1].toFixed(4)}) with real-time transit telemetry and active corridors.`}
+          </p>
+        )}
 
         {/* GPS Error notification if user denies location */}
         {gpsError && (
@@ -866,32 +944,6 @@ export default function EmergencyMap({
             </button>
           </div>
         )}
-
-        {/* Traffic Speed Legend */}
-        <div className="pt-2.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs whitespace-nowrap">
-          <div className="flex items-center gap-4 flex-wrap">
-            <span className="text-gray-400 font-medium flex items-center gap-1">
-              <Layers size={13} /> {t("Corridor Traffic:", "করিডোর ট্র্যাফিক:")}
-            </span>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
-              <span className="text-gray-700 font-medium">{t("Free Flow (>35 km/h)", "স্বাভাবিক (>35 km/h)")}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
-              <span className="text-gray-700 font-medium">{t("Moderate (15-30 km/h)", "মাঝারি (15-30 km/h)")}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
-              <span className="text-gray-700 font-medium">{t("Heavy Congestion (<15 km/h)", "তীব্র যানজট (<15 km/h)")}</span>
-            </div>
-          </div>
-
-          <div className="text-[11px] text-gray-500 flex items-center gap-1">
-            <Clock size={12} className="text-[#087F68]" />
-            {t("Telemetry updated live every 80ms", "প্রতি 80ms-এ লাইভ আপডেট")}
-          </div>
-        </div>
       </div>
 
       {/* Leaflet Map Frame */}
@@ -912,120 +964,161 @@ export default function EmergencyMap({
             {t("Live Dhaka Corridor Dispatch Grid", "লাইভ ঢাকা করিডোর ডিসপ্যাচ গ্রিড")}
           </span>
         </div>
-
-        {/* Floating Map Help note */}
-        <div className="absolute bottom-3 left-3 z-[1000] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-gray-200 text-[10px] text-gray-600 shadow-xs hidden sm:block">
-          💡 {t("Click any hospital or moving ambulance icon to inspect equipment and place emergency calls.", "সরঞ্জাম দেখতে ও জরুরি কল করতে যেকোনো হাসপাতাল বা চলমান অ্যাম্বুলেন্স আইকনে ক্লিক করুন।")}
-        </div>
       </div>
 
       {/* Active Ambulances Fleet Drawer / Cards */}
+      {!hideFleetDrawer && (
       <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-2">
             <h4 className="text-sm font-bold text-[#172D2A] flex items-center gap-1.5">
-              <Ambulance size={16} className="text-[#087F68]" />
+              <Ambulance size={16} className="text-[#087F68]" aria-hidden="true" />
               {t("Tracked Fleet: Ongoing Ambulances", "ট্র্যাককৃত বহর: চলমান অ্যাম্বুলেন্স")} ({displayedAmbulances.length})
             </h4>
-            <p className="text-xs text-gray-500 mt-0.5">
-              {t("Select any ongoing ambulance to fly to its live GPS location or place an instant phone call.", "লাইভ GPS অবস্থান দেখতে বা তাৎক্ষণিক কল করতে যেকোনো অ্যাম্বুলেন্স নির্বাচন করুন।")}
-            </p>
+            <span className="text-[11px] text-gray-500 font-medium">
+              · {t("Available & nearest first", "উপলব্ধ ও নিকটতম আগে")}
+            </span>
           </div>
 
-          <span className="text-xs bg-[#F5FAF8] text-[#087F68] font-semibold px-2.5 py-1 rounded-full border border-[#D5EADB] w-fit">
-            {t("Simulated Dynamic Transit", "সিমুলেটেড ডাইনামিক ট্রানজিট")}
-          </span>
+          <div
+            role="group"
+            aria-label={t("Ambulance type preferences", "অ্যাম্বুলেন্স ধরন পছন্দ")}
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            <button
+              type="button"
+              onClick={() => setPreferredTiers([])}
+              aria-pressed={preferredTiers.length === 0}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
+                preferredTiers.length === 0
+                  ? "bg-[#087F68] text-white shadow-xs"
+                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              }`}
+            >
+              {t("All Types", "সব ধরন")}
+            </button>
+            {AMBULANCE_TIERS.map((tier) => {
+              const active = preferredTiers.includes(tier);
+              return (
+                <button
+                  key={tier}
+                  type="button"
+                  onClick={() => toggleTierPreference(tier)}
+                  aria-pressed={active}
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
+                    active
+                      ? "bg-[#087F68] text-white shadow-xs"
+                      : "bg-[#F5FAF8] text-[#087F68] border border-[#D5EADB] hover:bg-emerald-50"
+                  }`}
+                >
+                  {tier}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {displayedAmbulances.map((amb) => {
-            const isSelected = selectedAmbulance?.id === amb.id;
-            return (
-              <div
-                key={amb.id}
-                className={`p-4 rounded-xl border transition ${
-                  isSelected
-                    ? "border-[#087F68] bg-[#F5FAF8] ring-2 ring-[#087F68]/20"
-                    : "border-gray-200 bg-white hover:border-[#087F68]/50 hover:bg-gray-50/50"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                        amb.isAvailable
-                          ? "bg-emerald-100 text-emerald-700"
-                          : "bg-red-100 text-red-700"
-                      }`}
-                    >
-                      <Ambulance size={18} />
-                    </div>
-
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h5 className="font-bold text-gray-900 text-sm">{amb.fullName}</h5>
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            amb.isAvailable
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-red-100 text-red-800"
-                          }`}
-                        >
-                          {amb.isAvailable ? t("Available", "উপলব্ধ") : t("Dispatched", "প্রেরিত")}
-                        </span>
+        {displayedAmbulances.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50/70 p-6 text-center space-y-2">
+            <p className="text-sm font-semibold text-gray-700">
+              {t("No ambulances match the selected preferences.", "নির্বাচিত পছন্দের সাথে কোনো অ্যাম্বুলেন্স পাওয়া যায়নি।")}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setPreferredTiers([]);
+                setFilter("all");
+              }}
+              className="px-3 py-1.5 rounded-lg bg-[#087F68] hover:bg-[#066553] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              {t("Show Default Order", "ডিফল্ট তালিকা দেখুন")}
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {displayedAmbulances.map(({ amb, tier }) => {
+              const isSelected = selectedAmbulance?.id === amb.id;
+              return (
+                <div
+                  key={amb.id}
+                  className={`p-4 rounded-xl border transition ${
+                    isSelected
+                      ? "border-[#087F68] bg-[#F5FAF8] ring-2 ring-[#087F68]/20"
+                      : "border-gray-200 bg-white hover:border-[#087F68]/50 hover:bg-gray-50/50"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                          amb.isAvailable
+                            ? "bg-emerald-100 text-emerald-700"
+                            : "bg-red-100 text-red-700"
+                        }`}
+                      >
+                        <Ambulance size={18} aria-hidden="true" />
                       </div>
-                      <p className="text-xs text-gray-500 mt-0.5">
-                        {amb.plateNumber} · {t("Speed:", "গতি:")} <span className="font-semibold text-gray-700">{amb.speed}</span> · {t("Fare:", "ভাড়া:")} <span className="font-bold text-[#087F68]">{amb.estimatedFare}</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Specification Box */}
-                <div className="mt-3 bg-gray-50 border border-gray-100 rounded-lg p-2.5 text-xs text-gray-700">
-                  <p className="font-semibold text-gray-800 flex items-center gap-1 text-[11px] mb-1">
-                    <Activity size={12} className="text-[#087F68]" />
-                    {amb.type} {t("Specifications:", "বৈশিষ্ট্য:")}
-                  </p>
-                  <p className="text-gray-600 text-[11px] leading-relaxed">
-                    {amb.specifications}
-                  </p>
-                </div>
-
-                {/* Driver & Medical Personnel */}
-                <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
-                  <div className="space-y-0.5 text-xs text-gray-600">
-                    <div>
-                      {t("Driver:", "চালক:")} <span className="font-semibold text-gray-800">{amb.driverName}</span>
-                    </div>
-                    <div>
-                      {t("Medical Crew:", "মেডিকেল টিম:")} <span className="font-semibold text-[#087F68]">{amb.medicalOfficer}</span>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <h5 className="font-bold text-gray-900 text-sm">{amb.fullName}</h5>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                            {tier}
+                          </span>
+                          <span
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                              amb.isAvailable
+                                ? "bg-emerald-100 text-emerald-800"
+                                : "bg-red-100 text-red-800"
+                            }`}
+                          >
+                            {amb.isAvailable ? t("Available", "উপলব্ধ") : t("Dispatched", "প্রেরিত")}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-500 mt-0.5">
+                          {amb.plateNumber} · {t("Fare:", "ভাড়া:")} <span className="font-bold text-[#087F68]">{amb.estimatedFare}</span>
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => focusAmbulanceOnMap(amb)}
-                      className="px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold flex items-center gap-1 transition"
-                    >
-                      <Compass size={13} />
-                      {t("Track", "ট্র্যাক")}
-                    </button>
+                  {/* Driver & Medical Personnel */}
+                  <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+                    <div className="space-y-0.5 text-xs text-gray-600">
+                      <div>
+                        {t("Driver:", "চালক:")} <span className="font-semibold text-gray-800">{amb.driverName}</span>
+                      </div>
+                      <div>
+                        {t("Medical Crew:", "মেডিকেল টিম:")} <span className="font-semibold text-[#087F68]">{amb.medicalOfficer}</span>
+                      </div>
+                    </div>
 
-                    <a
-                      href={`tel:${amb.phone.replace(/[^0-9+]/g, "")}`}
-                      className="px-3 py-1.5 bg-[#087F68] hover:bg-[#066553] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition shadow-xs"
-                    >
-                      <Phone size={13} />
-                      {t("Call", "কল")} {amb.phone}
-                    </a>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => focusAmbulanceOnMap(amb)}
+                        className="px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
+                      >
+                        <Compass size={13} aria-hidden="true" />
+                        {t("Track", "ট্র্যাক")}
+                      </button>
+
+                      <a
+                        href={`tel:${amb.phone.replace(/[^0-9+]/g, "")}`}
+                        className="px-3 py-1.5 bg-[#087F68] hover:bg-[#066553] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition shadow-xs"
+                      >
+                        <Phone size={13} aria-hidden="true" />
+                        {t("Call", "কল")} {amb.phone}
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
+      )}
     </div>
   );
 }

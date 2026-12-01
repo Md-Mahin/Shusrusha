@@ -5,36 +5,33 @@ import { useLanguage } from "../context/LanguageContext";
 export default function PharmacyStockAnimation() {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#F2FAF7] border border-[#CFEBE1] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#F2FAF7] border border-[#CFEBE1] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           backgroundImage: "radial-gradient(#087F68 0.75px, transparent 0.75px)",
-          backgroundSize: "20px 20px"
+          backgroundSize: "16px 16px"
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
-            <Pill size={14} className="text-[#087F68]" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DFF5EE] text-[#087F68] text-[11px] font-bold">
+            <Pill size={13} className="text-[#087F68]" aria-hidden="true" />
             <span>{t("Digital Pharmacy & Verified Medicine Stock", "ডিজিটাল ফার্মেসি ও যাচাইকৃত ওষুধের মজুত")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-xl font-black text-[#172D2A] leading-tight">
             {t("Real-Time Dispensary Stock & Cold-Chain Tracker", "লাইভ ডিসপেনসারি স্টক ও কোল্ড-চেইন ট্র্যাকার")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Compare prices across licensed model pharmacies, verify manufacturer batch QR codes, and confirm 2°C–8°C insulin cold-chain storage.", "লাইসেন্সপ্রাপ্ত মডেল ফার্মেসিতে ওষুধের মূল্য তুলনা এবং ব্যাচ ও কোল্ড-চেইন যাচাই করুন।")}
-          </p>
         </div>
 
         {/* Center / Right Animated Medicine Bottle, Capsules & Barcode Laser SVG */}
-        <div className="w-full md:w-auto flex items-center justify-center">
+        <div className="w-full md:w-auto flex items-center justify-center shrink-0">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[250px] h-[82px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >

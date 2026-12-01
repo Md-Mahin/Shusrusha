@@ -88,17 +88,17 @@ export default function MedicalRecords() {
   }
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-4">
       {/* 0. Top Animated Medical Records Locker Banner */}
       <MedicalRecordsAnimation />
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <p className="text-sm text-gray-500">{t("Personal Health")}</p>
-          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#172D2A] mt-0.5">
             {t("Medical Records")}
           </h1>
-          <p className="text-gray-500 mt-2">
+          <p className="text-sm text-gray-500 mt-1">
             {t("Organize and view your medical history.")}
           </p>
         </div>
@@ -131,28 +131,28 @@ export default function MedicalRecords() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <FileText className="text-[#087F68]" size={23} />
-          <h2 className="text-3xl font-bold mt-4">{records.length}</h2>
-          <p className="text-sm text-gray-500 mt-1">{t("Total reports", "মোট রিপোর্ট")}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4">
+          <FileText className="text-[#087F68]" size={21} />
+          <h2 className="text-2xl sm:text-3xl font-bold mt-2.5">{records.length}</h2>
+          <p className="text-sm text-gray-500 mt-0.5">{t("Total reports", "মোট রিপোর্ট")}</p>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <CalendarDays className="text-blue-600" size={23} />
-          <h2 className="text-3xl font-bold mt-4">2026</h2>
-          <p className="text-sm text-gray-500 mt-1">{t("Record year", "রেকর্ডের বছর")}</p>
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4">
+          <CalendarDays className="text-blue-600" size={21} />
+          <h2 className="text-2xl sm:text-3xl font-bold mt-2.5">2026</h2>
+          <p className="text-sm text-gray-500 mt-0.5">{t("Record year", "রেকর্ডের বছর")}</p>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <FilePlus2 className="text-orange-500" size={23} />
-          <h2 className="text-3xl font-bold mt-4">EHR</h2>
-          <p className="text-sm text-gray-500 mt-1">{t("Digital health records", "ডিজিটাল স্বাস্থ্য রেকর্ড")}</p>
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4">
+          <FilePlus2 className="text-orange-500" size={21} />
+          <h2 className="text-2xl sm:text-3xl font-bold mt-2.5">EHR</h2>
+          <p className="text-sm text-gray-500 mt-0.5">{t("Digital health records", "ডিজিটাল স্বাস্থ্য রেকর্ড")}</p>
         </div>
       </div>
 
-      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <div>
             <h2 className="text-xl font-bold text-[#172D2A]">
               {t("Your Reports", "আপনার রিপোর্টসমূহ")}

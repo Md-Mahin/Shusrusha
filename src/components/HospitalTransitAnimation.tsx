@@ -1,11 +1,11 @@
 import { motion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
 
-export default function HospitalTransitAnimation() {
+export default function HospitalTransitAnimation({ className = "h-24 sm:h-28" }: { className?: string }) {
   const { t } = useLanguage();
   return (
     <div
-      className="relative w-full h-24 sm:h-28 rounded-2xl overflow-hidden border border-[#dff5ee] bg-white shadow-xs select-none"
+      className={`relative w-full ${className} rounded-2xl overflow-hidden border border-[#dff5ee] bg-white shadow-xs select-none`}
       style={{ backgroundColor: "#ffffff", borderColor: "#dff5ee" }}
       aria-label="Medical team transporting patient on a stretcher animation"
     >
@@ -18,20 +18,22 @@ export default function HospitalTransitAnimation() {
         <div className="h-full w-px bg-[#dff5ee]" />
       </div>
 
-      {/* Corridor Wall Watermark Text */}
-      <div className="absolute top-2.5 left-4 flex items-center gap-2 pointer-events-none">
-        <span className="w-2 h-2 rounded-full bg-[#087f68] animate-ping" />
-        <span className="text-[10px] sm:text-xs font-bold tracking-wider text-[#087f68] uppercase font-mono">
-          {t("Shusrusha Emergency Corridor · Rapid Patient Transit")}
-        </span>
-      </div>
+      {/* Top Corridor Watermark & Care Status Bar */}
+      <div className="relative z-10 flex items-center justify-between gap-2 px-3 sm:px-4 pt-2.5 pointer-events-none">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-[#087f68] animate-ping shrink-0" />
+          <span className="text-[10px] sm:text-[11px] font-bold tracking-wide text-[#087f68] uppercase font-mono truncate">
+            {t("Shusrusha Emergency Corridor · Rapid Patient Transit")}
+          </span>
+        </div>
 
-      {/* Top-Right Care Status Pill */}
-      <div className="hidden sm:flex absolute top-2.5 right-4 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#dff5ee] border border-[#087f68]/20">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#087f68]" />
-        <span className="text-[9px] font-bold text-[#087f68] tracking-wide uppercase">
-          {t("Triage Team Active")}
-        </span>
+        {/* Top-Right Care Status Pill */}
+        <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#dff5ee] border border-[#087f68]/20 shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#087f68]" />
+          <span className="text-[9px] font-bold text-[#087f68] tracking-wide uppercase whitespace-nowrap">
+            {t("Triage Team Active")}
+          </span>
+        </div>
       </div>
 
       {/* Bottom Floor Line & Pulse Track */}

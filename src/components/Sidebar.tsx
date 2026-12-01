@@ -3,12 +3,9 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Ambulance,
+  Stethoscope,
   Pill,
-  FileText,
-  Bell,
-  Bot,
   GraduationCap,
-  Star,
   Droplets,
   HeartHandshake,
   Settings,
@@ -18,20 +15,17 @@ import logo from "../assets/Logo.jpg";
 import { useLanguage } from "../context/LanguageContext";
 
 const patientLinks = [
-  { name: "Dashboard", path: "/patient", icon: LayoutDashboard },
-  { name: "Emergency", path: "/patient/emergency", icon: Ambulance },
-  { name: "Blood Bank", path: "/patient/blood-bank", icon: Droplets },
-  { name: "Donations", path: "/patient/donations", icon: HeartHandshake },
-  { name: "Pharmacies", path: "/patient/pharmacies", icon: Pill },
-  { name: "Medical Records", path: "/patient/medical-records", icon: FileText },
-  { name: "Reminder", path: "/patient/reminders", icon: Bell },
-  { name: "AI Assistant", path: "/patient/ai-assistant", icon: Bot },
-  { name: "Health Education", path: "/patient/health-education", icon: GraduationCap },
-  { name: "Ratings & Reviews", path: "/patient/reviews", icon: Star },
+  { name: "Dashboard", path: "/patient", icon: LayoutDashboard, iconColor: "text-[#087F68]" },
+  { name: "Emergency", path: "/patient/emergency", icon: Ambulance, iconColor: "text-red-600" },
+  { name: "Checkup", path: "/patient/checkup", icon: Stethoscope, iconColor: "text-emerald-600" },
+  { name: "Blood Bank", path: "/patient/blood-bank", icon: Droplets, iconColor: "text-rose-500" },
+  { name: "Donations", path: "/patient/donations", icon: HeartHandshake, iconColor: "text-amber-600" },
+  { name: "Pharmacies", path: "/patient/pharmacies", icon: Pill, iconColor: "text-blue-600" },
+  { name: "Health Education", path: "/patient/health-education", icon: GraduationCap, iconColor: "text-teal-600" },
 ];
 
 const pharmacyLinks = [
-  { name: "Inventory", path: "/pharmacy", icon: LayoutDashboard },
+  { name: "Inventory", path: "/pharmacy", icon: LayoutDashboard, iconColor: "text-[#087F68]" },
 ];
 
 type SidebarProps = {
@@ -71,7 +65,7 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
                   }`
                 }
               >
-                <Icon size={18} />
+                <Icon size={18} className={item.iconColor} />
                 <span>{t(item.name)}</span>
               </NavLink>
             );

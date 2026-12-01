@@ -92,12 +92,12 @@ export default function PatientReminders() {
   const nextMedication = allMedications.find((m) => !m.takenToday) || allMedications[0];
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-4">
       {/* 0. Top Animated Banner */}
       <ReminderScheduleAnimation />
 
       {/* 1. Header with Quick Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5F5EF] text-[#087F68] text-xs font-bold mb-2">
             <Bell size={13} />
@@ -149,9 +149,9 @@ export default function PatientReminders() {
       </AnimatePresence>
 
       {/* 2. THREE CORE SUMMARY ALERT CARDS (Vaccination, Doctor Appointment, Next Dose) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         {/* CARD A: NEXT VACCINATION DATE */}
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-2xs hover:border-[#087F68]/40 transition space-y-4">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-2xs hover:border-[#087F68]/40 transition space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700">
@@ -340,7 +340,7 @@ export default function PatientReminders() {
       </div>
 
       {/* 3. SECTION: PRESCRIPTIONS & MEDICATION SCHEDULE (DYNAMIC TIMELINE) */}
-      <section className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+      <section className="bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold mb-1.5">
@@ -534,9 +534,9 @@ export default function PatientReminders() {
       </section>
 
       {/* 4. DETAILED SCHEDULE SECTIONS: UPCOMING VACCINATION & DOCTOR VISITS */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* VACCINATION SCHEDULE DETAILS */}
-        <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 shadow-xs space-y-4">
+        <div className="bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between pb-3 border-b border-gray-100">
             <div className="flex items-center gap-2.5">
               <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700">
@@ -601,7 +601,7 @@ export default function PatientReminders() {
         </div>
 
         {/* DOCTOR APPOINTMENT DETAILS */}
-        <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 shadow-xs space-y-4">
+        <div className="bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between pb-3 border-b border-gray-100">
             <div className="flex items-center gap-2.5">
               <div className="p-2.5 rounded-xl bg-blue-50 text-blue-700">

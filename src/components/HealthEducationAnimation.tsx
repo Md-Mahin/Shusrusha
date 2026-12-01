@@ -5,36 +5,33 @@ import { useLanguage } from "../context/LanguageContext";
 export default function HealthEducationAnimation() {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#EDF8F5] border border-[#BCE8DB] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#EDF8F5] border border-[#BCE8DB] rounded-2xl p-3.5 sm:p-5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           backgroundImage: "radial-gradient(#087F68 0.75px, transparent 0.75px)",
-          backgroundSize: "20px 20px"
+          backgroundSize: "16px 16px"
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-            <GraduationCap size={14} className="text-emerald-700" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+            <GraduationCap size={13} className="text-emerald-700" aria-hidden="true" />
             <span>{t("Essential Medical Knowledge for Non-Doctors")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-lg font-black text-[#172D2A]">
             {t("Life-Saving First Aid & WHO Pediatric Vaccination Protocols", "জীবনরক্ষাকারী প্রাথমিক চিকিৎসা ও টিকাদান নির্দেশিকা")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Interactive guide to CPR compressions, Heimlich choking relief, cranial dressings, and age-based baby vaccination dosages.", "সিপিআর কৌশল, জরুরি প্রাথমিক চিকিৎসা এবং শিশুর বয়সভিত্তিক টিকাদানের সময়সূচি।")}
-          </p>
         </div>
 
         {/* Center / Right Animated First Aid Kit, CPR Heartbeat & Vaccine Syringe SVG */}
-        <div className="w-full md:w-auto flex items-center justify-center">
+        <div className="w-full md:w-auto flex items-center justify-center shrink-0">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[280px] h-[92px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >

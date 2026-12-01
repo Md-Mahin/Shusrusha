@@ -41,7 +41,7 @@ type TopicCategory =
 
 export default function HealthEducation() {
   const { t, isBn } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<TopicCategory>("all");
+  const [activeTopic, setActiveTopic] = useState<TopicCategory>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedSection, setExpandedSection] = useState<string | null>("cpr-guide");
 
@@ -49,103 +49,117 @@ export default function HealthEducation() {
     setExpandedSection((prev) => (prev === id ? null : id));
   };
 
+  const handleRedirectToSection = (topicId: TopicCategory, targetSectionId?: string) => {
+    setActiveTopic(topicId);
+    if (targetSectionId) {
+      document.getElementById(targetSectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const categoryNavItems: { id: TopicCategory; targetId?: string; label: string }[] = [
+    { id: "all", targetId: "first-aid-minimap-section", label: t("All Topics") },
+    { id: "vaccination", targetId: "vaccination-section", label: t("💉 Vaccines & Baby Doses", "💉 টিকা ও শিশু ডোজ") },
+    { id: "emergency", targetId: "first-aid-section", label: t("🚨 First Aid & CPR", "🚨 প্রাথমিক চিকিৎসা") },
+    { id: "vitals", targetId: "vitals-section", label: t("💓 Vital Signs", "💓 ভাইটাল সাইনস") },
+    { id: "diseases", targetId: "diseases-section", label: t("⚠️ Disease Signs", "⚠️ রোগের লক্ষণ") },
+    { id: "medication", targetId: "medication-section", label: t("💊 Medicine Safety", "💊 ওষুধ নিরাপত্তা") },
+    { id: "lifestyle", targetId: "lifestyle-section", label: t("🥗 Nutrition & Sleep", "🥗 পুষ্টি ও ঘুম") },
+    { id: "mental", targetId: "mental-section", label: t("🧠 Mental Health", "🧠 মানসিক স্বাস্থ্য") },
+    { id: "prevention", targetId: "prevention-section", label: t("🛡️ Preventive Care", "🛡️ রোগ প্রতিরোধ") },
+  ];
+
   return (
-    <div className="space-y-8 max-w-6xl mx-auto pb-12">
+    <div className="space-y-4 max-w-6xl mx-auto pb-8">
       {/* 0. Top Animated Essential Health Education Banner */}
       <HealthEducationAnimation />
 
       {/* ======================================================== */}
-      {/* 1. HERO HEADER                                           */}
+      {/* 1 & 2. REDUCED HERO DIV (LEFT) + CATEGORY REDIRECTS (RIGHT) */}
       {/* ======================================================== */}
-      <section className="bg-gradient-to-br from-[#087F68] to-[#055B4B] rounded-3xl p-6 sm:p-9 text-white relative overflow-hidden shadow-sm">
-        {/* Decorative background shapes */}
-        <div className="absolute -right-10 -bottom-10 w-72 h-72 rounded-full bg-white/5 pointer-events-none" />
-        <div className="absolute right-36 -top-12 w-48 h-48 rounded-full bg-[#dff5ee]/10 pointer-events-none" />
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-4 items-stretch">
+        {/* Reduced Green Hero Div */}
+        <section className="bg-gradient-to-br from-[#087F68] to-[#055B4B] rounded-2xl p-4 sm:p-5 text-white relative overflow-hidden shadow-sm flex flex-col justify-between">
+          {/* Decorative background shapes scaled down */}
+          <div className="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-white/5 pointer-events-none" />
+          <div className="absolute right-20 -top-10 w-32 h-32 rounded-full bg-[#dff5ee]/10 pointer-events-none" />
 
-        <div className="relative z-10 max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold text-emerald-100">
-            <GraduationCap size={15} />
-            <span>{t("Essential Medical Knowledge for Non-Doctors")}</span>
+          <div className="relative z-10 space-y-2.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-semibold text-emerald-100">
+              <GraduationCap size={13} aria-hidden="true" />
+              <span>{t("Essential Medical Knowledge for Non-Doctors")}</span>
+            </div>
+
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+              {t("Life-Saving Health Education & Emergency First Aid")}
+            </h1>
+
+            <p className="text-emerald-100/90 text-xs sm:text-[13px] leading-relaxed">
+              {t("Every individual, regardless of profession, should possess basic medical knowledge. Such information is essential for preventing avoidable emergencies, making informed health decisions, and providing initial support when professional help is not immediately available.", "পেশা নির্বিশেষে প্রত্যেকেরই প্রাথমিক চিকিৎসা জ্ঞান থাকা জরুরি। এটি অনাকাঙ্ক্ষিত জরুরি পরিস্থিতি এড়াতে, সচেতন স্বাস্থ্য সিদ্ধান্ত নিতে এবং চিকিৎসক পৌঁছানোর আগে প্রাথমিক সহায়তা দিতে সাহায্য করে।")}
+            </p>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            {t("Life-Saving Health Education & Emergency First Aid")}
-          </h1>
-
-          <p className="text-emerald-100/90 text-sm sm:text-base leading-relaxed">
-            {t("Every individual, regardless of profession, should possess basic medical knowledge. Such information is essential for preventing avoidable emergencies, making informed health decisions, and providing initial support when professional help is not immediately available.", "পেশা নির্বিশেষে প্রত্যেকেরই প্রাথমিক চিকিৎসা জ্ঞান থাকা জরুরি। এটি অনাকাঙ্ক্ষিত জরুরি পরিস্থিতি এড়াতে, সচেতন স্বাস্থ্য সিদ্ধান্ত নিতে এবং চিকিৎসক পৌঁছানোর আগে প্রাথমিক সহায়তা দিতে সাহায্য করে।")}
-          </p>
-
-          <div className="pt-2 flex flex-wrap gap-3">
+          <div className="relative z-10 pt-3 flex flex-wrap gap-2">
             <Link
               to="/patient/emergency"
-              className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-white font-bold text-xs transition border border-white/25 flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/20 text-white font-bold text-xs transition border border-white/25 inline-flex items-center gap-1.5"
             >
-              <PhoneCall size={14} />
-              {t("Emergency Assistance & Radar", "জরুরি সহায়তা ও রাডার")}
+              <PhoneCall size={13} aria-hidden="true" />
+              <span>{t("Emergency Assistance & Radar", "জরুরি সহায়তা ও রাডার")}</span>
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ======================================================== */}
-      {/* 2. SEARCH & TOPIC FILTER TABS                            */}
-      {/* ======================================================== */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        {/* Search Bar */}
-        <div className="relative flex-1 max-w-md">
-          <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t("Search symptoms, CPR, vital ranges, medications...", "উপসর্গ, সিপিআর বা ওষুধের তথ্য খুঁজুন...")}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E7EFEB] text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-[#087F68] focus:ring-1 focus:ring-[#087F68] transition"
-          />
-        </div>
+        {/* Side Category Quick-Redirect Panel */}
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3">
+          {/* Search Bar */}
+          <div className="relative">
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t("Search symptoms, CPR, vital ranges, medications...", "উপসর্গ, সিপিআর বা ওষুধের তথ্য খুঁজুন...")}
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-gray-50 border border-[#E7EFEB] text-xs sm:text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-[#087F68] focus:ring-1 focus:ring-[#087F68] transition"
+            />
+          </div>
 
-        {/* Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full text-xs font-semibold">
-          {[
-            { id: "all", label: t("All Topics") },
-            { id: "vaccination", label: t("💉 Vaccines & Baby Doses", "💉 টিকা ও শিশু ডোজ") },
-            { id: "emergency", label: t("🚨 First Aid & CPR", "🚨 প্রাথমিক চিকিৎসা") },
-            { id: "vitals", label: t("💓 Vital Signs", "💓 ভাইটাল সাইনস") },
-            { id: "diseases", label: t("⚠️ Disease Signs", "⚠️ রোগের লক্ষণ") },
-            { id: "medication", label: t("💊 Medicine Safety", "💊 ওষুধ নিরাপত্তা") },
-            { id: "lifestyle", label: t("🥗 Nutrition & Sleep", "🥗 পুষ্টি ও ঘুম") },
-            { id: "mental", label: t("🧠 Mental Health", "🧠 মানসিক স্বাস্থ্য") },
-            { id: "prevention", label: t("🛡️ Preventive Care", "🛡️ রোগ প্রতিরোধ") },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setSelectedCategory(tab.id as TopicCategory)}
-              className={`px-3 py-1.5 rounded-xl transition whitespace-nowrap cursor-pointer ${
-                selectedCategory === tab.id
-                  ? "bg-[#087F68] text-white shadow-xs"
-                  : "bg-white border border-[#E7EFEB] text-gray-600 hover:bg-gray-50"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          {/* Topic Section Redirect Buttons */}
+          <div className="space-y-2">
+            <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+              {t("Jump to Section", "বিভাগে যান")}
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] font-semibold">
+              {categoryNavItems.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleRedirectToSection(tab.id, tab.targetId)}
+                  aria-pressed={activeTopic === tab.id}
+                  className={`px-2 py-2 rounded-xl transition text-left whitespace-nowrap cursor-pointer ${
+                    activeTopic === tab.id
+                      ? "bg-[#087F68] text-white shadow-xs"
+                      : "bg-[#F5FAF8] border border-[#E7EFEB] text-[#172D2A] hover:border-[#087F68]/40 hover:bg-emerald-50"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
       {/* ======================================================== */}
       {/* 2.5. ANIMATED FIRST AID MINIMAP                         */}
       {/* ======================================================== */}
-      {(selectedCategory === "all" || selectedCategory === "emergency") && (
-        <div className="pt-2 sm:pt-4">
-          <FirstAidMinimap />
-        </div>
-      )}
+      <div id="first-aid-minimap-section" className="pt-1 sm:pt-2 scroll-mt-6">
+        <FirstAidMinimap />
+      </div>
 
       {/* ======================================================== */}
       {/* 3. INTERACTIVE HERO: CPR METRONOME & AED SIMULATOR        */}
       {/* ======================================================== */}
-      {(selectedCategory === "all" || selectedCategory === "emergency") && (
-        <section id="first-aid-section" className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+      <section id="first-aid-section" className="scroll-mt-6 bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold">
@@ -226,20 +240,18 @@ export default function HealthEducation() {
             </div>
           </div>
         </section>
-      )}
 
       {/* ======================================================== */}
       {/* 3.5. VACCINATION & IMMUNIZATION GUIDE                   */}
       {/* ======================================================== */}
-      {(selectedCategory === "all" || selectedCategory === "vaccination") && (
+      <div id="vaccination-section" className="scroll-mt-6">
         <VaccinationGuide />
-      )}
+      </div>
 
       {/* ======================================================== */}
       {/* 4. TOPIC 1: BASIC HUMAN ANATOMY & VITAL SIGNS           */}
       {/* ======================================================== */}
-      {(selectedCategory === "all" || selectedCategory === "vitals") && (
-        <section className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+      <section id="vitals-section" className="scroll-mt-6 bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
             <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
               <Activity size={22} />
@@ -357,13 +369,11 @@ export default function HealthEducation() {
             </div>
           </div>
         </section>
-      )}
 
       {/* ======================================================== */}
       {/* 5. TOPIC 2: FIRST AID AND EMERGENCY RESPONSE             */}
       {/* ======================================================== */}
-      {(selectedCategory === "all" || selectedCategory === "emergency") && (
-        <section className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+      <section className="bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
             <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-[#087F68] flex items-center justify-center font-bold">
               <ShieldAlert size={22} />
@@ -451,13 +461,11 @@ export default function HealthEducation() {
             </a>
           </div>
         </section>
-      )}
 
       {/* ======================================================== */}
       {/* 6. TOPIC 3: COMMON DISEASES AND WARNING SIGNS           */}
       {/* ======================================================== */}
-      {(selectedCategory === "all" || selectedCategory === "diseases") && (
-        <section className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+      <section id="diseases-section" className="scroll-mt-6 bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
             <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
               <AlertTriangle size={22} />
@@ -552,13 +560,11 @@ export default function HealthEducation() {
             </div>
           </div>
         </section>
-      )}
 
       {/* ======================================================== */}
       {/* 7. TOPIC 4: MEDICATION SAFETY AND MISUSE AWARENESS       */}
       {/* ======================================================== */}
-      {(selectedCategory === "all" || selectedCategory === "medication") && (
-        <section className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+      <section id="medication-section" className="scroll-mt-6 bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
             <div className="w-10 h-10 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center font-bold">
               <Pill size={22} />
@@ -610,13 +616,11 @@ export default function HealthEducation() {
             </div>
           </div>
         </section>
-      )}
 
       {/* ======================================================== */}
       {/* 8. TOPICS 5, 6 & 7: LIFESTYLE, MENTAL HEALTH & PREVENTION */}
       {/* ======================================================== */}
-      {(selectedCategory === "all" || selectedCategory === "lifestyle" || selectedCategory === "mental" || selectedCategory === "prevention") && (
-        <section className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+      <section className="bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
             <div className="w-10 h-10 rounded-2xl bg-teal-50 text-[#087F68] flex items-center justify-center font-bold">
               <Utensils size={22} />
@@ -631,7 +635,7 @@ export default function HealthEducation() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
             {/* Topic 5: Nutrition */}
-            <div className="space-y-3 p-4 rounded-2xl bg-gray-50 border border-gray-100">
+            <div id="lifestyle-section" className="scroll-mt-6 space-y-3 p-4 rounded-2xl bg-gray-50 border border-gray-100">
               <div className="flex items-center gap-2 font-bold text-gray-900 text-sm">
                 <Utensils size={16} className="text-[#087F68]" />
                 {t("5. Nutrition & Lifestyle", "৫. পুষ্টি ও জীবনধারা")}
@@ -645,7 +649,7 @@ export default function HealthEducation() {
             </div>
 
             {/* Topic 6: Mental Health */}
-            <div className="space-y-3 p-4 rounded-2xl bg-gray-50 border border-gray-100">
+            <div id="mental-section" className="scroll-mt-6 space-y-3 p-4 rounded-2xl bg-gray-50 border border-gray-100">
               <div className="flex items-center gap-2 font-bold text-gray-900 text-sm">
                 <Brain size={16} className="text-purple-600" />
                 {t("6. Mental Health Awareness", "৬. মানসিক স্বাস্থ্য সচেতনতা")}
@@ -659,7 +663,7 @@ export default function HealthEducation() {
             </div>
 
             {/* Topic 7: Preventive Measures */}
-            <div className="space-y-3 p-4 rounded-2xl bg-gray-50 border border-gray-100">
+            <div id="prevention-section" className="scroll-mt-6 space-y-3 p-4 rounded-2xl bg-gray-50 border border-gray-100">
               <div className="flex items-center gap-2 font-bold text-gray-900 text-sm">
                 <ShieldCheck size={16} className="text-emerald-600" />
                 {t("7. Preventive Health Measures", "৭. প্রতিরোধমূলক স্বাস্থ্যবিধি")}
@@ -673,12 +677,11 @@ export default function HealthEducation() {
             </div>
           </div>
         </section>
-      )}
 
       {/* ======================================================== */}
       {/* 9. CRITICAL MEDICAL MYTHS VS FACTS ACCORDION              */}
       {/* ======================================================== */}
-      <section className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
+      <section className="bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
         <div className="flex items-center gap-2.5">
           <Sparkles size={20} className="text-[#087F68]" />
           <h3 className="text-lg font-extrabold text-[#172D2A]">
@@ -767,7 +770,7 @@ export default function HealthEducation() {
       {/* ======================================================== */}
       {/* 10. CONCLUSION & ACTION BANNER                            */}
       {/* ======================================================== */}
-      <section className="bg-gradient-to-r from-[#F5FAF8] to-[#E5F5EF] border border-[#dff5ee] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <section className="bg-gradient-to-r from-[#F5FAF8] to-[#E5F5EF] border border-[#dff5ee] rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-2 max-w-2xl">
           <h3 className="font-extrabold text-[#172D2A] text-lg sm:text-xl">
             {t("Medical Literacy is a Foundation for Survival", "স্বাস্থ্য সচেতনতা নিরাপদ জীবনের ভিত্তি")}

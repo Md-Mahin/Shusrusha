@@ -10,6 +10,7 @@ import {
   Package,
   Pill,
   ShoppingCart,
+  Stethoscope,
   TrendingUp,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -17,6 +18,7 @@ import { useLanguage } from "../context/LanguageContext";
 const patientLinks = [
   { label: "Home", path: "/patient", icon: LayoutDashboard },
   { label: "Emergency", path: "/patient/emergency", icon: Ambulance },
+  { label: "Checkup", path: "/patient/checkup", icon: Stethoscope },
   { label: "Pharmacy", path: "/patient/pharmacies", icon: Pill },
   { label: "Records", path: "/patient/medical-records", icon: FileText },
   { label: "AI", path: "/patient/ai-assistant", icon: Bot },

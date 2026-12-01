@@ -3,6 +3,12 @@ import { useState } from "react";
 import AIAssistantAnimation from "../components/AIAssistantAnimation";
 import { useLanguage } from "../context/LanguageContext";
 import {
+  AI_SUGGESTIONS,
+  type ChatMessage,
+  getDemoAssistantReply,
+  getLabUploadReply,
+} from "../utils/aiDemoChat";
+import {
   Bot,
   Send,
   Sparkles,
@@ -14,18 +20,10 @@ import {
   Upload
 } from "lucide-react";
 
-const suggestions = [
-  "Explain my blood test report",
-  "What does blood pressure mean?",
-  "How can I organize my health records?"
-];
-
 export default function AIAssistant() {
   const { t, isBn } = useLanguage();
   const [message, setMessage] = useState("");
-  const [conversation, setConversation] = useState<
-    { role: "user" | "assistant"; text: string }[]
-  >([]);
+  const [conversation, setConversation] = useState<ChatMessage[]>([]);
 
   function handleSend(text = message) {
     if (!text.trim()) return;
@@ -35,9 +33,7 @@ export default function AIAssistant() {
       { role: "user", text: text.trim() },
       {
         role: "assistant",
-        text: isBn
-          ? "এটি একটি প্রদর্শনী উত্তর। AI অ্যাসিস্ট্যান্ট এখনো লাইভ সার্ভারে সংযুক্ত নয়। পূর্ণাঙ্গ সংস্করণে এখানে আপনার স্বাস্থ্য তথ্য ও মেডিকেল রিপোর্টের সারসংক্ষেপ প্রদান করা হবে।"
-          : "This is a demonstration response. The AI assistant is not connected yet. During the development phase, this area will provide carefully designed health information and medical report summaries."
+        text: getDemoAssistantReply(isBn),
       }
     ]);
 
@@ -45,60 +41,60 @@ export default function AIAssistant() {
   }
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-4">
       {/* 0. Top Animated AI Diagnostic Co-Pilot Banner */}
       <AIAssistantAnimation />
 
       <div>
         <p className="text-sm text-gray-500">{t("Smart Healthcare")}</p>
-        <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#172D2A] mt-0.5">
           {t("AI Clinical Assistant")}
         </h1>
-        <p className="text-gray-500 mt-2">
+        <p className="text-sm text-gray-500 mt-1">
           {t("Explore your health information with Shusrusha.")}
         </p>
       </div>
 
-      <div className="bg-[#087F68] rounded-3xl p-7 md:p-9 text-white">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="bg-white/15 p-3 rounded-xl">
-            <Sparkles size={25} />
+      <div className="bg-[#087F68] rounded-3xl p-5 md:p-6 text-white">
+        <div className="flex items-center gap-3 mb-3.5">
+          <div className="bg-white/15 p-2.5 rounded-xl">
+            <Sparkles size={22} />
           </div>
           <span className="text-sm font-semibold text-green-100">
             {t("SHUSRUSHA AI", "শুশ্রূষা এআই")}
           </span>
         </div>
 
-        <h2 className="text-2xl md:text-3xl font-bold max-w-xl">
+        <h2 className="text-xl md:text-2xl font-bold max-w-xl">
           {t("Your health information, easier to understand.")}
         </h2>
 
-        <p className="text-green-100 mt-3 text-sm max-w-xl leading-relaxed">
+        <p className="text-green-100 mt-2 text-sm max-w-xl leading-relaxed">
           {t("Get help understanding medical terminology, organizing reports, and preparing questions for your healthcare provider.", "চিকিৎসা পরিভাষা বোঝা, রিপোর্ট গোছানো এবং ডাক্তারের জন্য প্রশ্ন প্রস্তুতে সহায়তা নিন।")}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <FileText className="text-[#087F68]" size={23} />
-          <h3 className="font-semibold mt-4">{t("Report Summarization")}</h3>
-          <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4">
+          <FileText className="text-[#087F68]" size={21} />
+          <h3 className="font-semibold mt-2.5">{t("Report Summarization")}</h3>
+          <p className="text-xs text-gray-400 mt-1 leading-relaxed">
             {t("Understand important information in medical reports.", "মেডিকেল রিপোর্টের গুরুত্বপূর্ণ তথ্য সহজে বুঝুন।")}
           </p>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <HeartPulse className="text-blue-600" size={23} />
-          <h3 className="font-semibold mt-4">{t("Health Education")}</h3>
-          <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4">
+          <HeartPulse className="text-blue-600" size={21} />
+          <h3 className="font-semibold mt-2.5">{t("Health Education")}</h3>
+          <p className="text-xs text-gray-400 mt-1 leading-relaxed">
             {t("Learn about common health terms and concepts.", "সাধারণ স্বাস্থ্যবিষয়ক পরিভাষা ও ধারণা সম্পর্কে জানুন।")}
           </p>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <ShieldCheck className="text-orange-500" size={23} />
-          <h3 className="font-semibold mt-4">{t("Responsible Guidance")}</h3>
-          <p className="text-xs text-gray-400 mt-2 leading-relaxed">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4">
+          <ShieldCheck className="text-orange-500" size={21} />
+          <h3 className="font-semibold mt-2.5">{t("Responsible Guidance")}</h3>
+          <p className="text-xs text-gray-400 mt-1 leading-relaxed">
             {t("Support conversations with qualified healthcare professionals.", "দক্ষ চিকিৎসকদের সাথে পরামর্শের জন্য সহায়ক তথ্য।")}
           </p>
         </div>
@@ -106,7 +102,7 @@ export default function AIAssistant() {
 
       <section className="bg-white border border-[#E7EFEB] rounded-2xl overflow-hidden">
 
-        <div className="p-5 border-b border-[#E7EFEB] flex items-center gap-3">
+        <div className="p-4 border-b border-[#E7EFEB] flex items-center gap-3">
           <div className="bg-[#E5F5EF] text-[#087F68] p-2.5 rounded-xl">
             <Bot size={23} />
           </div>
@@ -140,16 +136,11 @@ export default function AIAssistant() {
               </p>
 
               <div className="flex flex-col gap-2 mt-6">
-                {suggestions.map((suggestion) => {
-                  const localizedSuggestion =
-                    suggestion === "Explain my blood test report"
-                      ? t(suggestion, "আমার রক্ত পরীক্ষার রিপোর্টটি বুঝিয়ে দিন")
-                      : suggestion === "What does blood pressure mean?"
-                      ? t(suggestion, "রক্তচাপ বা ব্লাড প্রেসার বলতে কী বোঝায়?")
-                      : t(suggestion, "আমি কীভাবে আমার স্বাস্থ্য রেকর্ড গুছিয়ে রাখব?");
+                {AI_SUGGESTIONS.map((suggestion) => {
+                  const localizedSuggestion = t(suggestion.en, suggestion.bn);
                   return (
                     <button
-                      key={suggestion}
+                      key={suggestion.en}
                       onClick={() => handleSend(localizedSuggestion)}
                       className="text-left text-sm border border-[#E7EFEB] hover:bg-[#F5FAF8] p-3 rounded-xl text-gray-600 transition"
                     >
@@ -228,9 +219,7 @@ export default function AIAssistant() {
                   },
                   {
                     role: "assistant",
-                    text: isBn
-                      ? `সারসংক্ষেপ (${file.name}): অধিকাংশ মান স্বাভাবিক সীমার মধ্যে রয়েছে, কিছু সূচক সামান্য বর্ডারলাইন। দ্রুত পরামর্শ: পর্যাপ্ত পানি পান করুন এবং Dr. Ayesha Rahman-এর সাথে ফলো-আপ করুন (ডাক্তারের ওভারভিউর জন্য প্রস্তুত)।`
-                      : `Summary (${file.name}): Values within reference range except mild borderline markers. Quick suggestion: Stay hydrated & follow up with Dr. Ayesha Rahman (ready for doctor overview).`,
+                    text: getLabUploadReply(file.name, isBn),
                   },
                 ]);
                 e.target.value = "";

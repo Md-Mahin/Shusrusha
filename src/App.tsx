@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import PatientLayout from "./layouts/PatientLayout";
 import PatientDashboard from "./pages/PatientDashboard";
 import Emergency from "./pages/Emergency";
+import PatientCheckup from "./pages/PatientCheckup";
 import Pharmacies from "./pages/Pharmacies";
 import MedicalRecords from "./pages/MedicalRecords";
 import PatientReminders from "./pages/PatientReminders";
@@ -46,6 +47,7 @@ function App() {
         <Route element={<PatientLayout />}>
           <Route path="/patient" element={<PatientDashboard />} />
           <Route path="/patient/emergency" element={<Emergency />} />
+          <Route path="/patient/checkup" element={<PatientCheckup />} />
           <Route path="/patient/blood-bank" element={<BloodBank />} />
           <Route path="/patient/donations" element={<EmergencyDonations />} />
           <Route path="/patient/pharmacies" element={<Pharmacies />} />

@@ -4,6 +4,7 @@ import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
+import FloatingAIAssistant from "../components/FloatingAIAssistant";
 
 export default function PatientLayout() {
   return (
@@ -17,11 +18,12 @@ export default function PatientLayout() {
           <PortalNavigation />
         </div>
 
-        <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
+        <main className="p-4 pb-20 md:px-6 md:py-5 max-w-[1600px] mx-auto">
           <Outlet />
         </main>
       </div>
 
+      <FloatingAIAssistant />
       <MobileNavigation />
 
     </div>

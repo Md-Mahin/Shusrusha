@@ -164,28 +164,107 @@ export default function BloodBank() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* 1. TOP ANIMATED BLOOD PUMPING BANNER */}
       <BloodPumpingAnimation />
 
-      {/* 2. HEADER & EMERGENCY BROADCAST BUTTON */}
-      <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-            {t("Donor Matching & Blood Bank Tracker", "রক্তদাতা অনুসন্ধান ও ব্লাড ব্যাংক")}
-          </h2>
-          <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">
-            {t("Filter certified volunteer donors and check live blood bag inventories across Dhaka hospitals.", "ঢাকার হাসপাতালগুলোর সনদপ্রাপ্ত রক্তদাতা ও লাইভ রক্তের মজুত যাচাই করুন।")}
-          </p>
+      {/* 2 & 3. SIDE-BY-SIDE BLOOD GROUP SELECTOR (LEFT) & TRACKER + BROADCAST CTA (RIGHT) */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_370px] gap-4 items-stretch">
+        {/* LEFT DIV: PATIENT BLOOD REQUIREMENT SELECTOR (Blood Group Pills) */}
+        <div className="bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-3.5 flex flex-col justify-between min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-2.5">
+            <div className="flex items-center gap-2">
+              <Droplets size={16} className="text-rose-600 shrink-0" aria-hidden="true" />
+              <h4 className="font-extrabold text-sm text-[#172D2A]">
+                {t("Select Patient's Required Blood Group:", "রোগীর প্রয়োজনীয় রক্তের গ্রুপ নির্বাচন করুন:")}
+              </h4>
+            </div>
+            <span className="text-xs text-gray-500 font-semibold whitespace-nowrap">
+              {t("Matched Donors:", "মিলে যাওয়া রক্তদাতা:")} {filteredDonors.length} {t("Found", "জন পাওয়া গেছে")}
+            </span>
+          </div>
+
+          {/* Group Selector Chips */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs font-bold">
+            {["All", "O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"].map((grp) => (
+              <button
+                key={grp}
+                type="button"
+                onClick={() => setSelectedGroup(grp)}
+                aria-pressed={selectedGroup === grp}
+                className={`px-3.5 py-1.5 rounded-xl transition cursor-pointer font-black shrink-0 ${
+                  selectedGroup === grp
+                    ? "bg-rose-600 text-white shadow-xs"
+                    : "bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200"
+                }`}
+              >
+                {grp === "All" ? t("All", "সব") : grp}
+              </button>
+            ))}
+          </div>
+
+          {/* Component & Search Row */}
+          <div className="grid grid-cols-1 xl:grid-cols-[auto_minmax(0,1fr)] gap-2.5 items-center pt-0.5">
+            {/* Component Tabs */}
+            <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-semibold">
+              {[
+                { id: "All", label: t("All", "সব") },
+                { id: "Whole Blood", label: t("Whole Blood", "সম্পূর্ণ রক্ত") },
+                { id: "Platelets PRP", label: t("Platelets PRP", "প্লাটিলেট (PRP)") },
+                { id: "Plasma FFP", label: t("Plasma FFP", "প্লাজমা (FFP)") },
+              ].map((comp) => (
+                <button
+                  key={comp.id}
+                  type="button"
+                  onClick={() => setSelectedComponent(comp.id)}
+                  aria-pressed={selectedComponent === comp.id}
+                  className={`px-2.5 py-1.5 rounded-lg transition whitespace-nowrap cursor-pointer ${
+                    selectedComponent === comp.id
+                      ? "bg-[#087F68] text-white font-bold"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  }`}
+                >
+                  {comp.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Box */}
+            <div className="relative">
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={t("Search donor name, area (Dhanmondi, Shahbagh)...", "রক্তদাতার নাম বা এলাকা খুঁজুন (ধানমন্ডি, শাহবাগ)...")}
+                className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-rose-500"
+              />
+            </div>
+          </div>
         </div>
 
-        <button
-          onClick={() => setIsRequestModalOpen(true)}
-          className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs self-start md:self-auto"
-        >
-          <Send size={16} />
-          <span>{t("Broadcast Urgent Blood Request", "জরুরি রক্তের অনুরোধ পাঠান")}</span>
-        </button>
+        {/* RIGHT DIV: TRACKER HEADER & BROADCAST URGENT BLOOD REQUEST BUTTON ON RIGHT */}
+        <div className="bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4">
+          <div className="space-y-1.5">
+            <h2 className="text-lg sm:text-xl font-black text-[#172D2A] leading-snug">
+              {t("Donor Matching & Blood Bank Tracker", "রক্তদাতা অনুসন্ধান ও ব্লাড ব্যাংক")}
+            </h2>
+            <p className="text-xs text-gray-500 leading-relaxed">
+              {t("Broadcast an instant emergency alert to nearby verified blood donors and Red Crescent.", "নিকটস্থ যাচাইকৃত রক্তদাতা ও রেড ক্রিসেন্টে তাৎক্ষণিক জরুরি অনুরোধ পাঠান।")}
+            </p>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setIsRequestModalOpen(true)}
+              className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap"
+            >
+              <Send size={15} aria-hidden="true" />
+              <span>{t("Broadcast Urgent Blood Request", "জরুরি রক্তের অনুরোধ পাঠান")}</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Broadcast Toast Notification */}
@@ -203,182 +282,153 @@ export default function BloodBank() {
         )}
       </AnimatePresence>
 
-      {/* 3. PATIENT BLOOD REQUIREMENT SELECTOR (Blood Group Pills) */}
-      <div className="bg-white border border-[#E7EFEB] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
-          <div className="flex items-center gap-2">
-            <Droplets size={16} className="text-rose-600" />
-            <h4 className="font-extrabold text-sm text-[#172D2A]">
-              {t("Select Patient's Required Blood Group:", "রোগীর প্রয়োজনীয় রক্তের গ্রুপ নির্বাচন করুন:")}
-            </h4>
+      {/* 4 & 5. SIDE-BY-SIDE VOLUNTEER DONORS (LEFT) & CENTRAL BLOOD BANKS (RIGHT) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        {/* LEFT DIV: MATCHED VOLUNTEER DONORS */}
+        <div className="xl:col-span-7 bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-3.5 min-w-0 flex flex-col">
+          <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <Droplets size={17} className="text-rose-600 shrink-0" aria-hidden="true" />
+              <h3 className="font-extrabold text-sm sm:text-[15px] text-[#172D2A]">
+                {t("Verified Nearby Volunteer Donors", "নিকটস্থ যাচাইকৃত স্বেচ্ছাসেবী রক্তদাতা")}
+              </h3>
+            </div>
+            <span className="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-100 px-2.5 py-0.5 rounded-full shrink-0">
+              {filteredDonors.length}
+            </span>
           </div>
-          <span className="text-xs text-gray-400 font-semibold">
-            {t("Matched Donors:", "মিলে যাওয়া রক্তদাতা:")} {filteredDonors.length} {t("Found", "জন পাওয়া গেছে")}
-          </span>
-        </div>
 
-        {/* Group Selector Chips */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-bold">
-          {["All", "O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"].map((grp) => (
-            <button
-              key={grp}
-              onClick={() => setSelectedGroup(grp)}
-              className={`px-4 py-2 rounded-xl transition cursor-pointer font-black ${
-                selectedGroup === grp
-                  ? "bg-rose-600 text-white shadow-xs scale-105"
-                  : "bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200"
-              }`}
-            >
-              {grp === "All" ? t("All", "সব") : grp}
-            </button>
-          ))}
-        </div>
-
-        {/* Component & Search Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          {/* Component Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-semibold">
-            {[
-              { id: "All", label: t("All", "সব") },
-              { id: "Whole Blood", label: t("Whole Blood", "সম্পূর্ণ রক্ত") },
-              { id: "Platelets PRP", label: t("Platelets PRP", "প্লাটিলেট (PRP)") },
-              { id: "Plasma FFP", label: t("Plasma FFP", "প্লাজমা (FFP)") },
-            ].map((comp) => (
+          {filteredDonors.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/70 p-6 text-center space-y-2">
+              <p className="text-sm font-semibold text-gray-700">
+                {t("No matching donors found for this filter.", "এই ফিল্টারের জন্য কোনো রক্তদাতা পাওয়া যায়নি।")}
+              </p>
               <button
-                key={comp.id}
-                onClick={() => setSelectedComponent(comp.id)}
-                className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap cursor-pointer ${
-                  selectedComponent === comp.id
-                    ? "bg-[#087F68] text-white font-bold"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                }`}
+                type="button"
+                onClick={() => {
+                  setSelectedGroup("All");
+                  setSelectedComponent("All");
+                  setSearch("");
+                }}
+                className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer"
               >
-                {comp.label}
+                {t("Show All Donors", "সকল রক্তদাতা দেখুন")}
               </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {filteredDonors.map((donor) => (
+                <div
+                  key={donor.id}
+                  className="bg-gray-50/50 border border-[#E7EFEB] rounded-2xl p-3.5 space-y-2.5 hover:border-rose-300 hover:bg-white transition flex flex-col justify-between"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="min-w-0">
+                        <h4 className="font-extrabold text-sm text-[#172D2A] truncate">{donor.name}</h4>
+                        <p className="text-[11px] text-gray-500 flex items-center gap-1 mt-0.5">
+                          <MapPin size={11} className="text-rose-500 shrink-0" aria-hidden="true" />
+                          <span className="truncate">{donor.location} ({t(donor.distance)})</span>
+                        </p>
+                      </div>
+
+                      <span className="w-9 h-9 rounded-xl bg-rose-600 text-white font-black text-xs flex items-center justify-center shadow-xs shrink-0">
+                        {donor.bloodGroup}
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 rounded-xl bg-white border border-gray-100 text-[11px] text-gray-600 space-y-1">
+                      <div className="flex justify-between gap-2">
+                        <span className="text-gray-400">{t("Component:", "উপাদান:")}</span>
+                        <span className="font-bold text-[#087F68]">{donor.componentType}</span>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <span className="text-gray-400">{t("Donations:", "মোট রক্তদান:")}</span>
+                        <span className="font-bold text-gray-800">{donor.donationsCount} {t("Times", "বার")}</span>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <span className="text-gray-400">{t("Last Donated:", "সর্বশেষ দান:")}</span>
+                        <span className="font-bold text-emerald-600 truncate">{t(donor.lastDonated)} ({t("Eligible", "যোগ্য")})</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        donor.availableStatus === "Available Now"
+                          ? "text-emerald-700 bg-emerald-50 border border-emerald-100"
+                          : "text-amber-700 bg-amber-50 border border-amber-100"
+                      }`}
+                    >
+                      ● {donor.availableStatus === "Available Now" ? t("Available Now", "এখনই উপলব্ধ") : donor.availableStatus === "On Standby" ? t("On Standby", "প্রস্তুত আছেন") : t("Unavailable", "অনুপলব্ধ")}
+                    </span>
+
+                    <a
+                      href={`tel:${donor.phone}`}
+                      className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-xs shrink-0"
+                    >
+                      <PhoneCall size={12} aria-hidden="true" />
+                      <span>{t("Call Donor", "কল করুন")}</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* RIGHT DIV: 24/7 CENTRAL HOSPITAL BLOOD BANK HUBS */}
+        <div className="xl:col-span-5 bg-white border border-[#E7EFEB] rounded-3xl p-4 sm:p-5 shadow-xs space-y-3.5 min-w-0 flex flex-col">
+          <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <Building2 size={17} className="text-[#087F68] shrink-0" aria-hidden="true" />
+              <h3 className="font-extrabold text-sm sm:text-[15px] text-[#172D2A] leading-snug">
+                {t("Central Hospital Blood Banks & Apheresis Centers", "কেন্দ্রীয় হাসপাতাল ব্লাড ব্যাংক ও অ্যাফেরেসিস কেন্দ্র")}
+              </h3>
+            </div>
+            <span className="text-xs font-bold bg-emerald-50 text-[#087F68] border border-emerald-100 px-2.5 py-0.5 rounded-full shrink-0">
+              {BLOOD_BANKS.length}
+            </span>
+          </div>
+
+          <div className="flex-1 flex flex-col justify-between gap-3">
+            {BLOOD_BANKS.map((bb, idx) => (
+              <div
+                key={idx}
+                className="p-3.5 rounded-2xl bg-gray-50/70 border border-gray-200/80 hover:border-[#087F68]/40 hover:bg-white transition space-y-2.5 text-xs"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <h5 className="font-extrabold text-sm text-[#172D2A] leading-snug">{bb.name}</h5>
+                    <span className="text-[11px] font-semibold text-gray-500 shrink-0">{bb.location}</span>
+                  </div>
+                  <p className="text-[11px] text-[#087F68] font-semibold">✓ {t(bb.services)}</p>
+                </div>
+
+                <div className="pt-2 border-t border-gray-100 space-y-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {Object.entries(bb.stock).map(([grp, qty]) => (
+                      <span
+                        key={grp}
+                        className="px-2 py-0.5 rounded-md bg-white border border-gray-200 font-bold text-[10px] text-gray-700"
+                      >
+                        {grp}: <b className="text-rose-600">{qty}</b>
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={`tel:${bb.hotline}`}
+                    className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition"
+                  >
+                    <PhoneCall size={12} aria-hidden="true" />
+                    <span>{t("Hotline:", "হটলাইন:")} {bb.hotline}</span>
+                  </a>
+                </div>
+              </div>
             ))}
           </div>
-
-          {/* Search Box */}
-          <div className="relative">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t("Search donor name, area (Dhanmondi, Shahbagh)...", "রক্তদাতার নাম বা এলাকা খুঁজুন (ধানমন্ডি, শাহবাগ)...")}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-rose-500"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* 4. MATCHED VOLUNTEER DONORS GRID */}
-      <div className="space-y-3">
-        <h3 className="font-extrabold text-base text-[#172D2A] px-1">
-          {t("Verified Nearby Volunteer Donors", "নিকটস্থ যাচাইকৃত স্বেচ্ছাসেবী রক্তদাতা")} ({filteredDonors.length})
-        </h3>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredDonors.map((donor) => (
-            <div
-              key={donor.id}
-              className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-3 hover:border-rose-300 transition flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{donor.name}</h4>
-                    <p className="text-[11px] text-gray-400 flex items-center gap-1 mt-0.5">
-                      <MapPin size={11} className="text-rose-500 shrink-0" />
-                      <span>{donor.location} ({t(donor.distance)})</span>
-                    </p>
-                  </div>
-
-                  <span className="w-10 h-10 rounded-xl bg-rose-600 text-white font-black text-sm flex items-center justify-center shadow-xs">
-                    {donor.bloodGroup}
-                  </span>
-                </div>
-
-                <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 text-[11px] text-gray-600 space-y-1">
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">{t("Component:", "উপাদান:")}</span>
-                    <span className="font-bold text-[#087F68]">{donor.componentType}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">{t("Total Donations:", "মোট রক্তদান:")}</span>
-                    <span className="font-bold text-gray-800">{donor.donationsCount} {t("Times", "বার")}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">{t("Last Donated:", "সর্বশেষ দান:")}</span>
-                    <span className="font-bold text-emerald-600">{t(donor.lastDonated)} ({t("Eligible", "যোগ্য")})</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
-                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-                  ● {donor.availableStatus === "Available Now" ? t("Available Now", "এখনই উপলব্ধ") : donor.availableStatus === "On Standby" ? t("On Standby", "প্রস্তুত আছেন") : t("Unavailable", "অনুপলব্ধ")}
-                </span>
-
-                <a
-                  href={`tel:${donor.phone}`}
-                  className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs"
-                >
-                  <PhoneCall size={13} />
-                  <span>{t("Call Donor", "দাতাকে কল করুন")}</span>
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 5. 24/7 BLOOD BANK STORAGE HUBS IN DHAKA */}
-      <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-        <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
-          <Building2 size={18} className="text-[#087F68]" />
-          <h3 className="font-extrabold text-base text-[#172D2A]">
-            {t("Central Hospital Blood Banks & Apheresis Centers", "কেন্দ্রীয় হাসপাতাল ব্লাড ব্যাংক ও অ্যাফেরেসিস কেন্দ্র")}
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {BLOOD_BANKS.map((bb, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-2xl bg-gray-50 border border-gray-200 space-y-3 flex flex-col justify-between text-xs"
-            >
-              <div className="space-y-1.5">
-                <h5 className="font-extrabold text-sm text-[#172D2A] leading-tight">{bb.name}</h5>
-                <p className="text-[11px] text-gray-500">{bb.location}</p>
-                <p className="text-[11px] text-[#087F68] font-bold">✓ {t(bb.services)}</p>
-              </div>
-
-              <div className="pt-2 border-t border-gray-200 space-y-2">
-                <span className="font-bold text-[10px] text-gray-400 uppercase block">
-                  {t("Available Stock (Bags):", "উপলব্ধ মজুত (ব্যাগ):")}
-                </span>
-                <div className="flex flex-wrap gap-1">
-                  {Object.entries(bb.stock).map(([grp, qty]) => (
-                    <span
-                      key={grp}
-                      className="px-2 py-0.5 rounded bg-white border border-gray-200 font-bold text-[10px] text-gray-700"
-                    >
-                      {grp}: <b className="text-rose-600">{qty}</b>
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href={`tel:${bb.hotline}`}
-                  className="w-full py-1.5 rounded-lg bg-gray-900 text-white text-[11px] font-bold flex items-center justify-center gap-1 mt-2"
-                >
-                  <PhoneCall size={12} />
-                  <span>{t("Hotline:", "হটলাইন:")} {bb.hotline}</span>
-                </a>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
 

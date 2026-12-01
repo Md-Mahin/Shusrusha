@@ -5,7 +5,7 @@ import { useLanguage } from "../context/LanguageContext";
 export default function PatientReviews() {
   const { t } = useLanguage();
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* 0. Top Animated Ratings & Reviews Trust Banner */}
       <ReviewNetworkAnimation />
 

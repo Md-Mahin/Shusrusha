@@ -1,0 +1,223 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Bot, Maximize2, Send, Sparkles, User, X } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import {
+  AI_SUGGESTIONS,
+  type ChatMessage,
+  getDemoAssistantReply,
+} from "../utils/aiDemoChat";
+
+export default function FloatingAIAssistant() {
+  const { pathname } = useLocation();
+  const { t, isBn } = useLanguage();
+  const dialogId = useId();
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const [conversation, setConversation] = useState<ChatMessage[]>([]);
+
+  const supportsPopover =
+    typeof HTMLElement !== "undefined" &&
+    Object.hasOwn(HTMLElement.prototype, "popover");
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const handleToggle = (ev: Event) => {
+      const toggleEvent = ev as ToggleEvent;
+      setIsOpen(toggleEvent.newState === "open");
+    };
+
+    dialog.addEventListener("toggle", handleToggle);
+    return () => dialog.removeEventListener("toggle", handleToggle);
+  }, []);
+
+  // Hide when already viewing the full AI Assistant page
+  if (pathname === "/patient/ai-assistant") {
+    return null;
+  }
+
+  function closePopup() {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (supportsPopover && dialog.matches(":popover-open")) {
+      dialog.hidePopover();
+    } else {
+      setIsOpen(false);
+    }
+  }
+
+  function handleSend(text = message) {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+
+    setConversation((prev) => [
+      ...prev,
+      { role: "user", text: trimmed },
+      { role: "assistant", text: getDemoAssistantReply(isBn) },
+    ]);
+    setMessage("");
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        popoverTarget={supportsPopover ? dialogId : undefined}
+        onClick={!supportsPopover ? () => setIsOpen((v) => !v) : undefined}
+        aria-expanded={isOpen}
+        aria-controls={dialogId}
+        aria-label={t("Open AI Assistant", "এআই অ্যাসিস্ট্যান্ট খুলুন")}
+        className="fixed bottom-20 md:bottom-6 right-5 md:right-6 z-40 inline-flex items-center gap-2.5 bg-[#087F68] hover:bg-[#066855] text-white font-bold text-sm px-4 py-3.5 rounded-full shadow-[0_10px_28px_rgba(8,127,104,0.35)] border border-white/20 transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#087F68]"
+      >
+        <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-white/15">
+          <Bot size={18} />
+          <Sparkles size={10} className="absolute -top-0.5 -right-0.5 text-amber-300" />
+        </span>
+        <span className="pr-1">{t("AI Assistant")}</span>
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        id={dialogId}
+        popover={supportsPopover ? "manual" : undefined}
+        open={!supportsPopover && isOpen ? true : undefined}
+        data-fallback-open={!supportsPopover && isOpen ? "true" : undefined}
+        aria-labelledby={titleId}
+        className="ai-floating-dialog w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] bg-white border border-[#DCEAE4] rounded-2xl shadow-2xl overflow-hidden text-[#172D2A]"
+      >
+        {/* Header with Full-Page link and visible Close control */}
+        <div className="bg-[#087F68] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <Bot size={18} />
+            </div>
+            <div className="min-w-0">
+              <h2 id={titleId} className="text-sm font-bold truncate">
+                {t("AI Clinical Assistant")}
+              </h2>
+              <p className="text-[11px] text-green-100 truncate">
+                {t("SHUSRUSHA AI", "শুশ্রূষা এআই")}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Link
+              to="/patient/ai-assistant"
+              onClick={closePopup}
+              title={t("Open full page", "পূর্ণ পেজে খুলুন")}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-lg transition"
+            >
+              <Maximize2 size={13} />
+              <span>{t("Full View", "বড় পর্দা")}</span>
+            </Link>
+
+            <button
+              type="button"
+              popoverTarget={supportsPopover ? dialogId : undefined}
+              popoverTargetAction={supportsPopover ? "hide" : undefined}
+              onClick={!supportsPopover ? closePopup : undefined}
+              aria-label={t("Close", "বন্ধ করুন")}
+              className="p-1.5 rounded-lg bg-white/10 hover:bg-white/25 text-white transition cursor-pointer"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Conversation Area */}
+        <div className="flex-1 min-h-[240px] max-h-[340px] overflow-y-auto p-4 space-y-3 bg-[#F5FAF8]/60">
+          {conversation.length === 0 ? (
+            <div className="space-y-3">
+              <div className="bg-white border border-[#E7EFEB] rounded-2xl p-3.5 text-xs text-gray-600 leading-relaxed">
+                {t(
+                  "Hello! Ask a quick health question below or open the full view for lab report uploads.",
+                  "হ্যালো! নিচে দ্রুত স্বাস্থ্যবিষয়ক প্রশ্ন করুন অথবা ল্যাব রিপোর্ট আপলোডের জন্য পূর্ণ পেজ খুলুন।"
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                {AI_SUGGESTIONS.map((item) => {
+                  const label = t(item.en, item.bn);
+                  return (
+                    <button
+                      key={item.en}
+                      type="button"
+                      onClick={() => handleSend(label)}
+                      className="w-full text-left text-xs bg-white border border-[#E7EFEB] hover:border-[#087F68]/40 hover:bg-[#E5F5EF]/40 px-3 py-2.5 rounded-xl text-gray-700 transition cursor-pointer"
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            conversation.map((item, idx) => (
+              <div
+                key={idx}
+                className={`flex gap-2 ${
+                  item.role === "user" ? "justify-end" : "justify-start"
+                }`}
+              >
+                {item.role === "assistant" && (
+                  <div className="bg-[#E5F5EF] text-[#087F68] p-1.5 rounded-lg h-fit shrink-0">
+                    <Bot size={15} />
+                  </div>
+                )}
+
+                <div
+                  className={`max-w-[82%] px-3 py-2.5 rounded-2xl text-xs leading-relaxed ${
+                    item.role === "user"
+                      ? "bg-[#087F68] text-white"
+                      : "bg-white border border-[#E7EFEB] text-gray-700"
+                  }`}
+                >
+                  {item.text}
+                </div>
+
+                {item.role === "user" && (
+                  <div className="bg-blue-50 text-blue-600 p-1.5 rounded-lg h-fit shrink-0">
+                    <User size={15} />
+                  </div>
+                )}
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Input Composer */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSend();
+          }}
+          className="p-3 bg-white border-t border-[#E7EFEB] flex items-center gap-2 shrink-0"
+        >
+          <input
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder={t(
+              "Ask a health-related question...",
+              "স্বাস্থ্যবিষয়ক যেকোনো প্রশ্ন করুন..."
+            )}
+            className="flex-1 min-w-0 bg-[#F5FAF8] rounded-xl px-3.5 py-2.5 outline-none text-xs text-gray-800 placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            disabled={!message.trim()}
+            aria-label={t("Send message", "বার্তা পাঠান")}
+            className="bg-[#087F68] hover:bg-[#066855] text-white p-2.5 rounded-xl disabled:opacity-40 transition cursor-pointer shrink-0"
+          >
+            <Send size={16} />
+          </button>
+        </form>
+      </dialog>
+    </>
+  );
+}

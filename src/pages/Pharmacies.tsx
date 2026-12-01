@@ -55,37 +55,40 @@ export default function Pharmacies() {
   );
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-4">
       {/* 0. Top Animated Pharmacy Dispensary & Cold-Chain Banner */}
       <PharmacyStockAnimation />
 
-      <div>
-        <p className="text-sm text-gray-500">{t("Care Discovery")}</p>
-        <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-          {t("Medicines & Pharmacies")}
-        </h1>
-        <p className="text-gray-500 mt-2">
-          {t("Search medicines and compare example pharmacy prices.")}
-        </p>
-      </div>
+      <div className="w-full space-y-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="text-xs text-gray-500 font-medium">{t("Care Discovery")}</p>
+            <h1 className="text-xl sm:text-2xl font-bold text-[#172D2A] leading-tight">
+              {t("Medicines & Pharmacies")}
+            </h1>
+          </div>
+        </div>
 
-      <div className="bg-[#087F68] rounded-2xl p-7 text-white">
-        <h2 className="text-2xl font-bold">
-          {t("Find your medicine")}
-        </h2>
-        <p className="text-green-100 text-sm mt-2">
-          {t("Search by medicine name or generic name.")}
-        </p>
+        <div className="w-full bg-[#087F68] rounded-2xl px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+          <div className="space-y-1">
+            <h2 className="text-lg sm:text-xl font-bold leading-tight">
+              {t("Find your medicine")}
+            </h2>
+            <p className="text-green-100 text-xs sm:text-sm">
+              {t("Search by medicine name or generic name.")}
+            </p>
+          </div>
 
-        <div className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 mt-5 max-w-xl">
-          <Search size={20} className="text-gray-400" />
+          <div className="flex items-center gap-2.5 bg-white rounded-xl px-4 py-2.5 w-full md:max-w-md shrink-0">
+            <Search size={18} className="text-gray-400 shrink-0" aria-hidden="true" />
 
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t("Example: Napa, Paracetamol...")}
-            className="outline-none text-gray-800 text-sm w-full"
-          />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t("Example: Napa, Paracetamol...")}
+              className="outline-none text-gray-800 text-xs sm:text-sm w-full"
+            />
+          </div>
         </div>
       </div>
 
@@ -94,18 +97,18 @@ export default function Pharmacies() {
         {t("Dhaka, Bangladesh")}
       </div>
 
-      <section className="space-y-5">
+      <section className="space-y-3.5">
         <div>
           <h2 className="text-xl font-bold text-[#172D2A]">
             {t("Medicine price comparison")}
           </h2>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-gray-400 mt-0.5">
             {t("Fictional prices and stock for UI demonstration only.", "এগুলো শুধুমাত্র প্রদর্শনের জন্য নমুনা মূল্য ও মজুত।")}
           </p>
         </div>
 
         {filteredMedicines.length === 0 && (
-          <div className="bg-white border border-[#E7EFEB] rounded-2xl p-8 text-center">
+          <div className="bg-white border border-[#E7EFEB] rounded-2xl p-6 text-center">
             <Pill size={30} className="mx-auto text-gray-400" />
             <p className="font-semibold mt-3">{t("No medicines found.", "কোনো ওষুধ পাওয়া যায়নি")}</p>
             <p className="text-sm text-gray-400 mt-1">
@@ -117,11 +120,11 @@ export default function Pharmacies() {
         {filteredMedicines.map((medicine) => (
           <div
             key={medicine.name}
-            className="bg-white border border-[#E7EFEB] rounded-2xl p-6"
+            className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5"
           >
-            <div className="flex items-center gap-3 mb-5">
-              <div className="bg-[#E5F5EF] text-[#087F68] p-3 rounded-xl">
-                <Pill size={22} />
+            <div className="flex items-center gap-3 mb-3.5">
+              <div className="bg-[#E5F5EF] text-[#087F68] p-2.5 rounded-xl">
+                <Pill size={20} />
               </div>
 
               <div>
@@ -134,11 +137,11 @@ export default function Pharmacies() {
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {medicine.pharmacies.map((pharmacy) => (
                 <div
                   key={pharmacy.name}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#EEF2F0] rounded-xl p-4"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#EEF2F0] rounded-xl p-3"
                 >
                   <div>
                     <div className="flex items-center gap-2">
