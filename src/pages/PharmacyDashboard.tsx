@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import PharmacyDispenseAnimation from "../components/PharmacyDispenseAnimation";
+import { useLanguage } from "../context/LanguageContext";
 
 const initialInventory = [
   {
@@ -51,6 +52,7 @@ const initialInventory = [
 ];
 
 export default function PharmacyDashboard() {
+  const { t } = useLanguage();
   const [search, setSearch] = useState("");
 
   const inventory = initialInventory.filter((item) =>
@@ -70,18 +72,18 @@ export default function PharmacyDashboard() {
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-gray-500">Pharmacy Management</p>
+          <p className="text-sm text-gray-500">{t("Pharmacy Management")}</p>
           <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-            Pharmacy Dashboard
+            {t("Pharmacy Dashboard")}
           </h1>
           <p className="text-gray-500 mt-2">
-            Monitor your medicine inventory and stock levels.
+            {t("Monitor your medicine inventory and stock levels.")}
           </p>
         </div>
 
         <button className="flex items-center justify-center gap-2 bg-[#087F68] text-white px-5 py-3 rounded-xl text-sm font-semibold">
           <Plus size={18} />
-          Add Medicine
+          {t("Add Medicine")}
         </button>
       </div>
 
@@ -90,10 +92,10 @@ export default function PharmacyDashboard() {
 
       <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-gray-400">Pharmacy account</p>
-          <h2 className="font-bold text-lg mt-1">MediCare Pharmacy</h2>
+          <p className="text-sm text-gray-400">{t("Pharmacy account")}</p>
+          <h2 className="font-bold text-lg mt-1">{t("MediCare Pharmacy")}</h2>
           <p className="text-xs text-gray-400 mt-1">
-            Dhanmondi, Dhaka · Demo account
+            {t("Dhanmondi, Dhaka · Demo account")}
           </p>
         </div>
 
@@ -109,25 +111,25 @@ export default function PharmacyDashboard() {
           <h3 className="text-3xl font-bold mt-4">
             {initialInventory.length}
           </h3>
-          <p className="text-sm text-gray-500 mt-1">Medicine products</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Medicine products")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <Pill className="text-blue-600" size={23} />
           <h3 className="text-3xl font-bold mt-4">178</h3>
-          <p className="text-sm text-gray-500 mt-1">Total sample units</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Total sample units")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <AlertTriangle className="text-orange-500" size={23} />
           <h3 className="text-3xl font-bold mt-4">{lowStock}</h3>
-          <p className="text-sm text-gray-500 mt-1">Low-stock products</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Low-stock products")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <TrendingUp className="text-red-500" size={23} />
           <h3 className="text-3xl font-bold mt-4">{outOfStock}</h3>
-          <p className="text-sm text-gray-500 mt-1">Out-of-stock products</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Out-of-stock products")}</p>
         </div>
 
       </section>
@@ -137,10 +139,10 @@ export default function PharmacyDashboard() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="text-xl font-bold text-[#172D2A]">
-              Medicine Inventory
+              {t("Medicine Inventory")}
             </h2>
             <p className="text-sm text-gray-400 mt-1">
-              Example inventory for demonstration.
+              {t("Example inventory for demonstration.")}
             </p>
           </div>
 
@@ -149,7 +151,7 @@ export default function PharmacyDashboard() {
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search medicine..."
+              placeholder={t("Search medicine...")}
               className="bg-transparent outline-none text-sm w-full"
             />
           </div>
@@ -159,11 +161,11 @@ export default function PharmacyDashboard() {
           <table className="w-full text-left min-w-[600px]">
             <thead>
               <tr className="border-b border-[#E7EFEB] text-xs text-gray-400">
-                <th className="py-4 font-medium">Medicine</th>
-                <th className="py-4 font-medium">Category</th>
-                <th className="py-4 font-medium">Stock</th>
-                <th className="py-4 font-medium">Price</th>
-                <th className="py-4 font-medium">Status</th>
+                <th className="py-4 font-medium">{t("Medicine")}</th>
+                <th className="py-4 font-medium">{t("Category")}</th>
+                <th className="py-4 font-medium">{t("Stock")}</th>
+                <th className="py-4 font-medium">{t("Price")}</th>
+                <th className="py-4 font-medium">{t("Status")}</th>
               </tr>
             </thead>
 
@@ -175,11 +177,11 @@ export default function PharmacyDashboard() {
                   </td>
 
                   <td className="py-4 text-sm text-gray-500">
-                    {item.category}
+                    {t(item.category)}
                   </td>
 
                   <td className="py-4 text-sm text-gray-700">
-                    {item.stock} units
+                    {item.stock} {t("units")}
                   </td>
 
                   <td className="py-4 text-sm text-gray-700">
@@ -194,7 +196,7 @@ export default function PharmacyDashboard() {
                         ? "bg-orange-50 text-orange-700"
                         : "bg-red-50 text-red-700"
                     }`}>
-                      {item.status}
+                      {t(item.status)}
                     </span>
                   </td>
                 </tr>
@@ -204,7 +206,7 @@ export default function PharmacyDashboard() {
 
           {inventory.length === 0 && (
             <p className="text-center text-gray-400 py-8">
-              No medicines found.
+              {t("No medicines found.")}
             </p>
           )}
         </div>
@@ -215,16 +217,18 @@ export default function PharmacyDashboard() {
         <div className="bg-orange-50 border border-orange-100 rounded-2xl p-6">
           <div className="flex items-center gap-2 text-orange-700">
             <AlertTriangle size={20} />
-            <h3 className="font-bold">Low-stock alerts</h3>
+            <h3 className="font-bold">{t("Low-stock alerts")}</h3>
           </div>
 
           <p className="text-sm text-orange-700 mt-3">
-            You have {lowStock} products with 10 or fewer units remaining.
-            Review these items before they run out.
+            {t(
+              `You have ${lowStock} products with 10 or fewer units remaining. Review these items before they run out.`,
+              `আপনার ${lowStock}টি পণ্যের মজুত ১০ বা তার কম ইউনিটে নেমেছে। শেষ হওয়ার আগেই এগুলো যাচাই করুন।`
+            )}
           </p>
 
           <button className="flex items-center gap-2 text-sm font-semibold text-orange-800 mt-5">
-            Review inventory
+            {t("Review inventory")}
             <ArrowUpRight size={16} />
           </button>
         </div>
@@ -232,15 +236,15 @@ export default function PharmacyDashboard() {
         <div className="bg-[#F5FAF8] border border-[#E7EFEB] rounded-2xl p-6">
           <div className="flex items-center gap-2 text-[#087F68]">
             <Clock size={20} />
-            <h3 className="font-bold">Recent activity</h3>
+            <h3 className="font-bold">{t("Recent activity")}</h3>
           </div>
 
           <p className="text-sm text-gray-500 mt-3">
-            Your inventory activity will appear here when stock is updated.
+            {t("Your inventory activity will appear here when stock is updated.")}
           </p>
 
           <p className="text-xs text-gray-400 mt-4">
-            Demo activity feed · No real transactions
+            {t("Demo activity feed · No real transactions")}
           </p>
         </div>
 

@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Pill } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function PharmacyStockAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#F2FAF7] border border-[#CFEBE1] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function PharmacyStockAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
             <Pill size={14} className="text-[#087F68]" />
-            <span>Digital Pharmacy & Verified Medicine Stock</span>
+            <span>{t("Digital Pharmacy & Verified Medicine Stock", "ডিজিটাল ফার্মেসি ও যাচাইকৃত ওষুধের মজুত")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Real-Time Dispensary Stock & Cold-Chain Tracker
+            {t("Real-Time Dispensary Stock & Cold-Chain Tracker", "লাইভ ডিসপেনসারি স্টক ও কোল্ড-চেইন ট্র্যাকার")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Compare prices across licensed model pharmacies, verify manufacturer batch QR codes, and confirm 2°C–8°C insulin cold-chain storage.
+            {t("Compare prices across licensed model pharmacies, verify manufacturer batch QR codes, and confirm 2°C–8°C insulin cold-chain storage.", "লাইসেন্সপ্রাপ্ত মডেল ফার্মেসিতে ওষুধের মূল্য তুলনা এবং ব্যাচ ও কোল্ড-চেইন যাচাই করুন।")}
           </p>
         </div>
 

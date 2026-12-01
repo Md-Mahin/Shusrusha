@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import PharmacyInventoryAnimation from "../components/PharmacyInventoryAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import { Package, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 
 type Medicine = {
@@ -27,6 +28,7 @@ function getStockStatus(stock: number): Exclude<StockFilter, "All"> {
 }
 
 export default function MedicineInventory() {
+  const { t } = useLanguage();
   const [medicines, setMedicines] = useState(initialMedicines);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<StockFilter>("All");
@@ -100,16 +102,16 @@ export default function MedicineInventory() {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-gray-500">Pharmacy Management</p>
-          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">Medicine Inventory</h1>
-          <p className="text-gray-500 mt-2">Manage your medicine products and stock levels.</p>
+          <p className="text-sm text-gray-500">{t("Pharmacy Management")}</p>
+          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">{t("Medicine Inventory")}</h1>
+          <p className="text-gray-500 mt-2">{t("Manage your medicine products and stock levels.")}</p>
         </div>
         <button
           type="button"
           onClick={() => { resetForm(); setShowForm(true); }}
           className="flex items-center justify-center gap-2 bg-[#087F68] text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-[#066b58]"
         >
-          <Plus size={18} /> Add Medicine
+          <Plus size={18} /> {t("Add Medicine")}
         </button>
       </div>
 
@@ -118,7 +120,7 @@ export default function MedicineInventory() {
           <div key={stat.label} className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
             <Package className="text-[#087F68]" size={22} />
             <p className="text-3xl font-bold mt-3">{stat.value}</p>
-            <p className="text-sm text-gray-500 mt-1">{stat.label}</p>
+            <p className="text-sm text-gray-500 mt-1">{t(stat.label)}</p>
           </div>
         ))}
       </div>

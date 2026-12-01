@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function ReviewNetworkAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FFFDF5] border border-[#FDE68A] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function ReviewNetworkAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
             <Star size={14} className="text-amber-500 fill-amber-500" />
-            <span>Healthcare Trust & Verification Network</span>
+            <span>{t("Healthcare Trust & Verification Network", "স্বাস্থ্যসেবা আস্থা ও যাচাইকরণ নেটওয়ার্ক")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Patient Verified Ratings & Quality Verification
+            {t("Patient Verified Ratings & Quality Verification", "রোগীর যাচাইকৃত রেটিং ও মান নিশ্চিতকরণ")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Read transparent, firsthand patient reviews on pharmacy medicine cold-chain storage, emergency ambulance speeds, and specialist doctor consultations.
+            {t("Read transparent, firsthand patient reviews on pharmacy medicine cold-chain storage, emergency ambulance speeds, and specialist doctor consultations.", "ফার্মেসির ওষুধ সংরক্ষণ, জরুরি অ্যাম্বুলেন্স সেবা এবং বিশেষজ্ঞ ডাক্তারদের স্বচ্ছ রিভিউ দেখুন।")}
           </p>
         </div>
 

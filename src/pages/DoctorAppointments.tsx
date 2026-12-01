@@ -1,5 +1,6 @@
 import { useState } from "react";
 import DoctorAppointmentsAnimation from "../components/DoctorAppointmentsAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   Search,
   PhoneCall
@@ -82,6 +83,7 @@ const APPOINTMENTS: Appointment[] = [
 ];
 
 export default function DoctorAppointments() {
+  const { t } = useLanguage();
   const [filterType, setFilterType] = useState<string>("All");
   const [search, setSearch] = useState("");
 
@@ -104,16 +106,16 @@ export default function DoctorAppointments() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-              Patient Appointments & Clinical Schedule
+              {t("Patient Appointments & Clinical Schedule")}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500">
-              Manage daily out-patient bookings, tele-consultations, and emergency hospital triage.
+              {t("Manage daily out-patient bookings, tele-consultations, and emergency hospital triage.")}
             </p>
           </div>
 
           <div className="flex items-center gap-2 text-xs font-bold">
             <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-[#087F68] border border-emerald-200">
-              5 Appointments Scheduled
+              {t("5 Appointments Scheduled", "৫টি নির্ধারিত অ্যাপয়েন্টমেন্ট")}
             </span>
           </div>
         </div>
@@ -126,7 +128,7 @@ export default function DoctorAppointments() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search patient, phone, symptoms..."
+              placeholder={t("Search patient, phone, symptoms...", "রোগী, ফোন বা উপসর্গ খুঁজুন...")}
               className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-[#087F68]"
             />
           </div>
@@ -142,7 +144,7 @@ export default function DoctorAppointments() {
                     : "bg-gray-50 text-gray-600 hover:bg-gray-100 border border-gray-200"
                 }`}
               >
-                {st}
+                {t(st)}
               </button>
             ))}
           </div>

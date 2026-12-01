@@ -1,5 +1,6 @@
 import { useState } from "react";
 import DoctorPrescriptionsAnimation from "../components/DoctorPrescriptionsAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   FileText,
   Plus,
@@ -20,6 +21,7 @@ interface PrescribedMed {
 }
 
 export default function DoctorPrescriptions() {
+  const { t } = useLanguage();
   const patientName = "Mahin Rahman (24y, Male)";
   const diagnosis = "Atypical Non-Cardiac Chest Discomfort, Mild Stress Tachycardia";
   const [meds, setMeds] = useState<PrescribedMed[]>([
@@ -84,13 +86,13 @@ export default function DoctorPrescriptions() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
             <FileText size={14} />
-            <span>Smart Digital Prescription (Rx)</span>
+            <span>{t("Smart Digital Prescription (Rx)")}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-            E-Prescription & Pharmacy Dispatch Generator
+            {t("E-Prescription & Pharmacy Dispatch Generator")}
           </h2>
           <p className="text-xs sm:text-sm text-gray-500">
-            Issue certified, trackable e-prescriptions with automatic drug-drug interaction screening.
+            {t("Issue certified, trackable e-prescriptions with automatic drug-drug interaction screening.", "স্বয়ংক্রিয় ওষুধের প্রতিক্রিয়া যাচাইসহ সনদপ্রাপ্ত ই-প্রেসক্রিপশন তৈরি ও প্রেরণ করুন।")}
           </p>
         </div>
 
@@ -102,7 +104,7 @@ export default function DoctorPrescriptions() {
           className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-xs cursor-pointer self-start sm:self-auto"
         >
           <Printer size={16} />
-          <span>Issue & Transmit Rx</span>
+          <span>{t("Issue & Transmit Rx")}</span>
         </button>
       </div>
 

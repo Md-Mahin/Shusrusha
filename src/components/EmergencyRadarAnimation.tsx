@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Siren } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function EmergencyRadarAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FFF5F6] border border-[#FCD4D9] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function EmergencyRadarAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">
             <Siren size={14} className="text-rose-600 animate-pulse" />
-            <span>24/7 Immediate Emergency Dispatch</span>
+            <span>{t("24/7 Immediate Emergency Dispatch")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            National Emergency Radar & Fast Trauma Triage
+            {t("National Emergency Radar & Fast Trauma Triage")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Direct telemetry connection to 999 dispatch, nearest ICU/Cardiac ambulances, and active emergency hospital trauma beds in Dhaka.
+            {t("Direct telemetry connection to 999 dispatch, nearest ICU/Cardiac ambulances, and active emergency hospital trauma beds in Dhaka.")}
           </p>
         </div>
 

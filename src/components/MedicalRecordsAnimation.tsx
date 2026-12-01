@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { FileText } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function MedicalRecordsAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#F6F8FE] border border-[#D6E0FF] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function MedicalRecordsAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
             <FileText size={14} className="text-blue-600" />
-            <span>Encrypted Electronic Health Records (EHR)</span>
+            <span>{t("Encrypted Electronic Health Records (EHR)", "সুরক্ষিত ডিজিটাল মেডিকেল রেকর্ডস")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Smart Digital Medical Vault & Prescription Locker
+            {t("Smart Digital Medical Vault & Prescription Locker", "স্মার্ট ডিজিটাল মেডিকেল ভল্ট ও প্রেসক্রিপশন লকার")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Store diagnostic pathology tests, radiology imaging, doctor prescriptions, and lifetime immunization history with bank-grade encryption.
+            {t("Store diagnostic pathology tests, radiology imaging, doctor prescriptions, and lifetime immunization history with bank-grade encryption.", "প্যাথলজি টেস্ট, এক্স-রে রিপোর্ট, প্রেসক্রিপশন এবং টিকার ইতিহাস নিরাপদে সংরক্ষণ করুন।")}
           </p>
         </div>
 

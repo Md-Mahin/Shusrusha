@@ -13,6 +13,7 @@ import {
   Bell
 } from "lucide-react";
 import { addUploadedPrescription } from "../utils/mockReminders";
+import { useLanguage } from "../context/LanguageContext";
 
 const initialRecords = [
   {
@@ -50,6 +51,7 @@ const initialRecords = [
 ];
 
 export default function MedicalRecords() {
+  const { t } = useLanguage();
   const [search, setSearch] = useState("");
   const [records, setRecords] = useState(initialRecords);
   const [message, setMessage] = useState("");
@@ -88,12 +90,12 @@ export default function MedicalRecords() {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-gray-500">Personal Health</p>
+          <p className="text-sm text-gray-500">{t("Personal Health")}</p>
           <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-            Medical Records
+            {t("Medical Records")}
           </h1>
           <p className="text-gray-500 mt-2">
-            Organize and view your medical history.
+            {t("Organize and view your medical history.")}
           </p>
         </div>
 
@@ -103,12 +105,12 @@ export default function MedicalRecords() {
             className="flex items-center justify-center gap-2 bg-white border border-[#E7EFEB] text-[#087F68] px-4 py-3 rounded-xl text-sm font-semibold hover:bg-[#F5FAF8] transition"
           >
             <Bell size={18} />
-            View Reminders
+            {t("View Reminders", "রিমাইন্ডার দেখুন")}
           </Link>
 
           <label className="flex items-center justify-center gap-2 bg-[#087F68] text-white px-5 py-3 rounded-xl text-sm font-semibold cursor-pointer hover:bg-[#066b58]">
             <Upload size={18} />
-            Upload Report
+            {t("Upload Report", "রিপোর্ট আপলোড করুন")}
             <input
               type="file"
               accept=".pdf,.jpg,.jpeg,.png"
@@ -129,13 +131,13 @@ export default function MedicalRecords() {
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <FileText className="text-[#087F68]" size={23} />
           <h2 className="text-3xl font-bold mt-4">{records.length}</h2>
-          <p className="text-sm text-gray-500 mt-1">Total reports</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Total reports", "মোট রিপোর্ট")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <CalendarDays className="text-blue-600" size={23} />
           <h2 className="text-3xl font-bold mt-4">2026</h2>
-          <p className="text-sm text-gray-500 mt-1">Record year</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Record year", "রেকর্ডের বছর")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">

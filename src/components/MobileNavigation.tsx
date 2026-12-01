@@ -12,6 +12,7 @@ import {
   ShoppingCart,
   TrendingUp,
 } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 const patientLinks = [
   { label: "Home", path: "/patient", icon: LayoutDashboard },
@@ -39,6 +40,7 @@ const supplierLinks = [
 
 export default function MobileNavigation() {
   const { pathname } = useLocation();
+  const { t } = useLanguage();
   const links = pathname.startsWith("/pharmacy")
     ? pharmacyLinks
     : pathname.startsWith("/supplier")
@@ -66,7 +68,7 @@ export default function MobileNavigation() {
             }
           >
             <Icon size={20} />
-            <span>{label}</span>
+            <span>{t(label)}</span>
           </NavLink>
         ))}
       </div>

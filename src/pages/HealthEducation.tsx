@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import FirstAidMinimap from "../components/FirstAidMinimap";
 import VaccinationGuide from "../components/VaccinationGuide";
 import HealthEducationAnimation from "../components/HealthEducationAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   HeartPulse,
   Activity,
@@ -39,6 +40,7 @@ type TopicCategory =
   | "prevention";
 
 export default function HealthEducation() {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<TopicCategory>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedSection, setExpandedSection] = useState<string | null>("cpr-guide");
@@ -63,15 +65,15 @@ export default function HealthEducation() {
         <div className="relative z-10 max-w-2xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold text-emerald-100">
             <GraduationCap size={15} />
-            <span>Essential Medical Knowledge for Non-Doctors</span>
+            <span>{t("Essential Medical Knowledge for Non-Doctors")}</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Life-Saving Health Education & Emergency First Aid
+            {t("Life-Saving Health Education & Emergency First Aid")}
           </h1>
 
           <p className="text-emerald-100/90 text-sm sm:text-base leading-relaxed">
-            Every individual, regardless of profession, should possess basic medical knowledge. Such information is essential for preventing avoidable emergencies, making informed health decisions, and providing initial support when professional help is not immediately available.
+            {t("Every individual, regardless of profession, should possess basic medical knowledge. Such information is essential for preventing avoidable emergencies, making informed health decisions, and providing initial support when professional help is not immediately available.", "পেশা নির্বিশেষে প্রত্যেকেরই প্রাথমিক চিকিৎসা জ্ঞান থাকা জরুরি। এটি অনাকাঙ্ক্ষিত জরুরি পরিস্থিতি এড়াতে, সচেতন স্বাস্থ্য সিদ্ধান্ত নিতে এবং চিকিৎসক পৌঁছানোর আগে প্রাথমিক সহায়তা দিতে সাহায্য করে।")}
           </p>
 
           <div className="pt-2 flex flex-wrap gap-3">
@@ -80,7 +82,7 @@ export default function HealthEducation() {
               className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-white font-bold text-xs transition border border-white/25 flex items-center gap-1.5"
             >
               <PhoneCall size={14} />
-              Emergency Assistance & Radar
+              {t("Emergency Assistance & Radar", "জরুরি সহায়তা ও রাডার")}
             </Link>
           </div>
         </div>
@@ -97,7 +99,7 @@ export default function HealthEducation() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search symptoms, CPR, vital ranges, medications..."
+            placeholder={t("Search symptoms, CPR, vital ranges, medications...", "উপসর্গ, সিপিআর বা ওষুধের তথ্য খুঁজুন...")}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E7EFEB] text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-[#087F68] focus:ring-1 focus:ring-[#087F68] transition"
           />
         </div>
@@ -105,15 +107,15 @@ export default function HealthEducation() {
         {/* Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full text-xs font-semibold">
           {[
-            { id: "all", label: "All Topics" },
-            { id: "vaccination", label: "💉 Vaccines & Baby Doses" },
-            { id: "emergency", label: "🚨 First Aid & CPR" },
-            { id: "vitals", label: "💓 Vital Signs" },
-            { id: "diseases", label: "⚠️ Disease Signs" },
-            { id: "medication", label: "💊 Medicine Safety" },
-            { id: "lifestyle", label: "🥗 Nutrition & Sleep" },
-            { id: "mental", label: "🧠 Mental Health" },
-            { id: "prevention", label: "🛡️ Preventive Care" },
+            { id: "all", label: t("All Topics") },
+            { id: "vaccination", label: t("💉 Vaccines & Baby Doses", "💉 টিকা ও শিশু ডোজ") },
+            { id: "emergency", label: t("🚨 First Aid & CPR", "🚨 প্রাথমিক চিকিৎসা") },
+            { id: "vitals", label: t("💓 Vital Signs", "💓 ভাইটাল সাইনস") },
+            { id: "diseases", label: t("⚠️ Disease Signs", "⚠️ রোগের লক্ষণ") },
+            { id: "medication", label: t("💊 Medicine Safety", "💊 ওষুধ নিরাপত্তা") },
+            { id: "lifestyle", label: t("🥗 Nutrition & Sleep", "🥗 পুষ্টি ও ঘুম") },
+            { id: "mental", label: t("🧠 Mental Health", "🧠 মানসিক স্বাস্থ্য") },
+            { id: "prevention", label: t("🛡️ Preventive Care", "🛡️ রোগ প্রতিরোধ") },
           ].map((tab) => (
             <button
               key={tab.id}

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import SupplierBatchTrackerAnimation from "../components/SupplierBatchTrackerAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -128,6 +129,7 @@ const initialBatches: BatchItem[] = [
 ];
 
 export default function SupplierBatchTracker() {
+  const { t } = useLanguage();
   const [batches, setBatches] = useState<BatchItem[]>(initialBatches);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"All" | BatchStatus>("All");
@@ -170,13 +172,13 @@ export default function SupplierBatchTracker() {
       <div>
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#087F68]">
           <ShieldCheck size={15} />
-          <span>DGDA Drug Quality & Shelf-Life Compliance</span>
+          <span>{t("DGDA Drug Quality & Shelf-Life Compliance", "ডিজিডিএ ওষুধের মান ও মেয়াদ তদারকি")}</span>
         </div>
         <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-          Batch & Expiry Tracker
+          {t("Batch & Expiry Tracker")}
         </h1>
         <p className="text-gray-500 mt-1">
-          Monitor pharmaceutical production batches, expiration countdowns, and prevent inventory loss.
+          {t("Monitor pharmaceutical production batches, expiration countdowns, and prevent inventory loss.")}
         </p>
       </div>
 
@@ -184,20 +186,20 @@ export default function SupplierBatchTracker() {
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <div className="flex items-center justify-between text-xs text-gray-500">
-            <span>MONITORED BATCHES</span>
+            <span>{t("MONITORED BATCHES", "পর্যবেক্ষণকৃত ব্যাচ")}</span>
             <Tag size={18} className="text-[#087F68]" />
           </div>
           <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">{batches.length}</h3>
-          <p className="text-xs text-gray-400 mt-1">Active warehouse lots</p>
+          <p className="text-xs text-gray-400 mt-1">{t("Active warehouse lots", "সক্রিয় গুদাম লট")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <div className="flex items-center justify-between text-xs text-gray-500">
-            <span>HEALTHY SHELF-LIFE</span>
+            <span>{t("HEALTHY SHELF-LIFE", "নিরাপদ মেয়াদ")}</span>
             <CheckCircle2 size={18} className="text-green-600" />
           </div>
           <h3 className="text-3xl font-bold mt-2 text-green-700">{counts.Safe}</h3>
-          <p className="text-xs text-gray-400 mt-1">&gt; 6 months to expiration</p>
+          <p className="text-xs text-gray-400 mt-1">{t("> 6 months to expiration", "মেয়াদ > ৬ মাস বাকি")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">

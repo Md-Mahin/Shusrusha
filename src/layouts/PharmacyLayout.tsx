@@ -11,6 +11,7 @@ import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
 import logo from "../assets/Logo.jpg";
+import { useLanguage } from "../context/LanguageContext";
 
 const links = [
   { name: "Dashboard", path: "/pharmacy", icon: LayoutDashboard },
@@ -21,6 +22,7 @@ const links = [
 
 export default function PharmacyLayout() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen bg-[#F5FAF8] flex">
@@ -37,12 +39,12 @@ export default function PharmacyLayout() {
               className="h-16 w-36 object-contain object-left"
             />
             <p className="text-xs text-gray-400 mt-2">
-              Pharmacy Portal
+              {t("Pharmacy Portal")}
             </p>
           </Link>
 
           <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3 shrink-0">
-            Workspace
+            {t("Workspace")}
           </p>
 
           <nav className="space-y-1.5 shrink-0">
@@ -59,7 +61,7 @@ export default function PharmacyLayout() {
                 }
               >
                 <Icon size={18} />
-                <span>{name}</span>
+                <span>{t(name)}</span>
               </NavLink>
             ))}
           </nav>
@@ -74,14 +76,14 @@ export default function PharmacyLayout() {
             }
           >
             <Settings size={18} />
-            <span>Settings</span>
+            <span>{t("Settings")}</span>
           </NavLink>
           <button
             onClick={() => navigate("/signed-out")}
             className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 rounded-xl w-full text-left transition"
           >
             <LogOut size={18} />
-            <span>Logout</span>
+            <span>{t("Logout")}</span>
           </button>
         </div>
       </aside>

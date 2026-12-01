@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SupplierDemandAIAnimation from "../components/SupplierDemandAIAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   BrainCircuit,
   CheckCircle2,
@@ -78,6 +79,7 @@ const clusterPressure = [
 ];
 
 export default function SupplierDemandAI() {
+  const { t } = useLanguage();
   const [poGenerated, setPoGenerated] = useState(false);
   const [activeTab, setActiveTab] = useState<"All" | "Critical" | "Stable">("All");
 
@@ -102,13 +104,13 @@ export default function SupplierDemandAI() {
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#087F68]">
             <BrainCircuit size={15} />
-            <span>Epidemiological Predictive Engine</span>
+            <span>{t("Epidemiological Predictive Engine", "রোগতাত্ত্বিক পূর্বাভাস ইঞ্জিন")}</span>
           </div>
           <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-            Gemini AI Demand Forecast
+            {t("Gemini AI Demand Forecast")}
           </h1>
           <p className="text-gray-500 mt-1">
-            Real-time consumption modeling trained on seasonal patterns and pharmacy stockouts.
+            {t("Real-time consumption modeling trained on seasonal patterns and pharmacy stockouts.", "মৌসুমি ধারা ও ফার্মেসির মজুতের ভিত্তিতে লাইভ চাহিদা পূর্বাভাস।")}
           </p>
         </div>
 
@@ -117,7 +119,7 @@ export default function SupplierDemandAI() {
           className="px-5 py-3 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm self-start sm:self-auto"
         >
           <Sparkles size={16} />
-          <span>Auto-Draft Manufacturer PO</span>
+          <span>{t("Auto-Draft Manufacturer PO")}</span>
         </button>
       </div>
 

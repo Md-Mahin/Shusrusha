@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import SupplierWarehouseAnimation from "../components/SupplierWarehouseAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -68,6 +69,7 @@ const fastMoving = [
 ];
 
 export default function SupplierDashboard() {
+  const { t } = useLanguage();
   const [requests, setRequests] = useState<RecentRequest[]>(initialRequests);
 
   function handleAction(id: number, status: RequestStatus) {
@@ -83,18 +85,18 @@ export default function SupplierDashboard() {
       {/* Page Title & Status */}
       <section className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-gray-500">B2B Supply Chain</p>
+          <p className="text-sm font-medium text-gray-500">{t("B2B Supply Chain")}</p>
           <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-            Supplier Operations Dashboard
+            {t("Supplier Operations Dashboard")}
           </h1>
           <p className="text-gray-500 mt-1">
-            Central depot overview for Dhaka distribution network.
+            {t("Central depot overview for Dhaka distribution network.")}
           </p>
         </div>
 
         <div className="flex items-center gap-2 bg-white border border-[#E7EFEB] px-4 py-2.5 rounded-xl text-sm text-gray-600">
           <Truck size={17} className="text-[#087F68]" />
-          <span>Active Fleet: <b>6 Vans Dispatched</b></span>
+          <span>{t("Active Fleet: 6 Vans Dispatched")}</span>
         </div>
       </section>
 
@@ -109,11 +111,11 @@ export default function SupplierDashboard() {
               <Clock size={22} />
             </div>
             <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-orange-50 text-orange-700">
-              Awaiting Action
+              {t("Awaiting Action")}
             </span>
           </div>
           <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">{pendingCount}</h3>
-          <p className="text-sm text-gray-500 mt-1">Pending Pharmacy Requests</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Pending Pharmacy Requests")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
@@ -122,11 +124,11 @@ export default function SupplierDashboard() {
               <CheckCircle2 size={22} />
             </div>
             <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-green-50 text-green-700">
-              98.4% Fill Rate
+              {t("98.4% Fill Rate")}
             </span>
           </div>
           <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">142</h3>
-          <p className="text-sm text-gray-500 mt-1">Orders Fulfilled This Month</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Orders Fulfilled This Month")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
@@ -135,11 +137,11 @@ export default function SupplierDashboard() {
               <Package size={22} />
             </div>
             <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">
-              In Stock
+              {t("In Stock")}
             </span>
           </div>
           <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">48</h3>
-          <p className="text-sm text-gray-500 mt-1">Active Wholesale SKUs</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Active Wholesale SKUs")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
@@ -148,11 +150,11 @@ export default function SupplierDashboard() {
               <ShieldAlert size={22} />
             </div>
             <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-red-50 text-red-700">
-              Notice
+              {t("Notice")}
             </span>
           </div>
-          <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">1 Batch</h3>
-          <p className="text-sm text-gray-500 mt-1">Nearing Expiry (&lt; 60 Days)</p>
+          <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">{t("1 Batch")}</h3>
+          <p className="text-sm text-gray-500 mt-1">{t("Nearing Expiry (< 60 Days)")}</p>
         </div>
       </section>
 
@@ -162,13 +164,13 @@ export default function SupplierDashboard() {
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-green-100">
               <Sparkles size={16} />
-              <span>Gemini AI Demand Intelligence</span>
+              <span>{t("Gemini AI Demand Intelligence")}</span>
             </div>
             <h3 className="text-xl md:text-2xl font-bold">
-              Saline & Paracetamol Demand Surge Predicted (+140%)
+              {t("Saline & Paracetamol Demand Surge Predicted (+140%)")}
             </h3>
             <p className="text-sm text-green-100 leading-relaxed">
-              Seasonal rain and humidity trends in Dhaka North (Mirpur, Uttara) indicate acute demand for IV fluids and antipyretics over the next 10 days. Pre-allocate buffer stock now.
+              {t("Seasonal rain and humidity trends in Dhaka North (Mirpur, Uttara) indicate acute demand for IV fluids and antipyretics over the next 10 days. Pre-allocate buffer stock now.")}
             </p>
           </div>
 
@@ -176,7 +178,7 @@ export default function SupplierDashboard() {
             to="/supplier/demand-ai"
             className="inline-flex items-center gap-2 bg-white text-[#087F68] font-semibold text-sm px-5 py-3 rounded-xl hover:bg-green-50 transition shrink-0"
           >
-            <span>View Demand Forecast</span>
+            <span>{t("View Demand Forecast")}</span>
             <ArrowRight size={17} />
           </Link>
         </div>
@@ -189,17 +191,17 @@ export default function SupplierDashboard() {
           <div className="flex items-center justify-between mb-5">
             <div>
               <h2 className="text-xl font-bold text-[#172D2A]">
-                Recent Restock Requests
+                {t("Recent Restock Requests")}
               </h2>
               <p className="text-xs text-gray-400 mt-1">
-                Direct wholesale orders from connected pharmacies.
+                {t("Direct wholesale orders from connected pharmacies.")}
               </p>
             </div>
             <Link
               to="/supplier/requests"
               className="text-xs font-semibold text-[#087F68] hover:underline flex items-center gap-1"
             >
-              <span>View all ({requests.length})</span>
+              <span>{t("View all")} ({requests.length})</span>
               <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -220,14 +222,14 @@ export default function SupplierDashboard() {
                         {req.medicine}
                       </h4>
                       <span className="text-xs font-medium text-gray-500">
-                        x{req.quantity} boxes
+                        x{req.quantity} {t("boxes")}
                       </span>
                     </div>
                     <p className="text-xs text-gray-500 mt-0.5">
                       {req.pharmacy} • {req.location}
                     </p>
                     <p className="text-[11px] text-gray-400 mt-1">
-                      {req.date} • Total: ৳{req.total.toLocaleString()}
+                      {req.date} • {t("Total:")} ৳{req.total.toLocaleString()}
                     </p>
                   </div>
                 </div>
@@ -240,14 +242,14 @@ export default function SupplierDashboard() {
                         className="px-3.5 py-1.5 rounded-lg bg-[#087F68] text-white text-xs font-semibold hover:bg-[#066352] transition flex items-center gap-1.5"
                       >
                         <CheckCircle2 size={14} />
-                        <span>Accept</span>
+                        <span>{t("Accept")}</span>
                       </button>
                       <button
                         onClick={() => handleAction(req.id, "Rejected")}
                         className="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 text-xs font-semibold hover:bg-red-50 transition flex items-center gap-1.5"
                       >
                         <XCircle size={14} />
-                        <span>Reject</span>
+                        <span>{t("Reject")}</span>
                       </button>
                     </>
                   ) : (
@@ -258,7 +260,7 @@ export default function SupplierDashboard() {
                           : "bg-red-50 text-red-700 border border-red-200"
                       }`}
                     >
-                      {req.status}
+                      {t(req.status)}
                     </span>
                   )}
                 </div>
@@ -272,17 +274,17 @@ export default function SupplierDashboard() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold text-[#172D2A]">
-                Depot Stock Levels
+                {t("Depot Stock Levels")}
               </h3>
               <Link
                 to="/supplier/inventory"
                 className="text-xs font-semibold text-[#087F68] hover:underline"
               >
-                Manage
+                {t("Manage")}
               </Link>
             </div>
             <p className="text-xs text-gray-400 mb-5">
-              Current warehouse inventory vs safe buffer capacity.
+              {t("Current warehouse inventory vs safe buffer capacity.")}
             </p>
 
             <div className="space-y-4">
@@ -315,9 +317,9 @@ export default function SupplierDashboard() {
                     </div>
 
                     <div className="flex items-center justify-between text-[11px] text-gray-400">
-                      <span>৳{item.price} / unit wholesale</span>
+                      <span>৳{item.price} {t("/ unit wholesale")}</span>
                       <span className={isLow ? "text-red-500 font-medium" : ""}>
-                        {item.demand}
+                        {t(item.demand)}
                       </span>
                     </div>
                   </div>
@@ -331,7 +333,7 @@ export default function SupplierDashboard() {
               to="/supplier/batch-tracker"
               className="flex items-center justify-between text-xs text-gray-600 hover:text-[#087F68] font-medium"
             >
-              <span>Review Batch & Expiry Timeline</span>
+              <span>{t("Review Batch & Expiry Timeline")}</span>
               <ArrowRight size={14} />
             </Link>
           </div>

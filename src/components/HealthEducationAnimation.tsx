@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { GraduationCap } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function HealthEducationAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#EDF8F5] border border-[#BCE8DB] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function HealthEducationAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
             <GraduationCap size={14} className="text-emerald-700" />
-            <span>Essential Medical Knowledge for Non-Doctors</span>
+            <span>{t("Essential Medical Knowledge for Non-Doctors")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Life-Saving First Aid & WHO Pediatric Vaccination Protocols
+            {t("Life-Saving First Aid & WHO Pediatric Vaccination Protocols", "জীবনরক্ষাকারী প্রাথমিক চিকিৎসা ও টিকাদান নির্দেশিকা")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Interactive guide to CPR compressions, Heimlich choking relief, cranial dressings, and age-based baby vaccination dosages.
+            {t("Interactive guide to CPR compressions, Heimlich choking relief, cranial dressings, and age-based baby vaccination dosages.", "সিপিআর কৌশল, জরুরি প্রাথমিক চিকিৎসা এবং শিশুর বয়সভিত্তিক টিকাদানের সময়সূচি।")}
           </p>
         </div>
 

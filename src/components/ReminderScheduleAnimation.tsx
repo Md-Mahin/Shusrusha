@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Bell } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function ReminderScheduleAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FCFAF5] border border-[#F5E6CC] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function ReminderScheduleAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
             <Bell size={14} className="text-amber-600 fill-amber-600" />
-            <span>Automated Health Schedule Hub</span>
+            <span>{t("Automated Health Schedule Hub", "স্বয়ংক্রিয় স্বাস্থ্য সময়সূচি কেন্দ্র")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Vaccination Alerts, Doctor Visits & Medication Alarms
+            {t("Vaccination Alerts, Doctor Visits & Medication Alarms", "টিকার তারিখ, ডাক্তার সাক্ষাৎ ও ওষুধের সতর্কবার্তা")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Personalized timeline for your upcoming WHO pediatric & adult immunization dates, confirmed clinic appointments, and automated daily prescription dose reminders.
+            {t("Personalized timeline for your upcoming WHO pediatric & adult immunization dates, confirmed clinic appointments, and automated daily prescription dose reminders.", "আপনার আসন্ন টিকা, নিশ্চিত অ্যাপয়েন্টমেন্ট এবং দৈনিক ওষুধ সেবনের সময়সূচি এক নজরে দেখুন।")}
           </p>
         </div>
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import DoctorClinicalAnimation from "../components/DoctorClinicalAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   Users,
   Activity,
@@ -79,6 +80,7 @@ const PATIENT_QUEUE: PatientQueueItem[] = [
 ];
 
 export default function DoctorDashboard() {
+  const { t } = useLanguage();
   const [activePatientIndex, setActivePatientIndex] = useState(0);
   const [consultCompleted, setConsultCompleted] = useState(false);
 
@@ -92,15 +94,15 @@ export default function DoctorDashboard() {
       <section className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-sm text-gray-500">
-            <span>Sunday, November 29, 2026</span>
+            <span>{t("Sunday, November 29, 2026")}</span>
             <span>•</span>
-            <span className="text-[#087F68] font-bold">Room 402, Outpatient Cardiology Wing</span>
+            <span className="text-[#087F68] font-bold">{t("Room 402, Outpatient Cardiology Wing")}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-[#172D2A] mt-1">
-            Welcome back, Dr. Ayesha Rahman
+            {t("Welcome back, Dr. Ayesha Rahman")}
           </h2>
           <p className="text-gray-500 text-sm mt-1">
-            OPD Live Queue: 4 patients waiting. Triage priority sorting is active.
+            {t("OPD Live Queue: 4 patients waiting. Triage priority sorting is active.")}
           </p>
         </div>
 
@@ -110,7 +112,7 @@ export default function DoctorDashboard() {
             className="px-4 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-xs"
           >
             <FileText size={15} />
-            <span>New E-Prescription</span>
+            <span>{t("New E-Prescription")}</span>
           </Link>
 
           <Link
@@ -118,7 +120,7 @@ export default function DoctorDashboard() {
             className="px-4 py-2.5 rounded-xl bg-white border border-[#E7EFEB] hover:bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-2xs"
           >
             <Star size={15} className="text-amber-500" />
-            <span>Rate Pharmacies / Suppliers</span>
+            <span>{t("Rate Pharmacies / Suppliers")}</span>
           </Link>
         </div>
       </section>
@@ -132,50 +134,50 @@ export default function DoctorDashboard() {
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-gray-500">
-            <span className="text-xs font-bold uppercase tracking-wider">Today's Patients</span>
+            <span className="text-xs font-bold uppercase tracking-wider">{t("Today's Patients")}</span>
             <Users size={18} className="text-blue-500" />
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black text-[#172D2A]">18</span>
-            <span className="text-xs text-emerald-600 font-bold">6 Done</span>
+            <span className="text-xs text-emerald-600 font-bold">{t("6 Done")}</span>
           </div>
-          <p className="text-[11px] text-gray-400">12 remaining in queue</p>
+          <p className="text-[11px] text-gray-400">{t("12 remaining in queue")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-gray-500">
-            <span className="text-xs font-bold uppercase tracking-wider">Emergency Triage (Red)</span>
+            <span className="text-xs font-bold uppercase tracking-wider">{t("Emergency Triage (Red)")}</span>
             <Activity size={18} className="text-rose-500" />
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black text-rose-600">2</span>
-            <span className="text-xs text-rose-500 font-bold">Urgent</span>
+            <span className="text-xs text-rose-500 font-bold">{t("Urgent")}</span>
           </div>
-          <p className="text-[11px] text-gray-400">1 orthopnea, 1 severe chest pain</p>
+          <p className="text-[11px] text-gray-400">{t("1 orthopnea, 1 severe chest pain")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-gray-500">
-            <span className="text-xs font-bold uppercase tracking-wider">Pending Lab Reviews</span>
+            <span className="text-xs font-bold uppercase tracking-wider">{t("Pending Lab Reviews")}</span>
             <FileText size={18} className="text-purple-500" />
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black text-[#172D2A]">5</span>
-            <span className="text-xs text-purple-600 font-bold">AI Summarized</span>
+            <span className="text-xs text-purple-600 font-bold">{t("AI Summarized")}</span>
           </div>
-          <p className="text-[11px] text-gray-400">Lipid, Troponin, CBC</p>
+          <p className="text-[11px] text-gray-400">{t("Lipid, Troponin, CBC")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-gray-500">
-            <span className="text-xs font-bold uppercase tracking-wider">Quality Trust Rating</span>
+            <span className="text-xs font-bold uppercase tracking-wider">{t("Quality Trust Rating")}</span>
             <Star size={18} className="text-amber-500 fill-amber-500" />
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-black text-[#172D2A]">4.9</span>
-            <span className="text-xs text-amber-600 font-bold">Top 1%</span>
+            <span className="text-xs text-amber-600 font-bold">{t("Top 1%")}</span>
           </div>
-          <p className="text-[11px] text-gray-400">215 patient reviews verified</p>
+          <p className="text-[11px] text-gray-400">{t("215 patient reviews verified")}</p>
         </div>
       </section>
 
@@ -191,16 +193,16 @@ export default function DoctorDashboard() {
                 <Stethoscope size={20} />
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#087F68]">Active Consultation</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#087F68]">{t("Active Consultation")}</span>
                 <h3 className="text-lg font-black text-[#172D2A]">
-                  {activePatient.name} ({activePatient.age}y, {activePatient.gender})
+                  {activePatient.name} ({activePatient.age}y, {t(activePatient.gender)})
                 </h3>
               </div>
             </div>
 
             <div className="flex items-center gap-2 self-start sm:self-auto">
               <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#DFF5EE] text-[#087F68]">
-                Token: {activePatient.token}
+                {t("Token:")} {activePatient.token}
               </span>
               <span
                 className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
@@ -211,7 +213,7 @@ export default function DoctorDashboard() {
                     : "bg-emerald-100 text-emerald-700"
                 }`}
               >
-                Triage {activePatient.triage}
+                {t("Triage")} {activePatient.triage}
               </span>
             </div>
           </div>
@@ -219,22 +221,22 @@ export default function DoctorDashboard() {
           {/* Vitals Summary Strip */}
           <div className="grid grid-cols-3 gap-3">
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-center">
-              <span className="text-[10px] font-bold text-gray-400 block uppercase">Blood Pressure</span>
+              <span className="text-[10px] font-bold text-gray-400 block uppercase">{t("Blood Pressure")}</span>
               <span className="text-sm sm:text-base font-black text-gray-800">{activePatient.vitals.bp}</span>
             </div>
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-center">
-              <span className="text-[10px] font-bold text-gray-400 block uppercase">Heart Rate</span>
+              <span className="text-[10px] font-bold text-gray-400 block uppercase">{t("Heart Rate")}</span>
               <span className="text-sm sm:text-base font-black text-gray-800">{activePatient.vitals.pulse}</span>
             </div>
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-center">
-              <span className="text-[10px] font-bold text-gray-400 block uppercase">Blood Oxygen</span>
+              <span className="text-[10px] font-bold text-gray-400 block uppercase">{t("Blood Oxygen")}</span>
               <span className="text-sm sm:text-base font-black text-emerald-600">{activePatient.vitals.spo2}</span>
             </div>
           </div>
 
           {/* Chief Complaint */}
           <div className="p-4 rounded-xl bg-[#F7FAF9] border border-[#E1EFEA] space-y-1">
-            <span className="text-xs font-bold text-[#087F68] uppercase tracking-wider block">Chief Symptoms</span>
+            <span className="text-xs font-bold text-[#087F68] uppercase tracking-wider block">{t("Chief Symptoms")}</span>
             <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium">
               "{activePatient.chiefComplaint}"
             </p>
@@ -244,10 +246,10 @@ export default function DoctorDashboard() {
           <div className="p-4 rounded-2xl bg-gradient-to-r from-teal-50/60 to-emerald-50/60 border border-teal-200/60 space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#087F68]">
               <Sparkles size={14} />
-              <span>AI Clinical Diagnostic Summary (Gemini 2.5)</span>
+              <span>{t("AI Clinical Diagnostic Summary (Gemini 2.5)")}</span>
             </div>
             <p className="text-xs text-gray-700 leading-relaxed">
-              ECG shows regular sinus rhythm without acute ischemic changes. High-sensitivity Troponin-I returned &lt;0.01 ng/mL. Recommend rule-out of non-cardiac chest discomfort (GERD / musculoskeletal) and exercise tolerance testing if symptoms recur.
+              {t("ECG shows regular sinus rhythm without acute ischemic changes. High-sensitivity Troponin-I returned <0.01 ng/mL. Recommend rule-out of non-cardiac chest discomfort (GERD / musculoskeletal) and exercise tolerance testing if symptoms recur.")}
             </p>
           </div>
 
@@ -259,7 +261,7 @@ export default function DoctorDashboard() {
                 className="px-4 py-2 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs transition shadow-xs flex items-center gap-1.5"
               >
                 <Pill size={14} />
-                <span>Issue Prescription</span>
+                <span>{t("Issue Prescription")}</span>
               </Link>
 
               <button
@@ -267,7 +269,7 @@ export default function DoctorDashboard() {
                 className="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#087F68] border border-emerald-200 font-bold text-xs transition cursor-pointer flex items-center gap-1.5"
               >
                 <CheckCircle2 size={14} />
-                <span>{consultCompleted ? "Completed ✓" : "Mark Finished"}</span>
+                <span>{consultCompleted ? t("Completed ✓") : t("Mark Finished")}</span>
               </button>
             </div>
 
@@ -278,7 +280,7 @@ export default function DoctorDashboard() {
               }}
               className="text-xs font-bold text-gray-500 hover:text-gray-800 flex items-center gap-1 cursor-pointer"
             >
-              <span>Call Next Patient</span>
+              <span>{t("Call Next Patient")}</span>
               <ChevronRight size={14} />
             </button>
           </div>
@@ -289,9 +291,9 @@ export default function DoctorDashboard() {
           <div className="flex items-center justify-between border-b border-gray-100 pb-3">
             <div className="flex items-center gap-2">
               <Clock size={16} className="text-[#087F68]" />
-              <h3 className="font-extrabold text-base text-[#172D2A]">Today's OPD Queue</h3>
+              <h3 className="font-extrabold text-base text-[#172D2A]">{t("Today's OPD Queue")}</h3>
             </div>
-            <span className="text-xs font-bold text-gray-400">4 Waiting</span>
+            <span className="text-xs font-bold text-gray-400">{t("4 Waiting")}</span>
           </div>
 
           <div className="space-y-2.5">

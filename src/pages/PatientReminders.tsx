@@ -21,6 +21,7 @@ import {
   Check
 } from "lucide-react";
 import ReminderScheduleAnimation from "../components/ReminderScheduleAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   getStoredPrescriptions,
   addUploadedPrescription,
@@ -33,6 +34,7 @@ import {
 } from "../utils/mockReminders";
 
 export default function PatientReminders() {
+  const { t } = useLanguage();
   const [prescriptions, setPrescriptions] = useState<UploadedPrescription[]>(getStoredPrescriptions());
   const [appointment] = useState(DEFAULT_APPOINTMENT);
   const [vaccination] = useState(DEFAULT_VACCINATION);
@@ -89,20 +91,20 @@ export default function PatientReminders() {
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5F5EF] text-[#087F68] text-xs font-bold mb-2">
             <Bell size={13} />
-            <span>Patient Reminder Dashboard</span>
+            <span>{t("Patient Reminder Dashboard")}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[#172D2A]">
-            Health Reminders & Dose Timers
+            {t("Health Reminders & Dose Timers")}
           </h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-1 max-w-2xl">
-            Live updates on your upcoming WHO vaccination dates, scheduled doctor visits, and daily prescription medication alarms.
+            {t("Live updates on your upcoming WHO vaccination dates, scheduled doctor visits, and daily prescription medication alarms.")}
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
           <label className="flex items-center gap-2 bg-[#087F68] hover:bg-[#066b58] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition shadow-xs">
             <Upload size={16} />
-            <span>Upload Prescription</span>
+            <span>{t("Upload Prescription")}</span>
             <input
               type="file"
               accept=".pdf,.jpg,.jpeg,.png"

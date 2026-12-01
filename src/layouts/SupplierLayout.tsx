@@ -14,6 +14,7 @@ import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
 import logo from "../assets/Logo.jpg";
+import { useLanguage } from "../context/LanguageContext";
 
 const supplierLinks = [
   { name: "Dashboard", path: "/supplier", icon: LayoutDashboard },
@@ -25,6 +26,7 @@ const supplierLinks = [
 
 export default function SupplierLayout() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen bg-[#F5FAF8] flex">
@@ -43,12 +45,12 @@ export default function SupplierLayout() {
             />
             <div className="mt-2 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E5F5EF] text-[#087F68] text-xs font-semibold">
               <Truck size={13} />
-              <span>Supplier Portal</span>
+              <span>{t("Supplier Portal")}</span>
             </div>
           </Link>
 
           <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3 shrink-0">
-            Wholesale Hub
+            {t("Wholesale Hub")}
           </p>
 
           <nav className="space-y-1.5 shrink-0">
@@ -66,7 +68,7 @@ export default function SupplierLayout() {
                 }
               >
                 <Icon size={18} />
-                <span>{name}</span>
+                <span>{t(name)}</span>
               </NavLink>
             ))}
           </nav>
@@ -75,10 +77,10 @@ export default function SupplierLayout() {
           <div className="mt-5 p-3.5 rounded-xl bg-gradient-to-br from-green-50 to-emerald-50 border border-green-100 shrink-0">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#087F68]">
               <Sparkles size={14} />
-              <span>Demand Intelligence</span>
+              <span>{t("Demand Intelligence")}</span>
             </div>
             <p className="text-[11px] text-gray-500 mt-1 leading-snug">
-              Predictive restocking active for 4 Dhaka pharmacy clusters.
+              {t("Predictive restocking active for 4 Dhaka pharmacy clusters.")}
             </p>
           </div>
         </div>
@@ -96,14 +98,14 @@ export default function SupplierLayout() {
             }
           >
             <Settings size={18} />
-            <span>Settings</span>
+            <span>{t("Settings")}</span>
           </NavLink>
           <button
             onClick={() => navigate("/signed-out")}
             className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 rounded-xl w-full text-left transition"
           >
             <LogOut size={18} />
-            <span>Logout</span>
+            <span>{t("Logout")}</span>
           </button>
         </div>
       </aside>
@@ -117,7 +119,7 @@ export default function SupplierLayout() {
           avatarInitials="HD"
           badge={
             <span className="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 shrink-0">
-              DGDA License: #WH-8842
+              {t("DGDA License: #WH-8842")}
             </span>
           }
           searchPlaceholder="Search inventory, wholesale batches, restock..."

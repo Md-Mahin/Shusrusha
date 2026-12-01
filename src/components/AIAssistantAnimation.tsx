@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Bot } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function AIAssistantAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FAF5FF] border border-[#E9D5FF] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function AIAssistantAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold">
             <Bot size={14} className="text-purple-600" />
-            <span>Gemini AI Clinical Diagnostic Co-Pilot</span>
+            <span>{t("Gemini AI Clinical Diagnostic Co-Pilot", "জেমিনি এআই ক্লিনিক্যাল সহায়ক")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Intelligent Symptom Triage & Drug Interaction AI
+            {t("Intelligent Symptom Triage & Drug Interaction AI", "স্মার্ট উপসর্গ বিশ্লেষণ ও ওষুধের প্রতিক্রিয়া যাচাই")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Ask health questions in Bangla or English, decode diagnostic blood panels, and check prescription contraindications before consulting your doctor.
+            {t("Ask health questions in Bangla or English, decode diagnostic blood panels, and check prescription contraindications before consulting your doctor.", "বাংলা বা ইংরেজিতে স্বাস্থ্য প্রশ্ন করুন, রক্ত পরীক্ষার রিপোর্ট বুঝুন এবং ওষুধের প্রতিক্রিয়া যাচাই করুন।")}
           </p>
         </div>
 

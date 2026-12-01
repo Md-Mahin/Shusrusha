@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AmbulanceTripsAnimation from "../components/AmbulanceTripsAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   Navigation,
   MapPin,
@@ -71,6 +72,7 @@ const TRIPS: TripRecord[] = [
 ];
 
 export default function AmbulanceTrips() {
+  const { t } = useLanguage();
   const [filterStatus, setFilterStatus] = useState<string>("All");
   const [search, setSearch] = useState("");
 
@@ -93,16 +95,16 @@ export default function AmbulanceTrips() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-              Emergency Fleet Trips & GPS Dispatches
+              {t("Emergency Fleet Trips & GPS Dispatches")}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500">
-              Complete log of emergency calls, hospital handoffs, patient condition, and metered fares.
+              {t("Complete log of emergency calls, hospital handoffs, patient condition, and metered fares.", "জরুরি কল, হাসপাতালে হস্তান্তর, রোগীর অবস্থা এবং মিটার ভাড়ার সম্পূর্ণ বিবরণ।")}
             </p>
           </div>
 
           <div className="flex items-center gap-2 text-xs font-bold">
             <span className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
-              4 Recorded Dispatches Today
+              {t("4 Recorded Dispatches Today", "আজ ৪টি নথিভুক্ত ডিসপ্যাচ")}
             </span>
           </div>
         </div>
@@ -115,7 +117,7 @@ export default function AmbulanceTrips() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search pickup, hospital, patient..."
+              placeholder={t("Search pickup, hospital, patient...", "পিকআপ, হাসপাতাল বা রোগী খুঁজুন...")}
               className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-rose-500"
             />
           </div>

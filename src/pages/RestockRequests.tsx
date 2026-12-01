@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import PharmacyRestockAnimation from "../components/PharmacyRestockAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   CheckCircle2,
   Clock,
@@ -43,6 +44,7 @@ function statusStyle(status: RequestStatus) {
 }
 
 export default function RestockRequests() {
+  const { t } = useLanguage();
   const [requests, setRequests] = useState(initialRequests);
   const [search, setSearch] = useState("");
   const [directionFilter, setDirectionFilter] = useState<"All" | RequestDirection>("All");
@@ -106,12 +108,12 @@ export default function RestockRequests() {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-gray-500">B2B Supply Chain</p>
-          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">Restock Requests</h1>
-          <p className="text-gray-500 mt-2">Request medicines and monitor replenishment progress.</p>
+          <p className="text-sm text-gray-500">{t("B2B Supply Chain")}</p>
+          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">{t("Restock Requests")}</h1>
+          <p className="text-gray-500 mt-2">{t("Request medicines and monitor replenishment progress.", "ওষুধের অর্ডার দিন এবং সরবরাহের অগ্রগতি দেখুন।")}</p>
         </div>
         <button type="button" onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-[#087F68] text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-[#066b58]">
-          <Plus size={18} /> New Request
+          <Plus size={18} /> {t("New Request")}
         </button>
       </div>
 
@@ -120,7 +122,7 @@ export default function RestockRequests() {
           <div key={label} className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
             <Icon size={22} className="text-[#087F68]" />
             <p className="text-3xl font-bold mt-3">{value}</p>
-            <p className="text-sm text-gray-500 mt-1">{label}</p>
+            <p className="text-sm text-gray-500 mt-1">{t(label)}</p>
           </div>
         ))}
       </div>

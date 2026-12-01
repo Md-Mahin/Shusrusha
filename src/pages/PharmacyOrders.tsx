@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import PharmacyOrdersAnimation from "../components/PharmacyOrdersAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   CheckCircle2,
   Clock,
@@ -44,6 +45,7 @@ function statusStyle(status: OrderStatus) {
 }
 
 export default function PharmacyOrders() {
+  const { t } = useLanguage();
   const [orders, setOrders] = useState(initialOrders);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<OrderFilter>("All");
@@ -80,9 +82,9 @@ export default function PharmacyOrders() {
       <PharmacyOrdersAnimation />
 
       <div>
-        <p className="text-sm text-gray-500">Pharmacy Management</p>
-        <h1 className="text-3xl font-bold text-[#172D2A] mt-1">Orders</h1>
-        <p className="text-gray-500 mt-2">Manage customer orders and track their delivery progress.</p>
+        <p className="text-sm text-gray-500">{t("Pharmacy Management")}</p>
+        <h1 className="text-3xl font-bold text-[#172D2A] mt-1">{t("Orders")}</h1>
+        <p className="text-gray-500 mt-2">{t("Manage customer orders and track their delivery progress.", "গ্রাহকদের অর্ডার পরিচালনা এবং ডেলিভারির অবস্থান দেখুন।")}</p>
       </div>
 
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -90,7 +92,7 @@ export default function PharmacyOrders() {
           <div key={label} className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
             <Icon size={22} className="text-[#087F68]" />
             <h2 className="text-3xl font-bold mt-3">{value}</h2>
-            <p className="text-sm text-gray-500 mt-1">{label} Orders</p>
+            <p className="text-sm text-gray-500 mt-1">{t(`${label} Orders`)}</p>
           </div>
         ))}
       </section>
@@ -98,13 +100,13 @@ export default function PharmacyOrders() {
       <section className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-xl font-bold text-[#172D2A]">Order History</h2>
-            <p className="text-sm text-gray-400 mt-1">Sample customer orders for demonstration.</p>
+            <h2 className="text-xl font-bold text-[#172D2A]">{t("Order History")}</h2>
+            <p className="text-sm text-gray-400 mt-1">{t("Sample customer orders for demonstration.", "প্রদর্শনের জন্য নমুনা গ্রাহক অর্ডার তালিকা।")}</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <label className="flex items-center gap-2 bg-[#F5FAF8] rounded-xl px-4 py-3 sm:w-64">
               <Search size={18} className="text-gray-400" />
-              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search orders..." className="bg-transparent outline-none text-sm w-full" />
+              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("Search orders...", "অর্ডার খুঁজুন...")} className="bg-transparent outline-none text-sm w-full" />
             </label>
             <label className="sr-only" htmlFor="order-status-filter">Filter orders by status</label>
             <select id="order-status-filter" value={filter} onChange={(event) => setFilter(event.target.value as OrderFilter)} className="border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white">

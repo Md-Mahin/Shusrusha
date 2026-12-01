@@ -25,6 +25,7 @@ import {
   saveNewReview,
   canRoleReviewCategory
 } from "../utils/mockReviews";
+import { useLanguage } from "../context/LanguageContext";
 
 interface ReviewSystemProps {
   initialCategory?: ReviewCategory | "all";
@@ -43,6 +44,7 @@ export default function ReviewSystem({
   subtitle = "Doctors and patients submit transparent reviews on medicine authenticity, pharmacy stock, emergency ambulances, and pharmaceutical supply chains.",
   allowWriteReview
 }: ReviewSystemProps) {
+  const { t } = useLanguage();
   // Ambulances are strictly service providers and cannot give reviews to anything
   const canWrite =
     allowWriteReview !== undefined
@@ -232,10 +234,10 @@ export default function ReviewSystem({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
               <Sparkles size={14} />
-              <span>Transparent Healthcare Rating System</span>
+              <span>{t("Transparent Healthcare Rating System", "স্বচ্ছ স্বাস্থ্যসেবা রেটিং নেটওয়ার্ক")}</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#172D2A] tracking-tight">{title}</h2>
-            <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">{subtitle}</p>
+            <h2 className="text-xl sm:text-2xl font-black text-[#172D2A] tracking-tight">{t(title)}</h2>
+            <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">{t(subtitle)}</p>
           </div>
 
           {canWrite ? (
@@ -244,12 +246,12 @@ export default function ReviewSystem({
               className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap self-start md:self-auto"
             >
               <MessageSquarePlus size={16} />
-              <span>{currentRole === "Doctor" ? "Write Doctor Audit" : "Write a Review"}</span>
+              <span>{currentRole === "Doctor" ? t("Write Doctor Audit") : t("Write a Review")}</span>
             </button>
           ) : (
             <div className="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-gray-500 font-semibold text-xs flex items-center gap-2 self-start md:self-auto">
               <ShieldCheck size={15} className="text-[#087F68]" />
-              <span>Verified Patient Ratings Only</span>
+              <span>{t("Verified Patient Ratings Only")}</span>
             </div>
           )}
         </div>
@@ -263,7 +265,7 @@ export default function ReviewSystem({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search pharmacy, ambulance, company..."
+              placeholder={t("Search pharmacy, ambulance, company...", "ফার্মেসি, অ্যাম্বুলেন্স বা কোম্পানি খুঁজুন...")}
               className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-[#087F68]"
             />
           </div>
@@ -298,7 +300,7 @@ export default function ReviewSystem({
                     }`}
                   >
                     <Icon size={13} />
-                    <span>{tab.label}</span>
+                    <span>{t(tab.label)}</span>
                   </button>
                 );
               })}

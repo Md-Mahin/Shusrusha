@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Droplets } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function BloodPumpingAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FDF7F8] border border-[#FAD2D8] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function BloodPumpingAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">
             <Droplets size={14} className="text-rose-600" />
-            <span>Emergency Blood & Component Bank</span>
+            <span>{t("Emergency Blood & Component Bank", "জরুরি ব্লাড ও কম্পোনেন্ট ব্যাংক")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Real-Time Donor Matcher & Blood Bag Tracker
+            {t("Real-Time Donor Matcher & Blood Bag Tracker", "লাইভ রক্তদাতা অনুসন্ধান ও ব্লাড ব্যাগ ট্র্যাকার")}
           </h3>
           <p className="text-xs text-gray-500 max-w-md">
-            Instantly connect with verified volunteer donors and hospital blood banks across Dhaka (Whole Blood, Platelets PRP, and Fresh Frozen Plasma).
+            {t("Instantly connect with verified volunteer donors and hospital blood banks across Dhaka (Whole Blood, Platelets PRP, and Fresh Frozen Plasma).", "ঢাকার যাচাইকৃত স্বেচ্ছাসেবী রক্তদাতা ও ব্লাড ব্যাংকের সাথে তাৎক্ষণিক সংযোগ।")}
           </p>
         </div>
 

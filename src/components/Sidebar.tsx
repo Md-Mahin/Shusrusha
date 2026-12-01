@@ -15,6 +15,7 @@ import {
   LogOut
 } from "lucide-react";
 import logo from "../assets/Logo.jpg";
+import { useLanguage } from "../context/LanguageContext";
 
 const patientLinks = [
   { name: "Dashboard", path: "/patient", icon: LayoutDashboard },
@@ -39,6 +40,7 @@ type SidebarProps = {
 
 export default function Sidebar({ area = "patient" }: SidebarProps) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const links = area === "pharmacy" ? pharmacyLinks : patientLinks;
 
   return (
@@ -49,7 +51,7 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
         </Link>
 
         <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3 shrink-0">
-          MAIN MENU
+          {t("MAIN MENU")}
         </p>
 
         <nav className="space-y-1.5 shrink-0">
@@ -70,7 +72,7 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
                 }
               >
                 <Icon size={18} />
-                <span>{item.name}</span>
+                <span>{t(item.name)}</span>
               </NavLink>
             );
           })}
@@ -87,7 +89,7 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
           }
         >
           <Settings size={18} />
-          <span>Settings</span>
+          <span>{t("Settings")}</span>
         </NavLink>
 
         <button
@@ -95,7 +97,7 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
           className="flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 rounded-xl w-full text-left transition"
         >
           <LogOut size={18} />
-          <span>Logout</span>
+          <span>{t("Logout")}</span>
         </button>
       </div>
     </aside>

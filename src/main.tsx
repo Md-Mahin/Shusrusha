@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import logoTitle from './assets/Logo_title.svg'
 import { initVersionInspection, BUILD_INFO } from './utils/version'
+import { LanguageProvider } from './context/LanguageContext'
 
 // Initialize DevTools version inspection console logging and window object
 initVersionInspection()
@@ -63,6 +64,8 @@ if (favicon) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </StrictMode>,
 )

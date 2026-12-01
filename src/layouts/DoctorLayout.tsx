@@ -11,6 +11,7 @@ import {
 import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import logo from "../assets/Logo.jpg";
+import { useLanguage } from "../context/LanguageContext";
 
 const doctorLinks = [
   { name: "Clinical Dashboard", path: "/doctor", icon: LayoutDashboard },
@@ -21,6 +22,7 @@ const doctorLinks = [
 
 export default function DoctorLayout() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen bg-[#F5FAF8] flex">
@@ -39,12 +41,12 @@ export default function DoctorLayout() {
             />
             <div className="inline-flex items-center gap-1 px-2 py-0.5 mt-2 rounded-md bg-[#DFF5EE] text-[#087F68] text-[10px] font-bold">
               <Stethoscope size={12} />
-              <span>Doctor Portal</span>
+              <span>{t("Doctor Portal")}</span>
             </div>
           </Link>
 
           <p className="text-xs font-semibold text-gray-400 uppercase mb-3 px-3 shrink-0">
-            CLINICAL SUITE
+            {t("CLINICAL SUITE")}
           </p>
 
           <nav className="space-y-1">
@@ -62,7 +64,7 @@ export default function DoctorLayout() {
                 }
               >
                 <Icon size={18} />
-                <span>{name}</span>
+                <span>{t(name)}</span>
               </NavLink>
             ))}
           </nav>
@@ -81,7 +83,7 @@ export default function DoctorLayout() {
             }
           >
             <Settings size={18} />
-            <span>Settings</span>
+            <span>{t("Settings")}</span>
           </NavLink>
 
           <button
@@ -89,7 +91,7 @@ export default function DoctorLayout() {
             className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 transition cursor-pointer"
           >
             <LogOut size={18} />
-            <span>Sign Out</span>
+            <span>{t("Sign Out")}</span>
           </button>
         </div>
       </aside>
@@ -104,7 +106,7 @@ export default function DoctorLayout() {
           badge={
             <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#087F68] border border-emerald-200 text-xs font-bold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>OPD Clinic: Active</span>
+              <span>{t("OPD Clinic: Active")}</span>
             </div>
           }
         />

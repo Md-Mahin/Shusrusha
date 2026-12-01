@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import AIAssistantAnimation from "../components/AIAssistantAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   Bot,
   Send,
@@ -19,6 +20,7 @@ const suggestions = [
 ];
 
 export default function AIAssistant() {
+  const { t } = useLanguage();
   const [message, setMessage] = useState("");
   const [conversation, setConversation] = useState<
     { role: "user" | "assistant"; text: string }[]
@@ -45,12 +47,12 @@ export default function AIAssistant() {
       <AIAssistantAnimation />
 
       <div>
-        <p className="text-sm text-gray-500">Smart Healthcare</p>
+        <p className="text-sm text-gray-500">{t("Smart Healthcare")}</p>
         <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-          AI Clinical Assistant
+          {t("AI Clinical Assistant")}
         </h1>
         <p className="text-gray-500 mt-2">
-          Explore your health information with Shusrusha.
+          {t("Explore your health information with Shusrusha.")}
         </p>
       </div>
 
@@ -60,42 +62,41 @@ export default function AIAssistant() {
             <Sparkles size={25} />
           </div>
           <span className="text-sm font-semibold text-green-100">
-            SHUSRUSHA AI
+            {t("SHUSRUSHA AI", "শুশ্রূষা এআই")}
           </span>
         </div>
 
         <h2 className="text-2xl md:text-3xl font-bold max-w-xl">
-          Your health information, easier to understand.
+          {t("Your health information, easier to understand.")}
         </h2>
 
         <p className="text-green-100 mt-3 text-sm max-w-xl leading-relaxed">
-          Get help understanding medical terminology, organizing reports,
-          and preparing questions for your healthcare provider.
+          {t("Get help understanding medical terminology, organizing reports, and preparing questions for your healthcare provider.", "চিকিৎসা পরিভাষা বোঝা, রিপোর্ট গোছানো এবং ডাক্তারের জন্য প্রশ্ন প্রস্তুতে সহায়তা নিন।")}
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <FileText className="text-[#087F68]" size={23} />
-          <h3 className="font-semibold mt-4">Report Summarization</h3>
+          <h3 className="font-semibold mt-4">{t("Report Summarization")}</h3>
           <p className="text-xs text-gray-400 mt-2 leading-relaxed">
-            Understand important information in medical reports.
+            {t("Understand important information in medical reports.", "মেডিকেল রিপোর্টের গুরুত্বপূর্ণ তথ্য সহজে বুঝুন।")}
           </p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <HeartPulse className="text-blue-600" size={23} />
-          <h3 className="font-semibold mt-4">Health Education</h3>
+          <h3 className="font-semibold mt-4">{t("Health Education")}</h3>
           <p className="text-xs text-gray-400 mt-2 leading-relaxed">
-            Learn about common health terms and concepts.
+            {t("Learn about common health terms and concepts.", "সাধারণ স্বাস্থ্যবিষয়ক পরিভাষা ও ধারণা সম্পর্কে জানুন।")}
           </p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <ShieldCheck className="text-orange-500" size={23} />
-          <h3 className="font-semibold mt-4">Responsible Guidance</h3>
+          <h3 className="font-semibold mt-4">{t("Responsible Guidance")}</h3>
           <p className="text-xs text-gray-400 mt-2 leading-relaxed">
-            Support conversations with qualified healthcare professionals.
+            {t("Support conversations with qualified healthcare professionals.", "দক্ষ চিকিৎসকদের সাথে পরামর্শের জন্য সহায়ক তথ্য।")}
           </p>
         </div>
       </div>

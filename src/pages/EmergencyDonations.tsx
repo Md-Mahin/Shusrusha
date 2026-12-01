@@ -10,6 +10,7 @@ import {
   CheckCircle2
 } from "lucide-react";
 import DonationCoinAnimation from "../components/DonationCoinAnimation";
+import { useLanguage } from "../context/LanguageContext";
 
 interface DonationCampaign {
   id: string;
@@ -95,6 +96,7 @@ const INITIAL_CAMPAIGNS: DonationCampaign[] = [
 ];
 
 export default function EmergencyDonations() {
+  const { t } = useLanguage();
   const [campaigns, setCampaigns] = useState<DonationCampaign[]>(INITIAL_CAMPAIGNS);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [donatedToast, setDonatedToast] = useState<string | null>(null);
@@ -161,10 +163,10 @@ export default function EmergencyDonations() {
       <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-            Verified Emergency Medical Crowdfunding
+            {t("Verified Emergency Medical Crowdfunding", "যাচাইকৃত জরুরি চিকিৎসা তহবিল")}
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">
-            Direct patient funding with strict hospital bill settlement. Zero intermediary fees.
+            {t("Direct patient funding with strict hospital bill settlement. Zero intermediary fees.", "হাসপাতালের বিলের বিপরীতে সরাসরি রোগী সহায়তা। কোনো মধ্যস্থতাকারী ফি নেই।")}
           </p>
         </div>
 
@@ -173,7 +175,7 @@ export default function EmergencyDonations() {
           className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs self-start md:self-auto"
         >
           <PlusCircle size={17} />
-          <span>Request Emergency Funding</span>
+          <span>{t("Request Emergency Funding", "জরুরি তহবিলের আবেদন")}</span>
         </button>
       </div>
 

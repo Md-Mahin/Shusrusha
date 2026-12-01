@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import SupplierRequestsAnimation from "../components/SupplierRequestsAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   CheckCircle2,
   Clock,
@@ -122,6 +123,7 @@ const initialOrders: PharmacyOrder[] = [
 ];
 
 export default function SupplierRequests() {
+  const { t } = useLanguage();
   const [orders, setOrders] = useState<PharmacyOrder[]>(initialOrders);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"All" | RequestStatus>("All");
@@ -160,12 +162,12 @@ export default function SupplierRequests() {
 
       {/* Page Title */}
       <div>
-        <p className="text-sm font-medium text-gray-500">B2B Procurement Queue</p>
+        <p className="text-sm font-medium text-gray-500">{t("B2B Procurement Queue", "বিটুবি ক্রয়াদেশ সারি")}</p>
         <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-          Pharmacy Restock Requests
+          {t("Pharmacy Restock Requests", "ফার্মেসি রিস্টক অনুরোধ")}
         </h1>
         <p className="text-gray-500 mt-1">
-          Review, approve, and dispatch wholesale pharmaceutical orders.
+          {t("Review, approve, and dispatch wholesale pharmaceutical orders.", "পাইকারি ওষুধের অর্ডার পর্যালোচনা, অনুমোদন ও প্রেরণ করুন।")}
         </p>
       </div>
 
@@ -183,7 +185,7 @@ export default function SupplierRequests() {
                   : "bg-gray-50 text-gray-600 hover:bg-gray-100"
               }`}
             >
-              {tab} ({counts[tab]})
+              {t(tab)} ({counts[tab]})
             </button>
           ))}
         </div>

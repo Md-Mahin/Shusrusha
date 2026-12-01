@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { Pill, Truck, UserRound, Stethoscope, Ambulance } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 const portals = [
   { name: "Patient Portal", path: "/patient", icon: UserRound },
@@ -10,6 +11,8 @@ const portals = [
 ];
 
 export default function PortalNavigation() {
+  const { t } = useLanguage();
+
   return (
     <nav aria-label="Switch portal" className="bg-white border-b border-[#E7EFEB] px-4 md:px-8 py-3">
       <div className="flex items-center gap-2 overflow-x-auto">
@@ -26,7 +29,7 @@ export default function PortalNavigation() {
             }
           >
             <Icon size={17} />
-            {name}
+            <span>{t(name)}</span>
           </NavLink>
         ))}
       </div>

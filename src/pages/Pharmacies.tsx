@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import PharmacyStockAnimation from "../components/PharmacyStockAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   Search,
   MapPin,
@@ -44,6 +45,7 @@ const medicines = [
 ];
 
 export default function Pharmacies() {
+  const { t } = useLanguage();
   const [search, setSearch] = useState("");
 
   const filteredMedicines = medicines.filter((medicine) =>
@@ -58,21 +60,21 @@ export default function Pharmacies() {
       <PharmacyStockAnimation />
 
       <div>
-        <p className="text-sm text-gray-500">Care Discovery</p>
+        <p className="text-sm text-gray-500">{t("Care Discovery")}</p>
         <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-          Medicines & Pharmacies
+          {t("Medicines & Pharmacies")}
         </h1>
         <p className="text-gray-500 mt-2">
-          Search medicines and compare example pharmacy prices.
+          {t("Search medicines and compare example pharmacy prices.")}
         </p>
       </div>
 
       <div className="bg-[#087F68] rounded-2xl p-7 text-white">
         <h2 className="text-2xl font-bold">
-          Find your medicine
+          {t("Find your medicine")}
         </h2>
         <p className="text-green-100 text-sm mt-2">
-          Search by medicine name or generic name.
+          {t("Search by medicine name or generic name.")}
         </p>
 
         <div className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 mt-5 max-w-xl">
@@ -81,7 +83,7 @@ export default function Pharmacies() {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Example: Napa, Paracetamol..."
+            placeholder={t("Example: Napa, Paracetamol...")}
             className="outline-none text-gray-800 text-sm w-full"
           />
         </div>
@@ -89,25 +91,25 @@ export default function Pharmacies() {
 
       <div className="flex items-center gap-2 text-sm text-gray-500">
         <MapPin size={17} className="text-[#087F68]" />
-        Dhaka, Bangladesh
+        {t("Dhaka, Bangladesh")}
       </div>
 
       <section className="space-y-5">
         <div>
           <h2 className="text-xl font-bold text-[#172D2A]">
-            Medicine price comparison
+            {t("Medicine price comparison")}
           </h2>
           <p className="text-sm text-gray-400 mt-1">
-            Fictional prices and stock for UI demonstration only.
+            {t("Fictional prices and stock for UI demonstration only.", "এগুলো শুধুমাত্র প্রদর্শনের জন্য নমুনা মূল্য ও মজুত।")}
           </p>
         </div>
 
         {filteredMedicines.length === 0 && (
           <div className="bg-white border border-[#E7EFEB] rounded-2xl p-8 text-center">
             <Pill size={30} className="mx-auto text-gray-400" />
-            <p className="font-semibold mt-3">No medicines found</p>
+            <p className="font-semibold mt-3">{t("No medicines found.", "কোনো ওষুধ পাওয়া যায়নি")}</p>
             <p className="text-sm text-gray-400 mt-1">
-              Try another medicine name.
+              {t("Try another medicine name.", "অন্য ওষুধের নাম দিয়ে খুঁজুন।")}
             </p>
           </div>
         )}
@@ -127,7 +129,7 @@ export default function Pharmacies() {
                   {medicine.name}
                 </h3>
                 <p className="text-sm text-gray-400">
-                  {medicine.generic} · {medicine.category}
+                  {medicine.generic} · {t(medicine.category)}
                 </p>
               </div>
             </div>
@@ -150,7 +152,7 @@ export default function Pharmacies() {
                         ? <CheckCircle size={14} />
                         : <XCircle size={14} />
                       }
-                      {pharmacy.stock ? "In stock (sample)" : "Out of stock (sample)"}
+                      {pharmacy.stock ? t("In stock (sample)", "মজুত আছে (নমুনা)") : t("Out of stock (sample)", "স্টক শেষ (নমুনা)")}
                     </div>
                   </div>
 
@@ -164,7 +166,7 @@ export default function Pharmacies() {
                       className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#E5F5EF] text-[#087F68] disabled:bg-gray-100 disabled:text-gray-400"
                     >
                       <ShoppingBag size={16} />
-                      Select
+                      {t("Select", "নির্বাচন করুন")}
                     </button>
                   </div>
                 </div>

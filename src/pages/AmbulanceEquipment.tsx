@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AmbulanceGearAnimation from "../components/AmbulanceGearAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   Activity,
   Gauge,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 
 export default function AmbulanceEquipment() {
+  const { t } = useLanguage();
   const [signedOff, setSignedOff] = useState(false);
 
   return (
@@ -23,13 +25,13 @@ export default function AmbulanceEquipment() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">
             <Activity size={14} />
-            <span>Emergency Life Support Audit</span>
+            <span>{t("Emergency Life Support Audit", "জরুরি লাইফ সাপোর্ট অডিট")}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-            Ambulance Medical Gear & Oxygen Systems
+            {t("Ambulance Medical Gear & Oxygen Systems")}
           </h2>
           <p className="text-xs sm:text-sm text-gray-500">
-            Daily pre-shift calibration, cylinder pressure audit, ventilator testing, and sanitation logs.
+            {t("Daily pre-shift calibration, cylinder pressure audit, ventilator testing, and sanitation logs.", "দৈনিক শিফট-পূর্ব ক্যালিব্রেশন, সিলিন্ডার চাপ ও ভেন্টিলেটর পরীক্ষা।")}
           </p>
         </div>
 
@@ -38,7 +40,7 @@ export default function AmbulanceEquipment() {
           className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-xs cursor-pointer self-start sm:self-auto"
         >
           <CheckCircle2 size={16} />
-          <span>{signedOff ? "Shift Certified ✓" : "Complete Shift Sign-Off"}</span>
+          <span>{signedOff ? t("Shift Certified ✓") : t("Complete Shift Sign-Off")}</span>
         </button>
       </div>
 

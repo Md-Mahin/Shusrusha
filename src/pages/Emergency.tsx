@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import EmergencyMap, { DEMO_HOSPITALS, type HospitalInfo } from "../components/EmergencyMap";
 import EmergencyRadarAnimation from "../components/EmergencyRadarAnimation";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Emergency() {
+  const { t } = useLanguage();
   const [requested, setRequested] = useState(false);
   const [focusedHospitalId, setFocusedHospitalId] = useState<string | null>(null);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
@@ -43,14 +45,14 @@ export default function Emergency() {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
           <p className="text-sm font-semibold text-red-600 uppercase tracking-wider">
-            Emergency Triage & Response
+            {t("Emergency Triage & Response", "জরুরি ট্রায়াজ ও দ্রুত সাড়া")}
           </p>
         </div>
         <h1 className="text-3xl font-extrabold text-[#172D2A] mt-1">
-          Emergency Assistance
+          {t("Emergency Assistance")}
         </h1>
         <p className="text-gray-500 mt-2 text-sm sm:text-base">
-          Real-time hospital bed availability, dynamic traffic transit corridors, and active ambulance telemetry in Dhaka.
+          {t("Real-time hospital bed availability, dynamic traffic transit corridors, and active ambulance telemetry in Dhaka.", "ঢাকার হাসপাতালের লাইভ শয্যা তথ্য, জরুরি ট্র্যাফিক করিডোর এবং সক্রিয় অ্যাম্বুলেন্স অবস্থান।")}
         </p>
       </div>
 
@@ -64,14 +66,14 @@ export default function Emergency() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-bold text-red-900">
-                Need an Emergency Ambulance?
+                {t("Need an Emergency Ambulance?", "জরুরি অ্যাম্বুলেন্স প্রয়োজন?")}
               </h2>
               <span className="text-[10px] bg-red-200 text-red-800 font-bold px-2 py-0.5 rounded-full">
-                24/7 Priority
+                {t("24/7 Priority", "২৪/৭ অগ্রাধিকার")}
               </span>
             </div>
             <p className="text-sm text-red-700 mt-1 max-w-xl leading-relaxed">
-              Pressing request will simulate an urgent dispatch to the nearest available ALS/BLS fleet based on live traffic corridors.
+              {t("Pressing request will simulate an urgent dispatch to the nearest available ALS/BLS fleet based on live traffic corridors.", "অনুরোধ বাটনে ক্লিক করলে নিকটস্থ সক্রিয় আইসিইউ অ্যাম্বুলেন্সে দ্রুত ডিসপ্যাচ পাঠানো হবে।")}
             </p>
           </div>
         </div>
@@ -81,7 +83,7 @@ export default function Emergency() {
           className="bg-red-600 hover:bg-red-700 active:scale-95 text-white font-semibold px-6 py-3.5 rounded-xl flex items-center justify-center gap-2.5 transition shadow-md shadow-red-600/20 whitespace-nowrap"
         >
           <Ambulance size={20} className="animate-bounce" />
-          Request Immediate Dispatch
+          {t("Request Immediate Dispatch", "তাৎক্ষণিক ডিসপ্যাচ অনুরোধ")}
         </button>
       </div>
 
@@ -93,10 +95,10 @@ export default function Emergency() {
             </div>
             <div>
               <p className="font-bold text-emerald-900 text-sm">
-                Demo SOS Request Broadcasted!
+                {t("Demo SOS Request Broadcasted!", "জরুরি এসওএস অনুরোধ পাঠানো হয়েছে!")}
               </p>
               <p className="text-xs text-emerald-700">
-                Unit <b>ALS-01</b> alerted. Fastest route calculated via Secretariat Rd Corridor (ETA: 4 mins).
+                {t("Unit ALS-01 alerted. Fastest route calculated via Secretariat Rd Corridor (ETA: 4 mins).", "ইউনিট ALS-01 কে সতর্ক করা হয়েছে। দ্রুততম রুট নির্ধারিত হয়েছে (সময়: ৪ মিনিট)।")}
               </p>
             </div>
           </div>
@@ -105,7 +107,7 @@ export default function Emergency() {
             onClick={() => setRequested(false)}
             className="text-xs font-semibold text-emerald-800 hover:text-emerald-950 underline self-end sm:self-center"
           >
-            Dismiss Alert
+            {t("Dismiss Alert", "বাতিল করুন")}
           </button>
         </div>
       )}
@@ -116,46 +118,46 @@ export default function Emergency() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-[#087F68]">
               <BedDouble size={20} />
-              <span className="text-sm font-semibold">Total ICU Beds</span>
+              <span className="text-sm font-semibold">{t("Total ICU Beds", "মোট আইসিইউ শয্যা")}</span>
             </div>
             <span className="text-xs bg-emerald-50 text-[#087F68] font-bold px-2 py-0.5 rounded-full">
-              Live
+              {t("Live")}
             </span>
           </div>
           <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">
             {totalIcuBeds.toString().padStart(2, "0")}
           </h3>
-          <p className="text-xs text-gray-500 mt-1">Available across 4 monitored hospitals</p>
+          <p className="text-xs text-gray-500 mt-1">{t("Available across 4 monitored hospitals")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-purple-600">
               <HeartPulseIcon />
-              <span className="text-sm font-semibold">Total CCU Beds</span>
+              <span className="text-sm font-semibold">{t("Total CCU Beds")}</span>
             </div>
             <span className="text-xs bg-purple-50 text-purple-700 font-bold px-2 py-0.5 rounded-full">
-              Critical Care
+              {t("Critical Care")}
             </span>
           </div>
           <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">
             {totalCcuBeds.toString().padStart(2, "0")}
           </h3>
-          <p className="text-xs text-gray-500 mt-1">Monitored in real-time grid</p>
+          <p className="text-xs text-gray-500 mt-1">{t("Monitored in real-time grid")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-orange-600">
               <Clock size={20} />
-              <span className="text-sm font-semibold">Fastest Transit ETA</span>
+              <span className="text-sm font-semibold">{t("Fastest Transit ETA")}</span>
             </div>
             <span className="text-xs bg-orange-50 text-orange-700 font-bold px-2 py-0.5 rounded-full">
-              Clear Wave
+              {t("Clear Wave")}
             </span>
           </div>
-          <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">03 min</h3>
-          <p className="text-xs text-gray-500 mt-1">To BSMMU Emergency via direct corridor</p>
+          <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">{t("03 min", "০৩ মিনিট")}</h3>
+          <p className="text-xs text-gray-500 mt-1">{t("To BSMMU Emergency via direct corridor")}</p>
         </div>
       </div>
 
@@ -165,7 +167,7 @@ export default function Emergency() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-extrabold text-[#172D2A]">
-                Nearby Emergency Hospitals
+                {t("Nearby Emergency Hospitals")}
               </h2>
               <span className="text-xs bg-gray-100 text-gray-700 font-semibold px-2 py-0.5 rounded-md">
                 {DEMO_HOSPITALS.length} Centers

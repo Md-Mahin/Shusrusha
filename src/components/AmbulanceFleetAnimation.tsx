@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function AmbulanceFleetAnimation() {
+  const { t } = useLanguage();
   return (
     <div
       className="relative w-full h-24 sm:h-28 rounded-2xl overflow-hidden border border-[#dff5ee] bg-white shadow-xs select-none flex items-center"
@@ -21,7 +23,7 @@ export default function AmbulanceFleetAnimation() {
       <div className="absolute top-2.5 left-4 flex items-center gap-2 pointer-events-none">
         <span className="w-2 h-2 rounded-full bg-[#087f68] animate-ping" />
         <span className="text-[10px] sm:text-xs font-bold tracking-wider text-[#087f68] uppercase font-mono">
-          Shusrusha Rapid Response · ICU Ambulance Dispatch Corridor
+          {t("Shusrusha Rapid Response · ICU Ambulance Dispatch Corridor")}
         </span>
       </div>
 
@@ -29,7 +31,7 @@ export default function AmbulanceFleetAnimation() {
       <div className="hidden sm:flex absolute top-2.5 right-4 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#dff5ee] border border-[#087f68]/20">
         <span className="w-1.5 h-1.5 rounded-full bg-[#087f68]" />
         <span className="text-[9px] font-bold text-[#087f68] tracking-wide uppercase">
-          Unit 04 · Radar Active
+          {t("Unit 04 · Radar Active")}
         </span>
       </div>
 

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import HospitalTransitAnimation from "../components/HospitalTransitAnimation";
+import { useLanguage } from "../context/LanguageContext";
 
 const hospitals = [
   {
@@ -38,23 +39,24 @@ const hospitals = [
 ];
 
 export default function PatientDashboard() {
+  const { t } = useLanguage();
   return (
     <div className="space-y-8">
 
       <section className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-gray-500">Sunday, November 29, 2026</p>
+          <p className="text-sm text-gray-500">{t("Sunday, November 29, 2026")}</p>
           <h2 className="text-3xl font-bold text-[#172D2A] mt-1">
-            Welcome!
+            {t("Welcome!")}
           </h2>
           <p className="text-gray-500 mt-2">
-            Your healthcare, all in one place.
+            {t("Your healthcare, all in one place.")}
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-sm text-gray-500 bg-white border border-[#E7EFEB] px-4 py-3 rounded-xl">
           <MapPin size={17} className="text-[#087F68]" />
-          Dhaka, Bangladesh
+          {t("Dhaka, Bangladesh")}
         </div>
       </section>
 
@@ -65,25 +67,24 @@ export default function PatientDashboard() {
         <div className="relative z-10 max-w-xl">
           <div className="flex items-center gap-2 text-sm text-green-100 mb-4">
             <HeartPulse size={18} />
-            SHUSRUSHA EMERGENCY SUPPORT
+            {t("SHUSRUSHA EMERGENCY SUPPORT")}
           </div>
 
           <h3 className="text-2xl md:text-3xl font-bold leading-tight">
-            Need medical help?
+            {t("Need medical help?")}
             <br />
-            We're here for you.
+            {t("We're here for you.")}
           </h3>
 
           <p className="text-green-100 text-sm mt-3 leading-relaxed">
-            Find nearby emergency facilities, check hospital availability,
-            and access emergency assistance.
+            {t("Find nearby emergency facilities, check hospital availability, and access emergency assistance.")}
           </p>
 
           <Link
             to="/patient/emergency"
             className="inline-flex items-center gap-2 bg-white text-[#087F68] font-semibold text-sm px-5 py-3 rounded-xl mt-6 hover:bg-green-50 transition"
           >
-            Get Emergency Help
+            {t("Get Emergency Help")}
             <ArrowUpRight size={17} />
           </Link>
         </div>
@@ -99,10 +100,10 @@ export default function PatientDashboard() {
             <div className="p-3 bg-green-50 rounded-xl text-[#087F68]">
               <FileText size={22} />
             </div>
-            <span className="text-xs text-gray-400">MY RECORDS</span>
+            <span className="text-xs text-gray-400">{t("MY RECORDS")}</span>
           </div>
           <h3 className="text-3xl font-bold mt-5 text-[#172D2A]">08</h3>
-          <p className="text-sm text-gray-500 mt-1">Medical reports stored</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Medical reports stored")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
@@ -110,10 +111,10 @@ export default function PatientDashboard() {
             <div className="p-3 bg-blue-50 rounded-xl text-blue-600">
               <Pill size={22} />
             </div>
-            <span className="text-xs text-gray-400">MEDICINES</span>
+            <span className="text-xs text-gray-400">{t("MEDICINES")}</span>
           </div>
           <h3 className="text-3xl font-bold mt-5 text-[#172D2A]">03</h3>
-          <p className="text-sm text-gray-500 mt-1">Active medications</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Active medications")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
@@ -121,10 +122,10 @@ export default function PatientDashboard() {
             <div className="p-3 bg-orange-50 rounded-xl text-orange-600">
               <Activity size={22} />
             </div>
-            <span className="text-xs text-gray-400">HEALTH STATUS</span>
+            <span className="text-xs text-gray-400">{t("HEALTH STATUS")}</span>
           </div>
-          <h3 className="text-2xl font-bold mt-5 text-[#172D2A]">Good</h3>
-          <p className="text-sm text-gray-500 mt-1">Based on demo information</p>
+          <h3 className="text-2xl font-bold mt-5 text-[#172D2A]">{t("Good")}</h3>
+          <p className="text-sm text-gray-500 mt-1">{t("Based on demo information")}</p>
         </div>
 
       </section>
@@ -135,14 +136,14 @@ export default function PatientDashboard() {
           <div className="flex items-center justify-between mb-5">
             <div>
               <h3 className="text-lg font-bold text-[#172D2A]">
-                Nearby Hospitals
+                {t("Nearby Hospitals")}
               </h3>
               <p className="text-sm text-gray-400 mt-1">
-                Example facilities for the prototype
+                {t("Example facilities for the prototype")}
               </p>
             </div>
             <button className="text-sm text-[#087F68] font-semibold">
-              View all
+              {t("View all")}
             </button>
           </div>
 
@@ -159,13 +160,13 @@ export default function PatientDashboard() {
 
                   <div>
                     <h4 className="text-sm font-semibold text-gray-800">
-                      {hospital.name}
+                      {t(hospital.name)}
                     </h4>
                     <p className="text-xs text-gray-400 mt-1">
-                      {hospital.distance}
+                      {t(hospital.distance)}
                     </p>
                     <span className={`inline-block text-xs mt-2 px-2 py-1 rounded-md ${hospital.bg} ${hospital.color}`}>
-                      {hospital.status}
+                      {t(hospital.status)}
                     </span>
                   </div>
                 </div>
@@ -178,10 +179,10 @@ export default function PatientDashboard() {
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-6">
           <h3 className="text-lg font-bold text-[#172D2A]">
-            Quick Actions
+            {t("Quick Actions")}
           </h3>
           <p className="text-sm text-gray-400 mt-1 mb-5">
-            What would you like to do?
+            {t("What would you like to do?")}
           </p>
 
           <div className="space-y-3">
@@ -190,7 +191,7 @@ export default function PatientDashboard() {
               className="flex items-center gap-3 p-3 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 transition"
             >
               <Ambulance size={20} />
-              <span className="text-sm font-semibold">Emergency Help</span>
+              <span className="text-sm font-semibold">{t("Emergency Help")}</span>
               <ArrowUpRight size={16} className="ml-auto" />
             </Link>
 
@@ -199,7 +200,7 @@ export default function PatientDashboard() {
               className="flex items-center gap-3 p-3 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 transition"
             >
               <Pill size={20} />
-              <span className="text-sm font-semibold">Find Medicines</span>
+              <span className="text-sm font-semibold">{t("Find Medicines")}</span>
               <ArrowUpRight size={16} className="ml-auto" />
             </Link>
 
@@ -208,7 +209,7 @@ export default function PatientDashboard() {
               className="flex items-center gap-3 p-3 rounded-xl bg-green-50 text-[#087F68] hover:bg-green-100 transition"
             >
               <FileText size={20} />
-              <span className="text-sm font-semibold">My Medical Records</span>
+              <span className="text-sm font-semibold">{t("My Medical Records")}</span>
               <ArrowUpRight size={16} className="ml-auto" />
             </Link>
           </div>
@@ -220,15 +221,15 @@ export default function PatientDashboard() {
             <div className="flex items-center justify-between text-[#087F68]">
               <div className="flex items-center gap-2">
                 <Clock size={17} />
-                <span className="text-sm font-bold">Health Reminders</span>
+                <span className="text-sm font-bold">{t("Health Reminders")}</span>
               </div>
               <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
             </div>
             <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-              Next: Napa Extend at 2:00 PM · Dr. Appt Dec 5 · Vaccine Dec 18.
+              {t("Next: Napa Extend at 2:00 PM · Dr. Appt Dec 5 · Vaccine Dec 18.")}
             </p>
             <span className="inline-block mt-2 text-[11px] font-bold text-[#087F68] group-hover:underline">
-              View All Reminders &rarr;
+              {t("View All Reminders")} &rarr;
             </span>
           </Link>
         </div>

@@ -11,6 +11,7 @@ import {
   X
 } from "lucide-react";
 import BloodPumpingAnimation from "../components/BloodPumpingAnimation";
+import { useLanguage } from "../context/LanguageContext";
 
 interface Donor {
   id: string;
@@ -132,6 +133,7 @@ const BLOOD_BANKS = [
 ];
 
 export default function BloodBank() {
+  const { t } = useLanguage();
   const [selectedGroup, setSelectedGroup] = useState<string>("All");
   const [selectedComponent, setSelectedComponent] = useState<string>("All");
   const [search, setSearch] = useState("");
@@ -165,10 +167,10 @@ export default function BloodBank() {
       <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-            Donor Matching & Blood Bank Tracker
+            {t("Donor Matching & Blood Bank Tracker", "রক্তদাতা অনুসন্ধান ও ব্লাড ব্যাংক")}
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">
-            Filter certified volunteer donors and check live blood bag inventories across Dhaka hospitals.
+            {t("Filter certified volunteer donors and check live blood bag inventories across Dhaka hospitals.", "ঢাকার হাসপাতালগুলোর সনদপ্রাপ্ত রক্তদাতা ও লাইভ রক্তের মজুত যাচাই করুন।")}
           </p>
         </div>
 
@@ -177,7 +179,7 @@ export default function BloodBank() {
           className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs self-start md:self-auto"
         >
           <Send size={16} />
-          <span>Broadcast Urgent Blood Request</span>
+          <span>{t("Broadcast Urgent Blood Request", "জরুরি রক্তের অনুরোধ পাঠান")}</span>
         </button>
       </div>
 

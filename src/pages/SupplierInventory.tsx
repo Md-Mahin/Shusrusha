@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import SupplierWarehouseInventoryAnimation from "../components/SupplierWarehouseInventoryAnimation";
+import { useLanguage } from "../context/LanguageContext";
 import {
   AlertTriangle,
   Boxes,
@@ -135,6 +136,7 @@ const categories = [
 ] as const;
 
 export default function SupplierInventory() {
+  const { t } = useLanguage();
   const [inventory, setInventory] = useState<WholesaleProduct[]>(initialInventory);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("All");
@@ -244,12 +246,12 @@ export default function SupplierInventory() {
       {/* Header */}
       <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-gray-500">Warehouse Operations</p>
+          <p className="text-sm font-medium text-gray-500">{t("Warehouse Operations", "গুদাম পরিচালনা")}</p>
           <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-            Wholesale Depot Inventory
+            {t("Wholesale Depot Inventory", "পাইকারি ডিপো ইনভেন্টরি")}
           </h1>
           <p className="text-gray-500 mt-1">
-            Manage bulk medication stocks, DGDA-registered manufacturers, and wholesale pricing.
+            {t("Manage bulk medication stocks, DGDA-registered manufacturers, and wholesale pricing.", "বৃহৎ ওষুধের মজুত, নিবন্ধিত প্রস্তুতকারক ও পাইকারি মূল্য পরিচালনা করুন।")}
           </p>
         </div>
 
@@ -261,7 +263,7 @@ export default function SupplierInventory() {
           className="px-5 py-3 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white font-semibold text-xs flex items-center justify-center gap-2 transition self-start sm:self-auto shadow-sm"
         >
           <Plus size={16} />
-          <span>Add Bulk SKU</span>
+          <span>{t("Add Bulk SKU", "নতুন পাইকারি পণ্য")}</span>
         </button>
       </section>
 

@@ -9,6 +9,7 @@ import {
   Truck,
   X,
 } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 type NotificationRole = "patient" | "pharmacy" | "supplier" | "doctor" | "ambulance";
 
@@ -159,6 +160,7 @@ export default function NotificationDropdown({
 }: {
   role?: NotificationRole;
 }) {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>(
     () => roleNotifications[role]
@@ -251,11 +253,11 @@ export default function NotificationDropdown({
           <div className="flex items-center justify-between px-4 py-3.5 bg-gray-50/70 border-b border-[#EEF2F0]">
             <div className="flex items-center gap-2">
               <h3 className="font-bold text-sm text-[#172D2A]">
-                Notifications
+                {t("Notifications")}
               </h3>
               {unreadCount > 0 && (
                 <span className="px-2 py-0.5 rounded-full bg-green-50 text-[#087F68] font-bold text-[10px] border border-green-200">
-                  {unreadCount} new
+                  {unreadCount} {t("new")}
                 </span>
               )}
             </div>
@@ -265,16 +267,16 @@ export default function NotificationDropdown({
                 <button
                   onClick={markAllAsRead}
                   className="text-[11px] font-semibold text-[#087F68] hover:text-[#066352] flex items-center gap-1 transition"
-                  title="Mark all as read"
+                  title={t("Mark all read")}
                 >
                   <CheckCheck size={14} />
-                  <span>Mark read</span>
+                  <span>{t("Mark read")}</span>
                 </button>
               )}
               <button
                 onClick={() => setIsOpen(false)}
                 className="text-gray-400 hover:text-gray-600 p-0.5 rounded-md"
-                aria-label="Close notifications"
+                aria-label={t("Close")}
               >
                 <X size={16} />
               </button>
@@ -286,8 +288,8 @@ export default function NotificationDropdown({
             {notifications.length === 0 ? (
               <div className="p-8 text-center text-gray-400">
                 <Bell size={28} className="mx-auto mb-2 text-gray-300" />
-                <p className="text-xs font-semibold">No notifications</p>
-                <p className="text-[11px] mt-0.5">You're all caught up!</p>
+                <p className="text-xs font-semibold">{t("No notifications")}</p>
+                <p className="text-[11px] mt-0.5">{t("You're all caught up!")}</p>
               </div>
             ) : (
               notifications.map((item) => (
@@ -313,16 +315,16 @@ export default function NotificationDropdown({
                             : "font-semibold text-gray-700"
                         }`}
                       >
-                        {item.title}
+                        {t(item.title)}
                       </h4>
                       <span className="text-[10px] text-gray-400 shrink-0 flex items-center gap-0.5">
                         <Clock size={10} />
-                        {item.time}
+                        {t(item.time)}
                       </span>
                     </div>
 
                     <p className="text-[11px] text-gray-500 line-clamp-2 leading-relaxed">
-                      {item.message}
+                      {t(item.message)}
                     </p>
                   </div>
 
@@ -337,7 +339,7 @@ export default function NotificationDropdown({
           {/* Footer */}
           <div className="p-2.5 bg-gray-50/50 border-t border-[#EEF2F0] text-center">
             <span className="text-[11px] text-gray-400">
-              Shusrusha Alert Network • Real-time Broadcast
+              {t("Shusrusha Alert Network • Real-time Broadcast")}
             </span>
           </div>
         </div>
