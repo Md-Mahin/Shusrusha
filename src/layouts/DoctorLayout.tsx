@@ -32,7 +32,7 @@ export default function DoctorLayout() {
           <Link
             to="/"
             className="flex flex-col items-start mb-8 shrink-0 hover:opacity-90 transition cursor-pointer"
-            title="Go to initial page"
+            title={t("Go to initial page", "শুরুর পেজে যান")}
           >
             <img
               src={logo}

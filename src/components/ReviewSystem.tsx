@@ -44,7 +44,7 @@ export default function ReviewSystem({
   subtitle = "Doctors and patients submit transparent reviews on medicine authenticity, pharmacy stock, emergency ambulances, and pharmaceutical supply chains.",
   allowWriteReview
 }: ReviewSystemProps) {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   // Ambulances are strictly service providers and cannot give reviews to anything
   const canWrite =
     allowWriteReview !== undefined
@@ -186,7 +186,12 @@ export default function ReviewSystem({
 
     // Strict validation: Doctors CANNOT review ambulances or fellow doctors!
     if (!canRoleReviewCategory(authorRole, selectedEntity.category)) {
-      setErrorMessage("Policy Error: Doctors are not permitted to review ambulances or doctors. Only patients can submit reviews for them.");
+      setErrorMessage(
+        t(
+          "Policy Error: Doctors are not permitted to review ambulances or doctors. Only patients can submit reviews for them.",
+          "নীতিমালা ত্রুটি: চিকিৎসকরা অ্যাম্বুলেন্স বা অন্য চিকিৎসকের রিভিউ দিতে পারবেন না। শুধুমাত্র রোগীরা তাদের রিভিউ দিতে পারবেন।"
+        )
+      );
       return;
     }
 
@@ -322,7 +327,7 @@ export default function ReviewSystem({
             className="p-4 rounded-2xl bg-[#DFF5EE] border border-[#087F68]/30 text-[#087F68] flex items-center gap-3 text-xs sm:text-sm font-bold shadow-xs"
           >
             <CheckCircle2 size={18} className="text-[#087F68]" />
-            <span>Thank you! Your verified review has been submitted to the Shusrusha network.</span>
+            <span>{t("Thank you! Your verified review has been submitted to the Shusrusha network.", "ধন্যবাদ! আপনার যাচাইকৃত রিভিউ শুশ্রূষা নেটওয়ার্কে জমা হয়েছে।")}</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -335,14 +340,14 @@ export default function ReviewSystem({
           <div className="bg-white border border-gray-200 rounded-2xl p-8 text-center space-y-2">
             <p className="text-gray-500 font-semibold text-sm">
               {currentRole === "Patient"
-                ? "You haven't submitted any reviews in this category yet."
+                ? t("You haven't submitted any reviews in this category yet.", "আপনি এখনো এই বিভাগে কোনো রিভিউ জমা দেননি।")
                 : currentRole === "Doctor"
-                ? "No clinical audits or patient feedback found in this category."
-                : "No reviews found matching your search."}
+                ? t("No clinical audits or patient feedback found in this category.", "এই বিভাগে কোনো ক্লিনিক্যাল অডিট বা রোগীর মতামত পাওয়া যায়নি।")
+                : t("No reviews found matching your search.", "আপনার অনুসন্ধানের সাথে কোনো রিভিউ মেলেনি।")}
             </p>
             {currentRole === "Patient" && (
               <p className="text-xs text-gray-400">
-                Click "Write a Review" above to submit verified feedback on pharmacies, suppliers, ambulances, or doctors.
+                {t('Click "Write a Review" above to submit verified feedback on pharmacies, suppliers, ambulances, or doctors.', 'ফার্মেসি, সরবরাহকারী, অ্যাম্বুলেন্স বা ডাক্তারদের বিষয়ে মতামত জানাতে উপরে "রিভিউ লিখুন" বাটনে ক্লিক করুন।')}
               </p>
             )}
             <button
@@ -352,7 +357,7 @@ export default function ReviewSystem({
               }}
               className="text-xs font-bold text-[#087F68] hover:underline cursor-pointer"
             >
-              Reset filters
+              {t("Reset filters", "ফিল্টার রিসেট করুন")}
             </button>
           </div>
         ) : (
@@ -437,14 +442,14 @@ export default function ReviewSystem({
                     {currentRole === "Doctor" && rev.category === "doctor" && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <CheckCircle2 size={12} />
-                        <span>Patient Consult Feedback for You</span>
+                        <span>{t("Patient Consult Feedback for You", "আপনার প্রতি রোগীর পরামর্শ মতামত")}</span>
                       </span>
                     )}
 
                     {currentRole === "Patient" && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#DFF5EE] text-[#087F68] border border-[#087F68]/30">
                         <CheckCircle2 size={12} />
-                        <span>Submitted by You</span>
+                        <span>{t("Submitted by You", "আপনার দ্বারা প্রদত্ত")}</span>
                       </span>
                     )}
 
@@ -456,11 +461,21 @@ export default function ReviewSystem({
                       }`}
                     >
                       <ShieldCheck size={12} />
-                      <span>{rev.verifiedBadge || (isDoctorReview ? "Doctor Review" : "Patient Review")}</span>
+                      <span>
+                        {rev.verifiedBadge
+                          ? isBn
+                            ? isDoctorReview
+                              ? "যাচাইকৃত ডাক্তার অডিট"
+                              : "যাচাইকৃত রোগীর রিভিউ"
+                            : rev.verifiedBadge
+                          : isDoctorReview
+                          ? t("Doctor Review", "ডাক্তারের রিভিউ")
+                          : t("Patient Review", "রোগীর রিভিউ")}
+                      </span>
                     </span>
 
                     <span className="text-gray-500 text-[11px] font-semibold">
-                      by <b>{rev.authorName}</b>
+                      {t("by", "লিখেছেন:")} <b>{rev.authorName}</b>
                     </span>
                   </div>
                 </div>
@@ -485,7 +500,7 @@ export default function ReviewSystem({
               <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                 <div className="flex items-center gap-2">
                   <MessageSquarePlus size={20} className="text-[#087F68]" />
-                  <h3 className="font-extrabold text-lg text-[#172D2A]">Write a Verified Healthcare Review</h3>
+                  <h3 className="font-extrabold text-lg text-[#172D2A]">{t("Write a Verified Healthcare Review", "যাচাইকৃত স্বাস্থ্যসেবা রিভিউ লিখুন")}</h3>
                 </div>
                 <button
                   onClick={() => setIsModalOpen(false)}
@@ -499,14 +514,14 @@ export default function ReviewSystem({
                 {/* Reviewer Role Toggle */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="font-bold text-gray-700 block">I am submitting as:</label>
+                    <label className="font-bold text-gray-700 block">{t("I am submitting as:", "আমি রিভিউ দিচ্ছি হিসেবে:")}</label>
                     {lockedCategory === "ambulance" ? (
                       <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
-                        Patients Only
+                        {t("Patients Only", "শুধুমাত্র রোগীদের জন্য")}
                       </span>
                     ) : currentRole === "Doctor" ? (
                       <span className="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">
-                        Doctor Portal Mode
+                        {t("Doctor Portal Mode", "ডাক্তার পোর্টাল মোড")}
                       </span>
                     ) : null}
                   </div>
@@ -524,8 +539,8 @@ export default function ReviewSystem({
                           : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
                       }`}
                     >
-                      <span className="text-xs">Patient / Caregiver</span>
-                      <span className="text-[10px] font-normal opacity-75">All healthcare providers</span>
+                      <span className="text-xs">{t("Patient / Caregiver", "রোগী / অভিভাবক")}</span>
+                      <span className="text-[10px] font-normal opacity-75">{t("All healthcare providers", "সকল স্বাস্থ্যসেবা প্রদানকারী")}</span>
                     </button>
 
                     <button
@@ -540,8 +555,8 @@ export default function ReviewSystem({
                           : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
                       }`}
                     >
-                      <span className="text-xs">Registered Doctor</span>
-                      <span className="text-[10px] font-normal opacity-75">Pharmacies & Suppliers only</span>
+                      <span className="text-xs">{t("Registered Doctor", "নিবন্ধিত চিকিৎসক")}</span>
+                      <span className="text-[10px] font-normal opacity-75">{t("Pharmacies & Suppliers only", "শুধুমাত্র ফার্মেসি ও সরবরাহকারী")}</span>
                     </button>
                   </div>
                 </div>
@@ -551,9 +566,13 @@ export default function ReviewSystem({
                   <div className="p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-900 text-xs flex items-start gap-2.5">
                     <ShieldCheck size={16} className="text-purple-600 shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold">Medical Council Protocol: </span>
+                      <span className="font-bold">{t("Medical Council Protocol:", "মেডিকেল কাউন্সিল প্রোটোকল:")} </span>
                       <span>
-                        Doctors evaluate <b>Pharmacies</b> and <b>Medicine Suppliers</b> on batch quality and cold-chain compliance. <b>Doctors cannot review ambulances or fellow doctors.</b>
+                        {isBn ? (
+                          <>চিকিৎসকরা ব্যাচের মান ও কোল্ড-চেইন সুরক্ষার ওপর ভিত্তি করে <b>ফার্মেসি</b> ও <b>ওষুধ সরবরাহকারীদের</b> মূল্যায়ন করেন। <b>চিকিৎসকরা অ্যাম্বুলেন্স বা অন্য চিকিৎসকের রিভিউ দিতে পারবেন না।</b></>
+                        ) : (
+                          <>Doctors evaluate <b>Pharmacies</b> and <b>Medicine Suppliers</b> on batch quality and cold-chain compliance. <b>Doctors cannot review ambulances or fellow doctors.</b></>
+                        )}
                       </span>
                     </div>
                   </div>
@@ -561,9 +580,13 @@ export default function ReviewSystem({
                   <div className="p-3 rounded-xl bg-[#DFF5EE] border border-[#087F68]/30 text-[#087F68] text-xs flex items-start gap-2.5">
                     <CheckCircle2 size={16} className="text-[#087F68] shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold">Patient Review Authority: </span>
+                      <span className="font-bold">{t("Patient Review Authority:", "রোগীর রিভিউ অধিকার:")} </span>
                       <span>
-                        Only patients can submit reviews for <b>Ambulance Services</b> and <b>Specialist Doctors</b>, alongside pharmacies and drug companies.
+                        {isBn ? (
+                          <>ফার্মেসি ও ওষুধ কোম্পানির পাশাপাশি শুধুমাত্র রোগীরা <b>অ্যাম্বুলেন্স সেবা</b>, <b>বিশেষজ্ঞ চিকিৎসক</b> ও <b>হাসপাতালের</b> জন্য রিভিউ দিতে পারেন।</>
+                        ) : (
+                          <>Only patients can submit reviews for <b>Ambulance Services</b> and <b>Specialist Doctors</b>, alongside pharmacies and drug companies.</>
+                        )}
                       </span>
                     </div>
                   </div>
@@ -572,10 +595,10 @@ export default function ReviewSystem({
                 {/* Target Entity Selector */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="font-bold text-gray-700 block">Select Provider / Company to Review:</label>
+                    <label className="font-bold text-gray-700 block">{t("Select Provider / Company to Review:", "রিভিউ দেওয়ার জন্য প্রতিষ্ঠান/ব্যক্তি নির্বাচন করুন:")}</label>
                     {authorRole === "Doctor" && (
                       <span className="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">
-                        Pharmacies & Suppliers Only
+                        {t("Pharmacies & Suppliers Only", "শুধুমাত্র ফার্মেসি ও সরবরাহকারী")}
                       </span>
                     )}
                   </div>
@@ -584,14 +607,14 @@ export default function ReviewSystem({
                     onChange={(e) => setTargetId(e.target.value)}
                     className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs font-semibold text-gray-800"
                   >
-                    <optgroup label="Pharmacies">
+                    <optgroup label={t("Pharmacies", "ফার্মেসি")}>
                       {REVIEWABLE_ENTITIES.filter((e) => e.category === "pharmacy").map((e) => (
                         <option key={e.id} value={e.id}>
                           {e.name} ({e.location})
                         </option>
                       ))}
                     </optgroup>
-                    <optgroup label="Medicine Companies & Suppliers">
+                    <optgroup label={t("Medicine Companies & Suppliers", "ওষুধ কোম্পানি ও সরবরাহকারী")}>
                       {REVIEWABLE_ENTITIES.filter((e) => e.category === "supplier").map((e) => (
                         <option key={e.id} value={e.id}>
                           {e.name}
@@ -601,21 +624,21 @@ export default function ReviewSystem({
                     {/* Ambulances and Doctors can ONLY be reviewed by Patients */}
                     {authorRole === "Patient" && (
                       <>
-                        <optgroup label="Ambulances">
+                        <optgroup label={t("Ambulances", "অ্যাম্বুলেন্স")}>
                           {REVIEWABLE_ENTITIES.filter((e) => e.category === "ambulance").map((e) => (
                             <option key={e.id} value={e.id}>
                               {e.name} ({e.subtitle})
                             </option>
                           ))}
                         </optgroup>
-                        <optgroup label="Doctors">
+                        <optgroup label={t("Doctors", "ডাক্তার")}>
                           {REVIEWABLE_ENTITIES.filter((e) => e.category === "doctor").map((e) => (
                             <option key={e.id} value={e.id}>
                               {e.name}
                             </option>
                           ))}
                         </optgroup>
-                        <optgroup label="Hospitals">
+                        <optgroup label={t("Hospitals", "হাসপাতাল")}>
                           {REVIEWABLE_ENTITIES.filter((e) => e.category === "hospital").map((e) => (
                             <option key={e.id} value={e.id}>
                               {e.name} ({e.location})
@@ -629,7 +652,7 @@ export default function ReviewSystem({
 
                 {/* Star Rating Selector */}
                 <div className="space-y-1.5">
-                  <label className="font-bold text-gray-700 block">Overall Star Rating:</label>
+                  <label className="font-bold text-gray-700 block">{t("Overall Star Rating:", "সার্বিক রেটিং:")}</label>
                   <div className="flex items-center gap-1.5">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -652,51 +675,51 @@ export default function ReviewSystem({
                     ))}
                     <span className="text-xs font-extrabold text-gray-700 ml-2">
                       {rating === 5
-                        ? "5.0 - Exceptional Quality"
+                        ? t("5.0 - Exceptional Quality", "৫.০ - অসাধারণ মান")
                         : rating === 4
-                        ? "4.0 - Highly Recommended"
+                        ? t("4.0 - Highly Recommended", "৪.০ - অত্যন্ত সুপারিশকৃত")
                         : rating === 3
-                        ? "3.0 - Average Service"
-                        : "Needs Improvement"}
+                        ? t("3.0 - Average Service", "৩.০ - মোটামুটি সেবা")
+                        : t("Needs Improvement", "উন্নতির প্রয়োজন")}
                     </span>
                   </div>
                 </div>
 
                 {/* Author Name */}
                 <div className="space-y-1.5">
-                  <label className="font-bold text-gray-700 block">Your Display Name:</label>
+                  <label className="font-bold text-gray-700 block">{t("Your Display Name:", "আপনার নাম:")}</label>
                   <input
                     type="text"
                     value={authorName}
                     onChange={(e) => setAuthorName(e.target.value)}
                     required
-                    placeholder="e.g. Dr. Ayesha Rahman or Mahin"
+                    placeholder={t("e.g. Dr. Ayesha Rahman or Mahin", "যেমন: Dr. Ayesha Rahman অথবা মাহিন")}
                     className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs text-gray-800"
                   />
                 </div>
 
                 {/* Review Headline */}
                 <div className="space-y-1.5">
-                  <label className="font-bold text-gray-700 block">Headline / Summary:</label>
+                  <label className="font-bold text-gray-700 block">{t("Headline / Summary:", "শিরোনাম / সারসংক্ষেপ:")}</label>
                   <input
                     type="text"
                     value={reviewTitle}
                     onChange={(e) => setReviewTitle(e.target.value)}
                     required
-                    placeholder="e.g. Oxygen flowmeter verified, accurate metered fare"
+                    placeholder={t("e.g. Oxygen flowmeter verified, accurate metered fare", "যেমন: অক্সিজেন ফ্লোমিটার যাচাইকৃত, সঠিক মিটার ভাড়া")}
                     className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs text-gray-800"
                   />
                 </div>
 
                 {/* Detailed Feedback */}
                 <div className="space-y-1.5">
-                  <label className="font-bold text-gray-700 block">Detailed Review & Experience:</label>
+                  <label className="font-bold text-gray-700 block">{t("Detailed Review & Experience:", "বিস্তারিত মতামত ও অভিজ্ঞতা:")}</label>
                   <textarea
                     rows={3}
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     required
-                    placeholder="Describe specific details: batch authenticity, driver speed, polite behavior, equipment cleanliness, fair billing..."
+                    placeholder={t("Describe specific details: batch authenticity, driver speed, polite behavior, equipment cleanliness, fair billing...", "বিস্তারিত লিখুন: ওষুধের মান, চালকের গতি, ব্যবহার, সরঞ্জামের পরিচ্ছন্নতা, ন্যায্য বিল...")}
                     className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs text-gray-800 leading-relaxed"
                   />
                 </div>
@@ -716,14 +739,14 @@ export default function ReviewSystem({
                     onClick={() => setIsModalOpen(false)}
                     className="px-4 py-2 rounded-xl border border-gray-200 text-gray-600 font-bold hover:bg-gray-50 cursor-pointer"
                   >
-                    Cancel
+                    {t("Cancel", "বাতিল")}
                   </button>
 
                   <button
                     type="submit"
                     className="px-5 py-2 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold transition cursor-pointer shadow-xs"
                   >
-                    Submit Verified Review
+                    {t("Submit Verified Review", "যাচাইকৃত রিভিউ জমা দিন")}
                   </button>
                 </div>
               </form>

@@ -163,10 +163,10 @@ export default function DoctorAppointments() {
                 <div className="flex items-center gap-2">
                   <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{apt.patientName}</h4>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600">
-                    {apt.age}y, {apt.gender}
+                    {apt.age}{t("y", " বছর")}, {t(apt.gender)}
                   </span>
                 </div>
-                <p className="text-[11px] text-gray-400 mt-0.5">{apt.type} • {apt.slot}</p>
+                <p className="text-[11px] text-gray-400 mt-0.5">{t(apt.type)} • {apt.slot}</p>
               </div>
 
               <div className="flex items-center gap-1.5">
@@ -197,7 +197,7 @@ export default function DoctorAppointments() {
             </div>
 
             <p className="text-xs text-gray-600 leading-relaxed font-medium">
-              <b>{t("Clinical Note:", "ক্লিনিক্যাল নোট:")}</b> {apt.notes}
+              <b>{t("Clinical Note:", "ক্লিনিক্যাল নোট:")}</b> {t(apt.notes)}
             </p>
 
             <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-xs">

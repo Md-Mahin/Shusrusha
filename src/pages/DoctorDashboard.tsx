@@ -368,15 +368,15 @@ export default function DoctorDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="p-3 rounded-xl bg-[#F5FAF8] border border-[#E7EFEB]">
             <span className="font-bold text-[#087F68] block">{t("Med Stock", "ওষুধের মজুত")}</span>
-            <span className="text-gray-600">94% · Emergency & OPD stocked</span>
+            <span className="text-gray-600">{t("94% · Emergency & OPD stocked", "৯৪% · জরুরি ও OPD মজুত পর্যাপ্ত")}</span>
           </div>
           <div className="p-3 rounded-xl bg-[#F5FAF8] border border-[#E7EFEB]">
             <span className="font-bold text-[#087F68] block">{t("Equipment", "চিকিৎসা সরঞ্জাম")}</span>
-            <span className="text-gray-600">ECG, AED, O₂ Manifold · Active</span>
+            <span className="text-gray-600">{t("ECG, AED, O₂ Manifold · Active", "ECG, AED, O₂ ম্যানিফোল্ড · সক্রিয়")}</span>
           </div>
           <div className="p-3 rounded-xl bg-[#F5FAF8] border border-[#E7EFEB]">
             <span className="font-bold text-[#087F68] block">{t("Maintenance", "রক্ষণাবেক্ষণ")}</span>
-            <span className="text-gray-600">Calibrated · Next check Dec 10</span>
+            <span className="text-gray-600">{t("Calibrated · Next check Dec 10", "ক্যালিব্রেটেড · পরবর্তী পরীক্ষা Dec 10")}</span>
           </div>
         </div>
       </section>

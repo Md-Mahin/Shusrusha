@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Calendar } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function DoctorAppointmentsAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FBFBFE] border border-[#DDDDF8] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function DoctorAppointmentsAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
             <Calendar size={14} className="text-indigo-600" />
-            <span>Consultation Queue & Emergency Triage</span>
+            <span>{t("Consultation Queue & Emergency Triage", "পরামর্শ সারি ও জরুরি ট্রায়াজ")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Out-Patient Bookings & Clinical Triage Matrix
+            {t("Out-Patient Bookings & Clinical Triage Matrix", "বহির্বিভাগ বুকিং ও ক্লিনিক্যাল ট্রায়াজ")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Real-time emergency priority classification (Red · Yellow · Green), verified appointment slots, and scheduled tele-medicine queues.
+            {t("Real-time emergency priority classification (Red · Yellow · Green), verified appointment slots, and scheduled tele-medicine queues.", "তাৎক্ষণিক জরুরি অগ্রাধিকার বিন্যাস (লাল · হলুদ · সবুজ), যাচাইকৃত অ্যাপয়েন্টমেন্ট স্লট ও টেলি-মেডিসিন তালিকা।")}
           </p>
         </div>
 

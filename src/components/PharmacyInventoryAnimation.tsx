@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Package } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function PharmacyInventoryAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#F2FAF7] border border-[#CFEBE1] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function PharmacyInventoryAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
             <Package size={14} className="text-[#087F68]" />
-            <span>Smart Dispensary Inventory Control</span>
+            <span>{t("Smart Dispensary Inventory Control", "স্মার্ট ডিসপেনসারি ইনভেন্টরি নিয়ন্ত্রণ")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Medicine Catalog & Batch Barcode Scanner
+            {t("Medicine Catalog & Batch Barcode Scanner", "ওষুধের তালিকা ও ব্যাচ বারকোড স্ক্যানার")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Live stock audits, automated low-stock warnings, manufacturer expiry tracking, and real-time point-of-sale inventory adjustments.
+            {t("Live stock audits, automated low-stock warnings, manufacturer expiry tracking, and real-time point-of-sale inventory adjustments.", "লাইভ মজুত অডিট, কম মজুতে স্বয়ংক্রিয় সতর্কতা, মেয়াদ পর্যবেক্ষণ ও তাৎক্ষণিক ইনভেন্টরি হালনাগাদ।")}
           </p>
         </div>
 

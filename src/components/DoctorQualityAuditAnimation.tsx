@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function DoctorQualityAuditAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FFFDF5] border border-[#FDE68A] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function DoctorQualityAuditAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
             <Star size={14} className="text-amber-500 fill-amber-500" />
-            <span>Clinical Pharmacy Audits & Quality Feedback</span>
+            <span>{t("Clinical Pharmacy Audits & Quality Feedback", "ক্লিনিক্যাল ফার্মেসি অডিট ও মান যাচাই")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Doctor Quality Audit & Patient Feedback Center
+            {t("Doctor Quality Audit & Patient Feedback Center", "ডাক্তার কোয়ালিটি অডিট ও রোগীর মতামত কেন্দ্র")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Submit verified clinical reviews on pharmacy cold-chain storage and pharmaceutical batches, while reviewing direct patient consultation feedback.
+            {t("Submit verified clinical reviews on pharmacy cold-chain storage and pharmaceutical batches, while reviewing direct patient consultation feedback.", "ফার্মেসির কোল্ড-চেইন ও ওষুধের ব্যাচ মানের ওপর যাচাইকৃত রিভিউ দিন এবং রোগীদের পরামর্শ মতামত দেখুন।")}
           </p>
         </div>
 

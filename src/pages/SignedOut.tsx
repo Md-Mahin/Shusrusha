@@ -8,7 +8,7 @@ export default function SignedOut() {
   return (
     <main className="min-h-screen bg-[#F5FAF8] flex items-center justify-center p-5">
       <section className="w-full max-w-lg bg-white border border-[#E7EFEB] rounded-3xl p-8 text-center shadow-sm">
-        <Link to="/" className="inline-block hover:opacity-90 transition cursor-pointer" title="Go to initial page">
+        <Link to="/" className="inline-block hover:opacity-90 transition cursor-pointer" title={t("Go to initial page", "শুরুর পেজে যান")}>
           <img src={logo} alt="Shusrusha logo" className="mx-auto h-11 w-11 rounded-xl object-contain" />
         </Link>
         <h1 className="mt-5 text-2xl font-bold text-[#172D2A]">{t("You’re signed out")}</h1>

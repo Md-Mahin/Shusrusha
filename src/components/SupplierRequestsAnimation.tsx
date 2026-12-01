@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { ClipboardList } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function SupplierRequestsAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#F2FAF7] border border-[#CFEBE1] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function SupplierRequestsAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
             <ClipboardList size={14} className="text-[#087F68]" />
-            <span>B2B Procurement Queue & Order Dispatch</span>
+            <span>{t("B2B Procurement Queue & Order Dispatch", "বিটুবি ক্রয়াদেশ সারি ও অর্ডার প্রেরণ")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Pharmacy Restock Inbound & Wholesale Dispatch
+            {t("Pharmacy Restock Inbound & Wholesale Dispatch", "ফার্মেসি রিস্টক অনুরোধ ও পাইকারি প্রেরণ")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Review wholesale restock requisitions from retail model pharmacies, verify depot carton allocation, and trigger batch shipping logistics.
+            {t("Review wholesale restock requisitions from retail model pharmacies, verify depot carton allocation, and trigger batch shipping logistics.", "মডেল ফার্মেসিগুলোর রিস্টক অনুরোধ পর্যালোচনা, ডিপো কার্টন বরাদ্দ যাচাই ও ব্যাচ প্রেরণ পরিচালনা।")}
           </p>
         </div>
 

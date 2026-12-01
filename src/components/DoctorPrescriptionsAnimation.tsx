@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { FileText } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function DoctorPrescriptionsAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#F0FAF7] border border-[#C6EFE0] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function DoctorPrescriptionsAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
             <FileText size={14} className="text-[#087F68]" />
-            <span>Digital Prescription Suite & Drug Safety</span>
+            <span>{t("Digital Prescription Suite & Drug Safety", "ডিজিটাল প্রেসক্রিপশন ও ওষুধ নিরাপত্তা")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            E-Prescription & Pharmacy Dispatch Generator
+            {t("E-Prescription & Pharmacy Dispatch Generator", "ই-প্রেসক্রিপশন ও ফার্মেসি ডিসপ্যাচ জেনারেটর")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Tamper-proof digital signatures, automated contraindication checks, standard dosage calculators, and instant dispensary order routing.
+            {t("Tamper-proof digital signatures, automated contraindication checks, standard dosage calculators, and instant dispensary order routing.", "নিরাপদ ডিজিটাল স্বাক্ষর, স্বয়ংক্রিয় ওষুধের প্রতিক্রিয়া যাচাই, ডোজ হিসাব ও সরাসরি ডিসপেনসারিতে অর্ডার প্রেরণ।")}
           </p>
         </div>
 

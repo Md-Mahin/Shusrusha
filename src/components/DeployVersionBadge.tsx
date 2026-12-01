@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { GitBranch, GitCommit, Clock, Check, Copy, ExternalLink, X, Info } from "lucide-react";
 import { BUILD_INFO } from "../utils/version";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function DeployVersionBadge() {
+  const { t, isBn } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -21,7 +23,7 @@ export default function DeployVersionBadge() {
         <button
           onClick={() => setIsOpen(true)}
           className="flex items-center gap-1.5 hover:text-[#087F68] transition font-mono group text-left cursor-pointer"
-          title="Click to inspect deployed build information"
+          title={t("Click to inspect deployed build information", "বিল্ড তথ্য দেখতে ক্লিক করুন")}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform"></span>
           <span>v{BUILD_INFO.version}</span>
@@ -48,10 +50,10 @@ export default function DeployVersionBadge() {
                 </div>
                 <div>
                   <h3 className="font-bold text-gray-900 text-sm">
-                    Deployment Information
+                    {t("Deployment Information", "ডিপ্লয়মেন্ট তথ্য")}
                   </h3>
                   <p className="text-[11px] text-gray-500">
-                    Active build version and environment telemetry
+                    {t("Active build version and environment telemetry", "সক্রিয় বিল্ড সংস্করণ ও পরিবেশ তথ্য")}
                   </p>
                 </div>
               </div>
@@ -66,7 +68,7 @@ export default function DeployVersionBadge() {
 
             <div className="space-y-3 mt-4 text-xs">
               <div className="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-100">
-                <span className="text-gray-500">Release Version:</span>
+                <span className="text-gray-500">{t("Release Version:", "রিলিজ সংস্করণ:")}</span>
                 <span className="font-mono font-bold text-[#087F68] text-sm">
                   v{BUILD_INFO.version}
                 </span>
@@ -87,7 +89,7 @@ export default function DeployVersionBadge() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#087F68] hover:text-[#066553]"
-                      title="View on GitHub"
+                      title={t("View on GitHub", "GitHub-এ দেখুন")}
                     >
                       <ExternalLink size={12} />
                     </a>
@@ -98,7 +100,7 @@ export default function DeployVersionBadge() {
               <div className="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-100">
                 <span className="text-gray-500 flex items-center gap-1.5">
                   <GitBranch size={14} className="text-gray-400" />
-                  Branch:
+                  {t("Branch:", "ব্রাঞ্চ:")}
                 </span>
                 <span className="font-mono font-medium text-gray-800">
                   {BUILD_INFO.branch}
@@ -108,7 +110,7 @@ export default function DeployVersionBadge() {
               <div className="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-100">
                 <span className="text-gray-500 flex items-center gap-1.5">
                   <Clock size={14} className="text-gray-400" />
-                  Built At:
+                  {t("Built At:", "তৈরির সময়:")}
                 </span>
                 <span className="font-medium text-gray-800 text-right">
                   {BUILD_INFO.deployedAtFormatted}
@@ -116,16 +118,20 @@ export default function DeployVersionBadge() {
               </div>
 
               <div className="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-100">
-                <span className="text-gray-500">Deployment Target:</span>
+                <span className="text-gray-500">{t("Deployment Target:", "ডিপ্লয়মেন্ট টার্গেট:")}</span>
                 <span className="font-semibold text-gray-800 capitalize">
                   {BUILD_INFO.environment} (Vercel)
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-[#F5FAF8] border border-[#D5EADB] text-[11px] text-gray-600 space-y-1">
-                <p className="font-semibold text-[#087F68]">DevTools Inspection Tip:</p>
+                <p className="font-semibold text-[#087F68]">{t("DevTools Inspection Tip:", "DevTools পরিদর্শন পরামর্শ:")}</p>
                 <p>
-                  Press <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded font-mono text-[10px]">F12</kbd> &rarr; Console, then type <code className="text-[#087F68] font-bold">window.__SHUSRUSHA_BUILD__</code> to inspect the raw deployment payload.
+                  {isBn ? (
+                    <>মূল তথ্য দেখতে <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded font-mono text-[10px]">F12</kbd> &rarr; Console-এ গিয়ে <code className="text-[#087F68] font-bold">window.__SHUSRUSHA_BUILD__</code> লিখুন।</>
+                  ) : (
+                    <>Press <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded font-mono text-[10px]">F12</kbd> &rarr; Console, then type <code className="text-[#087F68] font-bold">window.__SHUSRUSHA_BUILD__</code> to inspect the raw deployment payload.</>
+                  )}
                 </p>
               </div>
             </div>
@@ -136,14 +142,14 @@ export default function DeployVersionBadge() {
                 className="flex-1 py-2.5 px-4 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 {copied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-                <span>{copied ? "Copied Build Info!" : "Copy Payload"}</span>
+                <span>{copied ? t("Copied Build Info!", "কপি হয়েছে!") : t("Copy Payload", "তথ্য কপি করুন")}</span>
               </button>
 
               <button
                 onClick={() => setIsOpen(false)}
                 className="flex-1 py-2.5 px-4 rounded-xl bg-[#087F68] hover:bg-[#066553] text-white text-xs font-semibold transition cursor-pointer"
               >
-                Close
+                {t("Close", "বন্ধ করুন")}
               </button>
             </div>
           </div>

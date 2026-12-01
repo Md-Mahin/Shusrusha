@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { ShieldCheck } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function SupplierBatchTrackerAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#F0F7FF] border border-[#BAE6FD] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function SupplierBatchTrackerAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
             <ShieldCheck size={14} className="text-blue-600" />
-            <span>DGDA Drug Quality & Shelf-Life Compliance</span>
+            <span>{t("DGDA Drug Quality & Shelf-Life Compliance", "DGDA ওষুধের মান ও মেয়াদ তদারকি")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Batch QR Barcodes & Expiration Countdown Tracker
+            {t("Batch QR Barcodes & Expiration Countdown Tracker", "ব্যাচ QR বারকোড ও মেয়াদ গণনা ট্র্যাকার")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Verify factory production lots, track days remaining to shelf expiration, prevent dead stock, and maintain regulatory DGDA compliance.
+            {t("Verify factory production lots, track days remaining to shelf expiration, prevent dead stock, and maintain regulatory DGDA compliance.", "কারখানার উৎপাদন ব্যাচ যাচাই, মেয়াদোত্তীর্ণের বাকি দিন পর্যবেক্ষণ ও DGDA নীতিমালা অনুসরণ।")}
           </p>
         </div>
 

@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { BrainCircuit } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function SupplierDemandAIAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FAF5FF] border border-[#E9D5FF] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function SupplierDemandAIAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">
             <BrainCircuit size={14} className="text-purple-600" />
-            <span>Epidemiological Predictive Engine</span>
+            <span>{t("Epidemiological Predictive Engine", "রোগতাত্ত্বিক পূর্বাভাস ইঞ্জিন")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Gemini AI Demand Forecast & Outbreak Modeling
+            {t("Gemini AI Demand Forecast & Outbreak Modeling", "Gemini AI চাহিদা পূর্বাভাস ও প্রাদুর্ভাব মডেলিং")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Machine learning projection of dengue IV fluid surges, winter asthma bronchodilator spikes, and automated wholesale stockout prevention.
+            {t("Machine learning projection of dengue IV fluid surges, winter asthma bronchodilator spikes, and automated wholesale stockout prevention.", "ডেঙ্গু IV স্যালাইন ও শীতকালীন হাঁপানির ওষুধের চাহিদা পূর্বাভাস এবং স্বয়ংক্রিয় স্টক-আউট প্রতিরোধ।")}
           </p>
         </div>
 

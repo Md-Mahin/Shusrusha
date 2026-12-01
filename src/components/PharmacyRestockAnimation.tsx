@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Truck } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function PharmacyRestockAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#FFFDF5] border border-[#FDE68A] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function PharmacyRestockAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
             <Truck size={14} className="text-amber-600" />
-            <span>B2B Wholesale Supply Chain Logistics</span>
+            <span>{t("B2B Wholesale Supply Chain Logistics", "বিটুবি পাইকারি সরবরাহ চেইন")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Restock Orders & Manufacturer Replenishment
+            {t("Restock Orders & Manufacturer Replenishment", "রিস্টক অর্ডার ও কোম্পানি সরবরাহ")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Procure authentic medicine batches directly from licensed distributors, track transit dispatch ETAs, and automate wholesale reordering.
+            {t("Procure authentic medicine batches directly from licensed distributors, track transit dispatch ETAs, and automate wholesale reordering.", "অনুমোদিত ডিস্ট্রিবিউটর থেকে সরাসরি আসল ওষুধ সংগ্রহ, পরিবহনের সময় ট্র্যাকিং ও স্বয়ংক্রিয় রিঅর্ডার।")}
           </p>
         </div>
 

@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Navigation } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function AmbulanceTripsAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#EFF6FF] border border-[#BFDBFE] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function AmbulanceTripsAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
             <Navigation size={14} className="text-blue-600" />
-            <span>GPS Emergency Telemetry & Navigation</span>
+            <span>{t("GPS Emergency Telemetry & Navigation", "GPS জরুরি টেলিমেট্রি ও নেভিগেশন")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Live Dispatches & Green-Wave Transit Corridors
+            {t("Live Dispatches & Green-Wave Transit Corridors", "লাইভ ডিসপ্যাচ ও দ্রুতগামী ট্রানজিট করিডোর")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Real-time turn-by-turn routing, live corridor traffic clearance, hospital handoff status, and government gazetted metered fare records.
+            {t("Real-time turn-by-turn routing, live corridor traffic clearance, hospital handoff status, and government gazetted metered fare records.", "রিয়েল-টাইম রুট নির্দেশনা, করিডোরের যানজট পরিস্থিতি, হাসপাতালে হস্তান্তর এবং সরকারি নির্ধারিত ভাড়ার হিসাব।")}
           </p>
         </div>
 

@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { Package } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function SupplierWarehouseInventoryAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#F4F9F7] border border-[#CFEBE1] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function SupplierWarehouseInventoryAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
             <Package size={14} className="text-[#087F68]" />
-            <span>Central Wholesale Pharmaceutical Depot</span>
+            <span>{t("Central Wholesale Pharmaceutical Depot", "কেন্দ্রীয় পাইকারি ওষুধ ডিপো")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            High-Bay Pallet Racks & Wholesale Carton Storage
+            {t("High-Bay Pallet Racks & Wholesale Carton Storage", "হাই-বে প্যালেট র‍্যাক ও পাইকারি কার্টন সংরক্ষণ")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Manage bulk medication stocks, minimum order quantities (MOQ), manufacturer lot barcodes, and DGDA certified buffer reserves.
+            {t("Manage bulk medication stocks, minimum order quantities (MOQ), manufacturer lot barcodes, and DGDA certified buffer reserves.", "বৃহৎ ওষুধের মজুত, সর্বনিম্ন অর্ডার পরিমাণ (MOQ), লট বারকোড এবং DGDA অনুমোদিত বাফার স্টক পরিচালনা।")}
           </p>
         </div>
 

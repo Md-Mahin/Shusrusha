@@ -290,7 +290,7 @@ export default function BloodBank() {
                     <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{donor.name}</h4>
                     <p className="text-[11px] text-gray-400 flex items-center gap-1 mt-0.5">
                       <MapPin size={11} className="text-rose-500 shrink-0" />
-                      <span>{donor.location} ({donor.distance})</span>
+                      <span>{donor.location} ({t(donor.distance)})</span>
                     </p>
                   </div>
 
@@ -310,7 +310,7 @@ export default function BloodBank() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-400">{t("Last Donated:", "সর্বশেষ দান:")}</span>
-                    <span className="font-bold text-emerald-600">{donor.lastDonated} ({t("Eligible", "যোগ্য")})</span>
+                    <span className="font-bold text-emerald-600">{t(donor.lastDonated)} ({t("Eligible", "যোগ্য")})</span>
                   </div>
                 </div>
               </div>
@@ -351,7 +351,7 @@ export default function BloodBank() {
               <div className="space-y-1.5">
                 <h5 className="font-extrabold text-sm text-[#172D2A] leading-tight">{bb.name}</h5>
                 <p className="text-[11px] text-gray-500">{bb.location}</p>
-                <p className="text-[11px] text-[#087F68] font-bold">✓ {bb.services}</p>
+                <p className="text-[11px] text-[#087F68] font-bold">✓ {t(bb.services)}</p>
               </div>
 
               <div className="pt-2 border-t border-gray-200 space-y-2">

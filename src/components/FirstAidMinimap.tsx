@@ -17,6 +17,7 @@ import {
   Lock,
   Unlock
 } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export interface FirstAidHotspot {
   id: string;
@@ -285,6 +286,7 @@ export const FIRST_AID_HOTSPOTS: FirstAidHotspot[] = [
 ];
 
 export default function FirstAidMinimap() {
+  const { t, isBn } = useLanguage();
   const [lockedHotspotId, setLockedHotspotId] = useState<string | null>(null);
   const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null);
   const [activeHotspotId, setActiveHotspotId] = useState<string>("cpr-compressions");
@@ -327,25 +329,25 @@ export default function FirstAidMinimap() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
             <Crosshair size={14} className="animate-spin" style={{ animationDuration: "12s" }} />
-            <span>Interactive Isometric Minimap</span>
+            <span>{t("Interactive Isometric Minimap", "ইন্টারেক্টিভ মিনিম্যাপ")}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#087F68] animate-ping" />
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#172D2A] tracking-tight flex items-center gap-2">
-            First Aid Emergency Response Minimap
+            {t("First Aid Emergency Response Minimap", "প্রাথমিক চিকিৎসা ও জরুরি মিনিম্যাপ")}
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">
-            Hover to preview or click any pin to lock into illustrated step-by-step first aid protocols and critical precautions.
+            {t("Hover to preview or click any pin to lock into illustrated step-by-step first aid protocols and critical precautions.", "প্রিভিউ দেখতে হোভার করুন অথবা ধাপে ধাপে প্রাথমিক চিকিৎসা নির্দেশনা দেখতে যেকোনো পিনে ক্লিক করে লক করুন।")}
           </p>
         </div>
 
         {/* Filter Badges */}
         <div className="flex items-center flex-wrap gap-1.5 text-xs font-bold">
           {[
-            { id: "all", label: "All Scenarios (13)", icon: Layers },
-            { id: "cpr", label: "Airway & CPR", icon: HeartPulse, color: "text-rose-600" },
-            { id: "bandaging", label: "Wounds & Splints", icon: Stethoscope, color: "text-emerald-600" },
-            { id: "transport", label: "Patient Transport", icon: Activity, color: "text-blue-600" },
-            { id: "supplies", label: "Trauma Supplies", icon: PackageCheck, color: "text-amber-600" }
+            { id: "all", label: t("All Scenarios (13)", "সকল দৃশ্যপট (১৩)"), icon: Layers },
+            { id: "cpr", label: t("Airway & CPR", "শ্বাসনালী ও CPR"), icon: HeartPulse, color: "text-rose-600" },
+            { id: "bandaging", label: t("Wounds & Splints", "ক্ষত ও ব্যান্ডেজ"), icon: Stethoscope, color: "text-emerald-600" },
+            { id: "transport", label: t("Patient Transport", "রোগী স্থানান্তর"), icon: Activity, color: "text-blue-600" },
+            { id: "supplies", label: t("Trauma Supplies", "জরুরি সরঞ্জাম"), icon: PackageCheck, color: "text-amber-600" }
           ].map((tab) => {
             const Icon = tab.icon;
             const isSelected = filterCategory === tab.id;
@@ -379,9 +381,9 @@ export default function FirstAidMinimap() {
           <div className="bg-gray-50/95 border-b border-gray-200 px-4 py-2.5 flex items-center justify-between text-xs relative z-20">
             <div className="flex items-center gap-2 font-semibold text-gray-700">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Interactive Guide</span>
+              <span>{t("Interactive Guide", "ইন্টারেক্টিভ গাইড")}</span>
               <span className="text-gray-300">|</span>
-              <span className="text-[#087F68] font-bold">13 Scenarios</span>
+              <span className="text-[#087F68] font-bold">{t("13 Scenarios", "১৩টি ধাপ")}</span>
             </div>
             <div>
               {lockedHotspotId ? (
@@ -389,15 +391,15 @@ export default function FirstAidMinimap() {
                   type="button"
                   onClick={() => setLockedHotspotId(null)}
                   className="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
-                  title="Click to unlock guide"
+                  title={t("Click to unlock guide", "আনলক করতে ক্লিক করুন")}
                 >
                   <Lock size={12} className="text-amber-700" />
-                  <span>Locked: #{activeSpot.num} (Click to unlock)</span>
+                  <span>{isBn ? `লক করা: #${activeSpot.num} (আনলক করতে ক্লিক)` : `Locked: #${activeSpot.num} (Click to unlock)`}</span>
                 </button>
               ) : (
                 <span className="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-600 text-[11px] font-semibold flex items-center gap-1.5 shadow-2xs">
                   <Eye size={12} className="text-gray-400" />
-                  <span>Hover to preview • Click pin to lock</span>
+                  <span>{t("Hover to preview • Click pin to lock", "প্রিভিউ দেখতে হোভার • লক করতে ক্লিক করুন")}</span>
                 </span>
               )}
             </div>
@@ -519,24 +521,24 @@ export default function FirstAidMinimap() {
                   className="flex items-center gap-1.5 text-amber-700 hover:text-amber-800 font-bold transition cursor-pointer"
                 >
                   <Lock size={13} className="text-amber-600" />
-                  <span>Click pin #{activeSpot.num} or here to unlock</span>
+                  <span>{isBn ? `পিন #${activeSpot.num} বা এখানে ক্লিক করে আনলক করুন` : `Click pin #${activeSpot.num} or here to unlock`}</span>
                 </button>
               ) : (
                 <div className="flex items-center gap-1.5 text-gray-600 font-medium">
                   <Sparkles size={14} className="text-[#087F68]" />
-                  <span>Click any pin to lock inspection</span>
+                  <span>{t("Click any pin to lock inspection", "নির্দেশনা লক করতে পিনে ক্লিক করুন")}</span>
                 </div>
               )}
             </div>
             <div className="flex items-center gap-3 text-[11px] font-semibold">
               <span className="flex items-center gap-1 text-rose-600">
-                <span className="w-2 h-2 rounded-full bg-rose-500" /> Airway/CPR
+                <span className="w-2 h-2 rounded-full bg-rose-500" /> {t("Airway/CPR", "শ্বাসনালী/CPR")}
               </span>
               <span className="flex items-center gap-1 text-emerald-600">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" /> Wounds
+                <span className="w-2 h-2 rounded-full bg-emerald-500" /> {t("Wounds", "ক্ষত")}
               </span>
               <span className="flex items-center gap-1 text-blue-600">
-                <span className="w-2 h-2 rounded-full bg-blue-500" /> Transport
+                <span className="w-2 h-2 rounded-full bg-blue-500" /> {t("Transport", "স্থানান্তর")}
               </span>
             </div>
           </div>
@@ -580,18 +582,18 @@ export default function FirstAidMinimap() {
                         ? "bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900"
                         : "bg-white hover:bg-emerald-50 border border-gray-200 text-gray-600 hover:text-[#087F68]"
                     }`}
-                    title={isLocked ? "Click to unlock" : "Click to lock this scenario"}
+                    title={isLocked ? t("Click to unlock", "আনলক করুন") : t("Click to lock this scenario", "এই ধাপ লক করুন")}
                   >
                     {isLocked ? (
                       <>
                         <Lock size={12} className="text-amber-700" />
-                        <span>Locked</span>
+                        <span>{t("Locked", "লক করা")}</span>
                         <Unlock size={11} className="text-amber-600 opacity-60 ml-0.5" />
                       </>
                     ) : (
                       <>
                         <Unlock size={12} className="text-gray-400" />
-                        <span>Lock</span>
+                        <span>{t("Lock", "লক")}</span>
                       </>
                     )}
                   </button>
@@ -616,7 +618,7 @@ export default function FirstAidMinimap() {
               <div className="space-y-2 pt-1">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
                   <CheckCircle2 size={13} className="text-[#087F68]" />
-                  <span>Immediate Action Sequence</span>
+                  <span>{t("Immediate Action Sequence", "তাৎক্ষণিক করণীয় ধাপ")}</span>
                 </h4>
 
                 <div className="space-y-2">
@@ -638,7 +640,7 @@ export default function FirstAidMinimap() {
               <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 text-amber-900 text-xs flex items-start gap-2.5">
                 <AlertTriangle size={16} className="text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold">Crucial Safety Rule: </span>
+                  <span className="font-bold">{t("Crucial Safety Rule:", "গুরুত্বপূর্ণ সতর্কতা:")} </span>
                   <span className="text-amber-800">{activeSpot.proTip}</span>
                 </div>
               </div>
@@ -655,12 +657,12 @@ export default function FirstAidMinimap() {
                   className="text-amber-700 font-bold hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Unlock size={12} />
-                  <span>Click to unlock view</span>
+                  <span>{t("Click to unlock view", "আনলক করতে ক্লিক করুন")}</span>
                 </button>
               ) : (
                 <span className="flex items-center gap-1 text-gray-400">
                   <Info size={12} />
-                  <span>Click pin to lock view</span>
+                  <span>{t("Click pin to lock view", "লক করতে পিনে ক্লিক করুন")}</span>
                 </span>
               )}
             </div>
@@ -669,7 +671,7 @@ export default function FirstAidMinimap() {
               href={activeSpot.targetAnchor || "#first-aid-section"}
               className="px-4 py-2 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs transition shadow-xs flex items-center gap-1.5"
             >
-              <span>Explore Detailed Guide</span>
+              <span>{t("Explore Detailed Guide", "বিস্তারিত গাইড দেখুন")}</span>
               <ArrowDownCircle size={14} />
             </a>
           </div>

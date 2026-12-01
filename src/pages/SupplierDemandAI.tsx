@@ -193,10 +193,10 @@ export default function SupplierDemandAI() {
                       : "bg-blue-50 text-blue-700 border border-blue-200"
                   }`}
                 >
-                  {insight.severity}
+                  {t(insight.severity)}
                 </span>
                 <h3 className="font-bold text-base text-[#172D2A] mt-2">
-                  {insight.condition}
+                  {t(insight.condition)}
                 </h3>
               </div>
 
@@ -246,7 +246,7 @@ export default function SupplierDemandAI() {
                 <span>{t("AI Restocking Recommendation", "AI রিস্টকিং পরামর্শ")}</span>
               </p>
               <p className="text-gray-600 mt-1 leading-relaxed">
-                {insight.recommendation}
+                {t(insight.recommendation)}
               </p>
             </div>
           </div>
@@ -272,7 +272,7 @@ export default function SupplierDemandAI() {
                   {cluster.zone}
                 </span>
                 <span className="font-semibold text-gray-600">
-                  {cluster.label} ({cluster.pressure}%)
+                  {t(cluster.label)} ({cluster.pressure}%)
                 </span>
               </div>
 

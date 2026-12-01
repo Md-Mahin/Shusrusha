@@ -419,7 +419,7 @@ export default function EmergencyMap({
 
   const handleFindMyLocation = () => {
     if (!navigator.geolocation) {
-      setGpsError("Geolocation is not supported by your browser.");
+      setGpsError(t("Geolocation is not supported by your browser.", "আপনার ব্রাউজার জিওলোকেশন সমর্থন করে না।"));
       return;
     }
 
@@ -440,10 +440,10 @@ export default function EmergencyMap({
             <div style="font-family: Inter, sans-serif; padding: 4px;">
               <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
                 <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #10B981;"></span>
-                <strong style="color: #172D2A; font-size: 13px;">Your Real-Time GPS Location</strong>
+                <strong style="color: #172D2A; font-size: 13px;">${t("Your Real-Time GPS Location", "আপনার রিয়েল-টাইম GPS অবস্থান")}</strong>
               </div>
               <p style="color: #64748B; font-size: 11px; margin: 0;">Lat: ${coords[0].toFixed(5)}, Lng: ${coords[1].toFixed(5)}</p>
-              <p style="color: #087F68; font-size: 11px; font-weight: 600; margin-top: 4px;">Verified Device Location Locked</p>
+              <p style="color: #087F68; font-size: 11px; font-weight: 600; margin-top: 4px;">${t("Verified Device Location Locked", "যাচাইকৃত ডিভাইস অবস্থান লক করা হয়েছে")}</p>
             </div>
           `).openPopup();
         }
@@ -457,13 +457,13 @@ export default function EmergencyMap({
       },
       (err) => {
         setIsLocating(false);
-        let msg = "Could not retrieve your current location.";
+        let msg = t("Could not retrieve your current location.", "আপনার বর্তমান অবস্থান পাওয়া যায়নি।");
         if (err.code === err.PERMISSION_DENIED) {
-          msg = "Location permission denied. Please allow location access in your browser.";
+          msg = t("Location permission denied. Please allow location access in your browser.", "অবস্থানের অনুমতি বাতিল হয়েছে। অনুগ্রহ করে ব্রাউজারে অনুমতি দিন।");
         } else if (err.code === err.TIMEOUT) {
-          msg = "Location request timed out. Please try again.";
+          msg = t("Location request timed out. Please try again.", "অবস্থান নির্ণয়ের সময় শেষ হয়েছে। আবার চেষ্টা করুন।");
         } else if (err.code === err.POSITION_UNAVAILABLE) {
-          msg = "GPS location is currently unavailable.";
+          msg = t("GPS location is currently unavailable.", "GPS অবস্থান বর্তমানে পাওয়া যাচ্ছে না।");
         }
         setGpsError(msg);
         setTimeout(() => setGpsError(null), 6000);
@@ -510,7 +510,7 @@ export default function EmergencyMap({
             </svg>
           </div>
           <div style="position: absolute; bottom: -18px; background: #087F68; color: white; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 9999px; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
-            You (SOS Point)
+            ${t("You (SOS Point)", "আপনি (SOS পয়েন্ট)")}
           </div>
         </div>
       `,
@@ -524,10 +524,10 @@ export default function EmergencyMap({
       <div style="font-family: Inter, sans-serif; padding: 2px;">
         <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
           <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #087F68;"></span>
-          <strong style="color: #172D2A; font-size: 13px;">Your Incident Location</strong>
+          <strong style="color: #172D2A; font-size: 13px;">${t("Your Incident Location", "আপনার বর্তমান অবস্থান")}</strong>
         </div>
-        <p style="color: #64748B; font-size: 11px; margin: 0;">Shahbagh Intersection, Central Dhaka</p>
-        <p style="color: #087F68; font-size: 11px; font-weight: 600; margin-top: 4px;">GPS Signal Locked · High Priority</p>
+        <p style="color: #64748B; font-size: 11px; margin: 0;">${t("Shahbagh Intersection, Central Dhaka", "শাহবাগ মোড়, মধ্য ঢাকা")}</p>
+        <p style="color: #087F68; font-size: 11px; font-weight: 600; margin-top: 4px;">${t("GPS Signal Locked · High Priority", "GPS সিগন্যাল যুক্ত · উচ্চ অগ্রাধিকার")}</p>
       </div>
     `);
 
@@ -574,7 +574,7 @@ export default function EmergencyMap({
               </svg>
             </div>
             <div style="margin-top: -6px; background: ${badgeColor}; color: white; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 9999px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); white-space: nowrap;">
-              ${hospital.icu + hospital.ccu} BEDS
+              ${hospital.icu + hospital.ccu} ${t("BEDS", "শয্যা")}
             </div>
           </div>
         `,
@@ -590,29 +590,29 @@ export default function EmergencyMap({
             ${hospital.name}
           </div>
           <div style="font-size: 11px; color: #64748B; margin-bottom: 8px;">
-            ${hospital.address} · <b>${hospital.distance}</b> (ETA: ${hospital.eta})
+            ${hospital.address} · <b>${hospital.distance}</b> (${t("ETA:", "সময়:")} ${hospital.eta})
           </div>
 
           <div style="display: flex; gap: 6px; margin-bottom: 10px;">
             <span style="font-size: 10px; background: #EFF6FF; color: #1D4ED8; font-weight: 600; padding: 3px 6px; border-radius: 6px;">
-              ICU: ${hospital.icu} beds
+              ICU: ${hospital.icu} ${t("beds", "শয্যা")}
             </span>
             <span style="font-size: 10px; background: #FAF5FF; color: #7E22CE; font-weight: 600; padding: 3px 6px; border-radius: 6px;">
-              CCU: ${hospital.ccu} beds
+              CCU: ${hospital.ccu} ${t("beds", "শয্যা")}
             </span>
             <span style="font-size: 10px; background: ${isAvailable ? '#ECFDF5' : '#FFF1F2'}; color: ${isAvailable ? '#047857' : '#BE123C'}; font-weight: 600; padding: 3px 6px; border-radius: 6px;">
-              ${hospital.status}
+              ${isAvailable ? t("Available", "উপলব্ধ") : t("Limited", "সীমিত")}
             </span>
           </div>
 
           <div style="display: flex; gap: 6px;">
             <a href="tel:${hospital.phone.replace(/[^0-9+]/g, '')}"
                style="flex: 1; text-align: center; text-decoration: none; font-size: 11px; font-weight: 600; background: #F1F5F9; color: #334155; padding: 6px 8px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;">
-              📞 Call ${hospital.phone}
+              📞 ${t("Call", "কল")} ${hospital.phone}
             </a>
             <a href="${hospital.googleMapsUrl}" target="_blank" rel="noopener noreferrer"
                style="flex: 1; text-align: center; text-decoration: none; font-size: 11px; font-weight: 600; background: #087F68; color: white; padding: 6px 8px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;">
-              🗺️ Directions
+              🗺️ ${t("Directions", "দিকনির্দেশনা")}
             </a>
           </div>
         </div>
@@ -660,24 +660,24 @@ export default function EmergencyMap({
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
             <strong style="color: #172D2A; font-size: 13px;">${amb.fullName}</strong>
             <span style="font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 9999px; background: ${isAvail ? '#ECFDF5' : '#FFF1F2'}; color: ${isAvail ? '#047857' : '#BE123C'};">
-              ${isAvail ? 'AVAILABLE' : 'DISPATCHED'}
+              ${isAvail ? t('AVAILABLE', 'উপলব্ধ') : t('DISPATCHED', 'প্রেরিত')}
             </span>
           </div>
           <div style="font-size: 11px; color: #64748B; margin-bottom: 6px;">
-            ${amb.plateNumber} · Speed: <b>${amb.speed}</b>
+            ${amb.plateNumber} · ${t('Speed:', 'গতি:')} <b>${amb.speed}</b>
           </div>
           <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 6px; font-size: 10px; color: #475569; margin-bottom: 8px;">
-            <b>Spec:</b> ${amb.specifications}
+            <b>${t('Spec:', 'বৈশিষ্ট্য:')}</b> ${amb.specifications}
           </div>
           <div style="font-size: 11px; color: #334155; margin-bottom: 2px;">
-            Driver: <b>${amb.driverName}</b>
+            ${t('Driver:', 'চালক:')} <b>${amb.driverName}</b>
           </div>
           <div style="font-size: 11px; color: #087F68; margin-bottom: 8px;">
-            Medical Crew: <b>${amb.medicalOfficer}</b>
+            ${t('Medical Crew:', 'মেডিকেল টিম:')} <b>${amb.medicalOfficer}</b>
           </div>
           <a href="tel:${amb.phone.replace(/[^0-9+]/g, '')}"
              style="display: block; text-align: center; text-decoration: none; font-size: 11px; font-weight: 600; background: #087F68; color: white; padding: 6px 10px; border-radius: 8px;">
-            📞 Direct Call: ${amb.phone}
+            📞 ${t('Direct Call:', 'সরাসরি কল:')} ${amb.phone}
           </a>
         </div>
       `);
@@ -700,7 +700,7 @@ export default function EmergencyMap({
       ambulanceMarkersRef.current = {};
       hospitalMarkersRef.current = {};
     };
-  }, []);
+  }, [isBn]);
 
   // Real-time animation loop for moving ongoing demo ambulances
   useEffect(() => {

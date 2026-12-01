@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { ShoppingBag } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function PharmacyOrdersAnimation() {
+  const { t } = useLanguage();
   return (
     <div className="w-full bg-[#EDF8F5] border border-[#BCE8DB] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
@@ -18,13 +20,13 @@ export default function PharmacyOrdersAnimation() {
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
             <ShoppingBag size={14} className="text-emerald-700" />
-            <span>Prescription Dispensing & Order Fulfillment</span>
+            <span>{t("Prescription Dispensing & Order Fulfillment", "প্রেসক্রিপশন বিতরণ ও অর্ডার সম্পন্নকরণ")}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            Customer Medicine Bagging & Dispatch Counter
+            {t("Customer Medicine Bagging & Dispatch Counter", "গ্রাহকের ওষুধ প্যাকিং ও ডিসপ্যাচ কাউন্টার")}
           </h3>
           <p className="text-xs text-gray-600 max-w-md">
-            Review incoming patient prescriptions, verify digital payment receipts, pack sealed medicine bags, and coordinate courier dispatches.
+            {t("Review incoming patient prescriptions, verify digital payment receipts, pack sealed medicine bags, and coordinate courier dispatches.", "রোগীর প্রেসক্রিপশন যাচাই, ডিজিটাল পেমেন্ট নিশ্চিতকরণ, ওষুধ প্যাকিং ও কুরিয়ার ডেলিভারি সমন্বয়।")}
           </p>
         </div>
 

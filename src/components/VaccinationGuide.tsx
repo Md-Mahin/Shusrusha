@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   HeartPulse
 } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 interface DailyVaccine {
   id: string;
@@ -352,6 +353,7 @@ const BABY_VACCINES: BabyVaccine[] = [
 ];
 
 export default function VaccinationGuide() {
+  const { t, isBn } = useLanguage();
   const [activeTab, setActiveTab] = useState<"daily" | "baby" | "care">("daily");
   const [selectedDailyId, setSelectedDailyId] = useState<string>("tetanus");
   const [selectedBabyAge, setSelectedBabyAge] = useState<string>("birth");
@@ -372,10 +374,10 @@ export default function VaccinationGuide() {
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DFF5EE] text-[#087F68] text-[11px] font-bold">
               <ShieldCheck size={13} />
-              <span>Immunization & Emergency Defense</span>
+              <span>{t("Immunization & Emergency Defense", "টিকাদান ও জরুরি সুরক্ষা")}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-[#172D2A] tracking-tight">
-              Vaccination Guide: Daily Hazards & Baby Dosages
+              {t("Vaccination Guide: Daily Hazards & Baby Dosages", "টিকাদান গাইড: দৈনিক ঝুঁকি ও শিশুর ডোজ")}
             </h2>
           </div>
         </div>
@@ -391,7 +393,7 @@ export default function VaccinationGuide() {
             }`}
           >
             <ShieldAlert size={14} className={activeTab === "daily" ? "text-[#087F68]" : "text-gray-400"} />
-            <span>Daily Hazards (Tetanus, Rabies, Flu)</span>
+            <span>{t("Daily Hazards (Tetanus, Rabies, Flu)", "দৈনিক ঝুঁকি (Tetanus, Rabies, Flu)")}</span>
           </button>
 
           <button
@@ -403,7 +405,7 @@ export default function VaccinationGuide() {
             }`}
           >
             <Baby size={14} className={activeTab === "baby" ? "text-[#087F68]" : "text-gray-400"} />
-            <span>Baby Dosages Schedule</span>
+            <span>{t("Baby Dosages Schedule", "শিশুর টিকার সময়সূচি")}</span>
           </button>
 
           <button
@@ -415,7 +417,7 @@ export default function VaccinationGuide() {
             }`}
           >
             <Thermometer size={14} className={activeTab === "care" ? "text-[#087F68]" : "text-gray-400"} />
-            <span>Post-Vaccine Care</span>
+            <span>{t("Post-Vaccine Care", "টিকা-পরবর্তী যত্ন")}</span>
           </button>
         </div>
       </div>
@@ -426,14 +428,18 @@ export default function VaccinationGuide() {
       {activeTab === "daily" && (
         <div className="space-y-6">
           <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl">
-            Accidents happen every day: stepping on a rusty nail, animal scratches, or sudden respiratory epidemics. Knowing the <b>exact action window</b> and <b>protocol</b> prevents permanent disability and fatality.
+            {isBn ? (
+              <>প্রতিদিনই দুর্ঘটনা ঘটতে পারে: মরিচা ধরা পেরেক, প্রাণীর আঁচড় বা শ্বাসতন্ত্রের সংক্রমণ। সঠিক <b>সময়সীমা</b> ও <b>প্রোটোকল</b> জানা থাকলে স্থায়ী ক্ষতি এড়ানো যায়।</>
+            ) : (
+              <>Accidents happen every day: stepping on a rusty nail, animal scratches, or sudden respiratory epidemics. Knowing the <b>exact action window</b> and <b>protocol</b> prevents permanent disability and fatality.</>
+            )}
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Selector List (4 cols) */}
             <div className="lg:col-span-4 space-y-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 px-1">
-                Select Everyday Scenario
+                {t("Select Everyday Scenario", "দৈনন্দিন পরিস্থিতি নির্বাচন করুন")}
               </span>
 
               <div className="space-y-2">
@@ -477,7 +483,7 @@ export default function VaccinationGuide() {
                 </div>
 
                 <div className="text-left sm:text-right">
-                  <span className="text-[11px] text-gray-400 block font-semibold">Action Window</span>
+                  <span className="text-[11px] text-gray-400 block font-semibold">{t("Action Window", "ব্যবস্থার সময়সীমা")}</span>
                   <span className="text-xs font-bold text-gray-800">{currentDaily.actionWindow}</span>
                 </div>
               </div>
@@ -486,7 +492,7 @@ export default function VaccinationGuide() {
               <div className="space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
                   <AlertTriangle size={13} className="text-amber-600" />
-                  <span>Everyday Situations Requiring Immediate Action:</span>
+                  <span>{t("Everyday Situations Requiring Immediate Action:", "যেসব দৈনন্দিন ঘটনায় দ্রুত ব্যবস্থা নেওয়া জরুরি:")}</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {currentDaily.scenarios.map((sc, i) => (
@@ -507,7 +513,7 @@ export default function VaccinationGuide() {
               <div className="p-4 rounded-xl bg-white border border-[#087F68]/20 shadow-2xs space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#087F68] flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-[#087F68]" />
-                  <span>Immediate Medical Protocol:</span>
+                  <span>{t("Immediate Medical Protocol:", "তাৎক্ষণিক চিকিৎসা প্রোটোকল:")}</span>
                 </h4>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-normal">
                   {currentDaily.protocol}
@@ -519,7 +525,7 @@ export default function VaccinationGuide() {
                 <div className="p-3.5 rounded-xl bg-red-50/70 border border-red-200/60 text-red-900 space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-red-700">
                     <AlertOctagon size={14} />
-                    <span>Fatal Risk If Ignored</span>
+                    <span>{t("Fatal Risk If Ignored", "অবহেলায় প্রাণঘাতী ঝুঁকি")}</span>
                   </div>
                   <p className="text-[11px] leading-relaxed text-red-800">{currentDaily.dangerIfIgnored}</p>
                 </div>
@@ -527,7 +533,7 @@ export default function VaccinationGuide() {
                 <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/60 text-emerald-900 space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-[#087F68]">
                     <ShieldCheck size={14} />
-                    <span>Booster & Long-Term Shield</span>
+                    <span>{t("Booster & Long-Term Shield", "বুস্টার ও দীর্ঘমেয়াদী সুরক্ষা")}</span>
                   </div>
                   <p className="text-[11px] leading-relaxed text-emerald-800">{currentDaily.boosterSchedule}</p>
                 </div>
@@ -544,11 +550,14 @@ export default function VaccinationGuide() {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-2xl">
-              Complete pediatric immunization schedule according to WHO and the national Expanded Programme on Immunization (EPI). Complete every milestone on time to guarantee childhood survival and immunity.
+              {t(
+                "Complete pediatric immunization schedule according to WHO and the national Expanded Programme on Immunization (EPI). Complete every milestone on time to guarantee childhood survival and immunity.",
+                "WHO এবং জাতীয় সম্প্রসারিত টিকাদান কর্মসূচি (EPI) অনুযায়ী শিশুর পূর্ণাঙ্গ টিকার সময়সূচি। শিশুর রোগপ্রতিরোধ ক্ষমতা নিশ্চিতে প্রতিটি ডোজ সময়মতো সম্পন্ন করুন।"
+              )}
             </p>
 
             <span className="text-xs font-bold px-3 py-1 rounded-xl bg-emerald-50 text-[#087F68] border border-emerald-200 self-start sm:self-auto">
-              Pediatric Standard Guidelines
+              {t("Pediatric Standard Guidelines", "শিশু টিকাদান আদর্শ নির্দেশিকা")}
             </span>
           </div>
 
@@ -578,14 +587,14 @@ export default function VaccinationGuide() {
                   <Baby size={18} />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#087F68]">Milestone Timeline</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#087F68]">{t("Milestone Timeline", "বয়সভিত্তিক ধাপ")}</span>
                   <h3 className="text-lg font-black text-[#172D2A]">{currentBaby.ageLabel}</h3>
                 </div>
               </div>
 
               <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2 max-w-md">
                 <Info size={15} className="text-amber-600 shrink-0" />
-                <span><b>Care Note:</b> {currentBaby.keyCareTip}</span>
+                <span><b>{t("Care Note:", "যত্ন নির্দেশনা:")}</b> {currentBaby.keyCareTip}</span>
               </div>
             </div>
 
@@ -601,7 +610,7 @@ export default function VaccinationGuide() {
                       <h4 className="font-extrabold text-sm text-[#172D2A]">{vac.name}</h4>
                       <div className="flex items-center gap-2 mt-1">
                         <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#DFF5EE] text-[#087F68]">
-                          Dose: {vac.dosage}
+                          {t("Dose:", "ডোজ:")} {vac.dosage}
                         </span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
                           {vac.route}
@@ -615,7 +624,7 @@ export default function VaccinationGuide() {
                   </div>
 
                   <div className="pt-2 border-t border-gray-100 text-xs text-gray-600 space-y-1">
-                    <span className="font-bold text-gray-700 block">Protection:</span>
+                    <span className="font-bold text-gray-700 block">{t("Protection:", "সুরক্ষা:")}</span>
                     <p className="text-[11px] leading-relaxed text-gray-600">{vac.protectsAgainst}</p>
                   </div>
                 </div>
@@ -631,7 +640,10 @@ export default function VaccinationGuide() {
       {activeTab === "care" && (
         <div className="space-y-6">
           <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl">
-            After vaccination, a mild immune response (low-grade fever, irritability, localized tenderness) is completely normal and indicates antibodies are being formed. Here is how to care for your baby safely.
+            {t(
+              "After vaccination, a mild immune response (low-grade fever, irritability, localized tenderness) is completely normal and indicates antibodies are being formed. Here is how to care for your baby safely.",
+              "টিকা নেওয়ার পর হালকা জ্বর, সামান্য অস্বস্তি বা ইনজেকশনের স্থানে ব্যথা হওয়া সম্পূর্ণ স্বাভাবিক; এটি শরীরে অ্যান্টিবডি তৈরির লক্ষণ। নিরাপদে শিশুর যত্ন নেওয়ার উপায়:"
+            )}
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -640,14 +652,14 @@ export default function VaccinationGuide() {
               <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#087F68] flex items-center justify-center font-bold">
                 <Thermometer size={18} />
               </div>
-              <h4 className="font-extrabold text-sm text-[#172D2A]">Normal Expected Signs</h4>
+              <h4 className="font-extrabold text-sm text-[#172D2A]">{t("Normal Expected Signs", "স্বাভাবিক প্রতিক্রিয়া")}</h4>
               <ul className="text-xs text-gray-600 space-y-1.5 list-disc pl-4">
-                <li>Low-grade fever (37.5°C – 38.5°C) lasting 24–48 hours.</li>
-                <li>Mild redness, soreness, or slight swelling at the thigh.</li>
-                <li>Increased sleepiness or mild fussiness during feeding.</li>
+                <li>{t("Low-grade fever (37.5°C – 38.5°C) lasting 24–48 hours.", "হালকা জ্বর (37.5°C – 38.5°C) যা ২৪–৪৮ ঘণ্টা স্থায়ী হতে পারে।")}</li>
+                <li>{t("Mild redness, soreness, or slight swelling at the thigh.", "টিকার স্থানে সামান্য লালচে ভাব, ব্যথা বা হালকা ফোলা।")}</li>
+                <li>{t("Increased sleepiness or mild fussiness during feeding.", "অতিরিক্ত ঘুম বা খাওয়ার সময় সামান্য অস্থিরতা।")}</li>
               </ul>
               <div className="pt-2 border-t border-gray-100 text-[11px] text-[#087F68] font-bold">
-                ✓ Sign of an active, healthy immune reaction.
+                ✓ {t("Sign of an active, healthy immune reaction.", "সুস্থ রোগপ্রতিরোধ প্রতিক্রিয়ার লক্ষণ।")}
               </div>
             </div>
 
@@ -656,12 +668,12 @@ export default function VaccinationGuide() {
               <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
                 <Droplets size={18} />
               </div>
-              <h4 className="font-extrabold text-sm text-[#172D2A]">Soothing & Comfort Steps</h4>
+              <h4 className="font-extrabold text-sm text-[#172D2A]">{t("Soothing & Comfort Steps", "স্বস্তি দেওয়ার ঘরোয়া উপায়")}</h4>
               <ul className="text-xs text-gray-600 space-y-1.5 list-disc pl-4">
-                <li><b>Cool Damp Cloth:</b> Place gently on the injection site for 5–10 mins to reduce soreness.</li>
-                <li><b>Never use ice directly:</b> Can cause ice-burn on delicate infant skin.</li>
-                <li><b>Frequent Breastfeeding:</b> Provides extra hydration and skin-to-skin comfort.</li>
-                <li><b>Light Clothing:</b> Do not overbundle a feverish infant in thick blankets.</li>
+                <li><b>{t("Cool Damp Cloth:", "ঠান্ডা ভেজা কাপড়:")}</b> {t("Place gently on the injection site for 5–10 mins to reduce soreness.", "ব্যথা কমাতে টিকার স্থানে ৫–১০ মিনিট আলতো করে ধরুন।")}</li>
+                <li><b>{t("Never use ice directly:", "সরাসরি বরফ দেবেন না:")}</b> {t("Can cause ice-burn on delicate infant skin.", "শিশুর কোমল ত্বকে বরফ সরাসরি দিলে ক্ষতি হতে পারে।")}</li>
+                <li><b>{t("Frequent Breastfeeding:", "বারবার মায়ের দুধ খাওয়ানো:")}</b> {t("Provides extra hydration and skin-to-skin comfort.", "শরীরে পানিশূন্যতা রোধ করে এবং শিশুকে স্বস্তি দেয়।")}</li>
+                <li><b>{t("Light Clothing:", "হালকা পোশাক:")}</b> {t("Do not overbundle a feverish infant in thick blankets.", "জ্বর থাকলে শিশুকে ভারী কম্বলে ঢেকে রাখবেন না।")}</li>
               </ul>
             </div>
 
@@ -670,15 +682,15 @@ export default function VaccinationGuide() {
               <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
                 <HeartPulse size={18} />
               </div>
-              <h4 className="font-extrabold text-sm text-[#172D2A]">Infant Paracetamol Drops</h4>
+              <h4 className="font-extrabold text-sm text-[#172D2A]">{t("Infant Paracetamol Drops", "শিশুর Paracetamol ড্রপস")}</h4>
               <div className="p-2.5 rounded-xl bg-[#F4FAF8] border border-[#D5EAE2] text-xs text-[#087F68] font-bold">
-                Formula: 10 – 15 mg per kg body weight
+                {t("Formula: 10 – 15 mg per kg body weight", "মাত্রা: প্রতি কেজি ওজনে 10 – 15 mg")}
               </div>
               <p className="text-[11px] text-gray-600 leading-relaxed">
-                If baby is in pain or fever &gt;38.5°C, administer weight-calculated paracetamol drops every 4–6 hours (max 4 doses/day) using the calibrated pack dropper.
+                {t("If baby is in pain or fever >38.5°C, administer weight-calculated paracetamol drops every 4–6 hours (max 4 doses/day) using the calibrated pack dropper.", "শিশুর ব্যথা বা >38.5°C জ্বর হলে ওজন অনুযায়ী ৪–৬ ঘণ্টা পরপর Paracetamol ড্রপস দিন (দৈনিক সর্বোচ্চ ৪ ডোজ)।")}
               </p>
               <div className="p-2 rounded-lg bg-red-50 border border-red-200 text-[11px] font-bold text-red-700">
-                ⚠️ NEVER give Aspirin to children (risk of fatal Reye's Syndrome).
+                ⚠️ {t("NEVER give Aspirin to children (risk of fatal Reye's Syndrome).", "শিশুদের কখনোই Aspirin দেবেন না (Reye's Syndrome-এর ঝুঁকি)।")}
               </div>
             </div>
           </div>
@@ -691,10 +703,10 @@ export default function VaccinationGuide() {
               </div>
               <div>
                 <h5 className="font-black text-xs sm:text-sm text-red-800">
-                  When to Seek Immediate Hospital Care (Red Flags)
+                  {t("When to Seek Immediate Hospital Care (Red Flags)", "কখন দ্রুত হাসপাতালে নেবেন (জরুরি লক্ষণ)")}
                 </h5>
                 <p className="text-[11px] sm:text-xs text-red-700">
-                  Fever &gt;39°C (102.2°F), continuous inconsolable high-pitched crying for &gt;3 hours, limpness, breathing difficulties, or seizures.
+                  {t("Fever >39°C (102.2°F), continuous inconsolable high-pitched crying for >3 hours, limpness, breathing difficulties, or seizures.", "তীব্র জ্বর >39°C, ৩ ঘণ্টার বেশি একটানা তীব্র কান্না, নেতিয়ে পড়া, শ্বাসকষ্ট বা খিঁচুনি।")}
                 </p>
               </div>
             </div>
@@ -703,7 +715,7 @@ export default function VaccinationGuide() {
               href="tel:999"
               className="px-3.5 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs hover:bg-red-700 transition shadow-xs whitespace-nowrap self-start sm:self-auto"
             >
-              Emergency Helpline: 999
+              {t("Emergency Helpline: 999", "জরুরি হেল্পলাইন: ৯৯৯")}
             </a>
           </div>
         </div>

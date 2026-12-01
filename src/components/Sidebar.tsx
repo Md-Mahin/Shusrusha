@@ -46,7 +46,7 @@ export default function Sidebar({ area = "patient" }: SidebarProps) {
   return (
     <aside className="hidden md:flex w-64 h-screen sticky top-0 bg-white border-r border-[#E7EFEB] flex-col justify-between p-5 shrink-0 z-30">
       <div className="flex-1 min-h-0 flex flex-col overflow-y-auto pr-1">
-        <Link to="/" className="flex items-center gap-3 mb-8 shrink-0 hover:opacity-90 transition cursor-pointer" title="Go to initial page">
+        <Link to="/" className="flex items-center gap-3 mb-8 shrink-0 hover:opacity-90 transition cursor-pointer" title={t("Go to initial page", "শুরুর পেজে যান")}>
           <img src={logo} alt="Shusrusha logo" className="h-16 w-36 object-contain object-left" />
         </Link>
 

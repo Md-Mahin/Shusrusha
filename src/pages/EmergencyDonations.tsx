@@ -229,7 +229,7 @@ export default function EmergencyDonations() {
                   </span>
 
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600">
-                    {camp.category}
+                    {t(camp.category)}
                   </span>
                 </div>
 
@@ -238,7 +238,7 @@ export default function EmergencyDonations() {
                   <h4 className="font-extrabold text-base sm:text-lg text-[#172D2A] leading-snug">
                     {camp.patientName} ({camp.age}{t("y", " বছর")})
                   </h4>
-                  <p className="text-xs font-bold text-[#087F68] mt-0.5">{camp.condition}</p>
+                  <p className="text-xs font-bold text-[#087F68] mt-0.5">{t(camp.condition)}</p>
                   <p className="text-[11px] text-gray-500 mt-1 flex items-center gap-1">
                     <Building2 size={12} className="shrink-0" />
                     <span className="line-clamp-1">{camp.hospital}</span>
@@ -247,7 +247,7 @@ export default function EmergencyDonations() {
 
                 {/* Story */}
                 <p className="text-xs text-gray-600 leading-relaxed line-clamp-2">
-                  {camp.story}
+                  {t(camp.story)}
                 </p>
 
                 {/* Progress Bar */}
