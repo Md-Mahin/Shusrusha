@@ -27,6 +27,10 @@ export type HospitalInfo = {
   coordinates: [number, number];
   eta: string;
   trafficCondition: "Clear" | "Moderate" | "Congested";
+  recommended?: boolean;
+  affordable?: boolean;
+  testing?: string;
+  rating?: number;
 };
 
 export type AmbulanceInfo = {
@@ -42,6 +46,7 @@ export type AmbulanceInfo = {
   medicalOfficer: string;
   phone: string;
   speed: string;
+  estimatedFare: string;
   waypoints: [number, number][];
 };
 
@@ -62,6 +67,10 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     coordinates: [23.7258, 90.3975],
     eta: "5 mins",
     trafficCondition: "Clear",
+    recommended: true,
+    affordable: true,
+    testing: "CBC, ECG, X-Ray, CT",
+    rating: 4.7,
   },
   {
     id: "square",
@@ -76,6 +85,9 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     coordinates: [23.7531, 90.3817],
     eta: "11 mins",
     trafficCondition: "Moderate",
+    recommended: true,
+    testing: "MRI, CT, Troponin, Echo",
+    rating: 4.8,
   },
   {
     id: "evercare",
@@ -90,6 +102,8 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     coordinates: [23.8103, 90.4312],
     eta: "28 mins",
     trafficCondition: "Congested",
+    testing: "Full Trauma & Cardiac Lab",
+    rating: 4.8,
   },
   {
     id: "bsmmu",
@@ -104,6 +118,10 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     coordinates: [23.7390, 90.3958],
     eta: "3 mins",
     trafficCondition: "Clear",
+    recommended: true,
+    affordable: true,
+    testing: "CBC, PCR, ECG, X-Ray",
+    rating: 4.6,
   },
 ];
 
@@ -262,6 +280,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     medicalOfficer: "Paramedic Kabir Hossain (EMT-P)",
     phone: "+880 1700-000101",
     speed: "36 km/h",
+    estimatedFare: "৳ 1,500",
     waypoints: makeBidirectionalPath(ROAD_SQUARE_TO_SHAHBAGH),
   },
   {
@@ -277,6 +296,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     medicalOfficer: "EMT Tanvir Ahmed (Trauma Lead)",
     phone: "+880 1800-000204",
     speed: "32 km/h",
+    estimatedFare: "৳ 1,000",
     waypoints: makeBidirectionalPath(ROAD_SHAHBAGH_TO_DMCH),
   },
   {
@@ -292,6 +312,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     medicalOfficer: "Dr. Anisur Rahman (Critical Care Specialist)",
     phone: "+880 1900-000309",
     speed: "28 km/h",
+    estimatedFare: "৳ 2,200",
     waypoints: makeBidirectionalPath(ROAD_FARMGATE_TO_DHANMONDI),
   },
   {
@@ -307,6 +328,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     medicalOfficer: "Dr. Nusrat Jahan & Sr. Nurse Shirin",
     phone: "+880 1600-000412",
     speed: "30 km/h",
+    estimatedFare: "৳ 2,000",
     waypoints: makeBidirectionalPath(ROAD_DHANMONDI_TO_SHAHBAGH),
   },
 ];
@@ -946,7 +968,7 @@ export default function EmergencyMap({
                         </span>
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        {amb.plateNumber} · Speed: <span className="font-semibold text-gray-700">{amb.speed}</span>
+                        {amb.plateNumber} · Speed: <span className="font-semibold text-gray-700">{amb.speed}</span> · Fare: <span className="font-bold text-[#087F68]">{amb.estimatedFare}</span>
                       </p>
                     </div>
                   </div>

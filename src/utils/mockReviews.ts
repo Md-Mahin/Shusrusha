@@ -1,4 +1,4 @@
-export type ReviewCategory = "pharmacy" | "supplier" | "ambulance" | "doctor";
+export type ReviewCategory = "pharmacy" | "supplier" | "ambulance" | "doctor" | "hospital";
 
 export interface ReviewItem {
   id: string;
@@ -161,6 +161,30 @@ export const REVIEWABLE_ENTITIES: ReviewableEntity[] = [
     totalReviews: 176,
     badge: "Verified Specialist",
     criteriaLabels: ["Diagnostic Accuracy", "Patient Bedside Manner", "Rational Medication", "Availability"]
+  },
+
+  // Hospitals
+  {
+    id: "hosp-dmch",
+    name: "Dhaka Medical College Hospital",
+    category: "hospital",
+    subtitle: "Public Tertiary & Emergency Trauma Center",
+    location: "Secretariat Road, Dhaka",
+    averageRating: 4.7,
+    totalReviews: 410,
+    badge: "Recommended · Affordable",
+    criteriaLabels: ["Emergency Speed", "Bed Availability", "Affordability", "Testing Lab"]
+  },
+  {
+    id: "hosp-square",
+    name: "Square Hospital",
+    category: "hospital",
+    subtitle: "Private Tertiary & Cardiac Care",
+    location: "West Panthapath, Dhaka",
+    averageRating: 4.8,
+    totalReviews: 325,
+    badge: "Recommended Hospital",
+    criteriaLabels: ["Emergency Speed", "Bed Availability", "Affordability", "Testing Lab"]
   }
 ];
 
@@ -301,6 +325,29 @@ const INITIAL_REVIEWS: ReviewItem[] = [
       { label: "Supply Consistency", score: 5 },
       { label: "Barcode Track-and-Trace", score: 5 },
       { label: "Expiry Compliance", score: 5 }
+    ]
+  },
+  // 7. Patient (Mahin) reviewing Hospital
+  {
+    id: "rev-7",
+    targetId: "hosp-dmch",
+    targetName: "Dhaka Medical College Hospital",
+    category: "hospital",
+    targetSubtext: "Public Tertiary & Emergency Trauma Center",
+    rating: 5,
+    authorName: "Mahin (Patient)",
+    authorRole: "Patient",
+    date: "Nov 22, 2026",
+    title: "Fast emergency triage and affordable CBC & X-Ray testing",
+    comment:
+      "ER triage was quick and transparent. CBC and X-Ray testing were done on-site at very affordable rates.",
+    tags: ["Emergency Speed", "Affordability", "Testing Lab"],
+    verifiedBadge: "Verified Patient Review",
+    criteriaRatings: [
+      { label: "Emergency Speed", score: 5 },
+      { label: "Bed Availability", score: 4 },
+      { label: "Affordability", score: 5 },
+      { label: "Testing Lab", score: 5 }
     ]
   }
 ];

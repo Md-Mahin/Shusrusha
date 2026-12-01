@@ -347,9 +347,37 @@ export default function DoctorDashboard() {
             to="/doctor/appointments"
             className="w-full py-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
           >
-            <span>View Full Appointments Calendar</span>
+            <span>{t("View Full Appointments Calendar", "পূর্ণ অ্যাপয়েন্টমেন্ট ক্যালেন্ডার দেখুন")}</span>
             <ArrowUpRight size={14} />
           </Link>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------- */}
+      {/* 4. HOSPITAL DISPENSARY STOCK & MAINTENANCE           */}
+      {/* ---------------------------------------------------- */}
+      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="font-bold text-sm text-[#172D2A]">
+            {t("Hospital Dispensary Stock & Maintenance", "হাসপাতাল ডিসপেনসারি মজুত ও রক্ষণাবেক্ষণ")}
+          </h3>
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#DFF5EE] text-[#087F68]">
+            {t("All Systems Ready", "সব প্রস্তুত")}
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div className="p-3 rounded-xl bg-[#F5FAF8] border border-[#E7EFEB]">
+            <span className="font-bold text-[#087F68] block">{t("Med Stock", "ওষুধের মজুত")}</span>
+            <span className="text-gray-600">94% · Emergency & OPD stocked</span>
+          </div>
+          <div className="p-3 rounded-xl bg-[#F5FAF8] border border-[#E7EFEB]">
+            <span className="font-bold text-[#087F68] block">{t("Equipment", "চিকিৎসা সরঞ্জাম")}</span>
+            <span className="text-gray-600">ECG, AED, O₂ Manifold · Active</span>
+          </div>
+          <div className="p-3 rounded-xl bg-[#F5FAF8] border border-[#E7EFEB]">
+            <span className="font-bold text-[#087F68] block">{t("Maintenance", "রক্ষণাবেক্ষণ")}</span>
+            <span className="text-gray-600">Calibrated · Next check Dec 10</span>
+          </div>
         </div>
       </section>
     </div>

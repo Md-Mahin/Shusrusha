@@ -350,6 +350,7 @@ export const BN_TRANSLATIONS: Record<string, string> = {
   "Drug Companies & Suppliers": "ওষুধ কোম্পানি ও সাপ্লায়ার",
   "Ambulances": "অ্যাম্বুলেন্স",
   "Doctors": "ডাক্তার",
+  "Hospitals": "হাসপাতাল",
 
   // ── Doctor / Pharmacy / Supplier / Ambulance Subpages ───────────────────────
   "Patient Appointments & Clinical Schedule": "রোগীর অ্যাপয়েন্টমেন্ট ও ক্লিনিক্যাল সময়সূচি",

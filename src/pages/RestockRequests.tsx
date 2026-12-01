@@ -34,6 +34,12 @@ const initialRequests: RestockRequest[] = [
 
 const statuses: RequestStatus[] = ["Pending", "Approved", "Rejected", "Delivered"];
 
+const COMPANY_CATALOG = [
+  { company: "Square Pharma", medicine: "Napa 500mg", stock: 1500, price: 12 },
+  { company: "Beximco Depot", medicine: "Seclo 20mg", stock: 800, price: 65 },
+  { company: "Incepta Biotech", medicine: "Monas 10mg", stock: 500, price: 15 },
+];
+
 function statusStyle(status: RequestStatus) {
   switch (status) {
     case "Approved": return "bg-blue-50 text-blue-700";
@@ -135,6 +141,27 @@ export default function RestockRequests() {
               <p className="text-sm text-gray-500 mt-1">This creates an outgoing demo request with Pending status.</p>
             </div>
             <button type="button" onClick={resetForm} aria-label="Close form" className="p-2 rounded-lg hover:bg-gray-100"><X size={20} /></button>
+          </div>
+          <div className="mb-4">
+            <p className="text-xs font-semibold text-gray-500 mb-2">
+              {t("Quick-pick from live company stock & wholesale price:", "সরবরাহকারীর মজুত ও পাইকারি মূল্য দেখে নির্বাচন করুন:")}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {COMPANY_CATALOG.map((item) => (
+                <button
+                  key={`${item.company}-${item.medicine}`}
+                  type="button"
+                  onClick={() => {
+                    setSupplier(item.company);
+                    setMedicine(item.medicine);
+                  }}
+                  className="text-left p-2.5 rounded-xl border border-[#E7EFEB] hover:border-[#087F68] bg-[#F5FAF8] transition text-xs cursor-pointer"
+                >
+                  <p className="font-bold text-[#172D2A]">{item.company} · {item.medicine}</p>
+                  <p className="text-gray-500 mt-0.5">Stock: {item.stock} · <b>৳{item.price}/unit</b></p>
+                </button>
+              ))}
+            </div>
           </div>
           <form onSubmit={createRequest} className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <label className="space-y-1 text-sm font-medium text-gray-600">Medicine

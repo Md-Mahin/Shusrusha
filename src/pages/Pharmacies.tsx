@@ -17,9 +17,9 @@ const medicines = [
     generic: "Paracetamol",
     category: "Pain Relief",
     pharmacies: [
-      { name: "Lazz Pharma", price: 12, stock: true },
-      { name: "Popular Pharmacy", price: 13, stock: true },
-      { name: "MediCare Pharmacy", price: 11, stock: false }
+      { name: "Lazz Pharma", price: 12, stock: true, rating: 4.8, isNew: false },
+      { name: "Popular Pharmacy", price: 13, stock: true, rating: 4.6, isNew: false },
+      { name: "MediCare Pharmacy", price: 11, stock: false, rating: 4.9, isNew: true }
     ]
   },
   {
@@ -27,9 +27,9 @@ const medicines = [
     generic: "Omeprazole",
     category: "Gastric",
     pharmacies: [
-      { name: "Lazz Pharma", price: 65, stock: true },
-      { name: "Popular Pharmacy", price: 68, stock: true },
-      { name: "MediCare Pharmacy", price: 63, stock: true }
+      { name: "Lazz Pharma", price: 65, stock: true, rating: 4.8, isNew: false },
+      { name: "Popular Pharmacy", price: 68, stock: true, rating: 4.6, isNew: false },
+      { name: "MediCare Pharmacy", price: 63, stock: true, rating: 4.9, isNew: true }
     ]
   },
   {
@@ -37,9 +37,9 @@ const medicines = [
     generic: "Paracetamol",
     category: "Pain Relief",
     pharmacies: [
-      { name: "Lazz Pharma", price: 25, stock: true },
-      { name: "Popular Pharmacy", price: 27, stock: false },
-      { name: "MediCare Pharmacy", price: 24, stock: true }
+      { name: "Lazz Pharma", price: 25, stock: true, rating: 4.8, isNew: false },
+      { name: "Popular Pharmacy", price: 27, stock: false, rating: 4.6, isNew: false },
+      { name: "MediCare Pharmacy", price: 24, stock: true, rating: 4.9, isNew: true }
     ]
   }
 ];
@@ -141,9 +141,19 @@ export default function Pharmacies() {
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#EEF2F0] rounded-xl p-4"
                 >
                   <div>
-                    <p className="font-semibold text-sm text-gray-800">
-                      {pharmacy.name}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <p className="font-semibold text-sm text-gray-800">
+                        {pharmacy.name}
+                      </p>
+                      <span className="text-xs font-bold text-amber-600">
+                        ★ {pharmacy.rating}
+                      </span>
+                      {pharmacy.isNew && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E5F5EF] text-[#087F68]">
+                          {t("New", "নতুন")}
+                        </span>
+                      )}
+                    </div>
 
                     <div className={`flex items-center gap-1 text-xs mt-2 ${
                       pharmacy.stock ? "text-green-600" : "text-red-500"

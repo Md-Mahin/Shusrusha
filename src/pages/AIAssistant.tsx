@@ -10,7 +10,8 @@ import {
   HeartPulse,
   AlertTriangle,
   User,
-  ShieldCheck
+  ShieldCheck,
+  Upload
 } from "lucide-react";
 
 const suggestions = [
@@ -192,9 +193,35 @@ export default function AIAssistant() {
           <input
             value={message}
             onChange={(event) => setMessage(event.target.value)}
-            placeholder="Ask a health-related question..."
+            placeholder={t("Ask a health-related question...", "স্বাস্থ্যবিষয়ক যেকোনো প্রশ্ন করুন...")}
             className="flex-1 min-w-0 bg-[#F5FAF8] rounded-xl px-4 py-3 outline-none text-sm"
           />
+
+          <label
+            className="bg-[#E5F5EF] hover:bg-[#d2efe5] text-[#087F68] px-3 py-3 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0 transition"
+            title="Upload lab report for AI summary & doctor overview"
+          >
+            <Upload size={16} />
+            <span className="hidden sm:inline">{t("Lab Report", "ল্যাব রিপোর্ট")}</span>
+            <input
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                setConversation((prev) => [
+                  ...prev,
+                  { role: "user", text: `Uploaded lab report: ${file.name}` },
+                  {
+                    role: "assistant",
+                    text: `Summary (${file.name}): Values within reference range except mild borderline markers. Quick suggestion: Stay hydrated & follow up with Dr. Ayesha Rahman (ready for doctor overview).`,
+                  },
+                ]);
+                e.target.value = "";
+              }}
+            />
+          </label>
 
           <button
             type="submit"

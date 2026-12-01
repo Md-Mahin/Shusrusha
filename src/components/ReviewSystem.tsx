@@ -284,7 +284,8 @@ export default function ReviewSystem({
                     { id: "pharmacy" as const, label: "Pharmacies", icon: Pill },
                     { id: "supplier" as const, label: "Drug Companies & Suppliers", icon: Building2 },
                     { id: "ambulance" as const, label: "Ambulances", icon: Ambulance },
-                    { id: "doctor" as const, label: "Doctors", icon: UserCheck }
+                    { id: "doctor" as const, label: "Doctors", icon: UserCheck },
+                    { id: "hospital" as const, label: "Hospitals", icon: Building2 }
                   ]
               ).map((tab) => {
                 const Icon = tab.icon;
@@ -382,6 +383,7 @@ export default function ReviewSystem({
                       {rev.category === "supplier" && <Building2 size={19} />}
                       {rev.category === "ambulance" && <Ambulance size={19} />}
                       {rev.category === "doctor" && <UserCheck size={19} />}
+                      {rev.category === "hospital" && <Building2 size={19} />}
                     </div>
 
                     <div>
@@ -610,6 +612,13 @@ export default function ReviewSystem({
                           {REVIEWABLE_ENTITIES.filter((e) => e.category === "doctor").map((e) => (
                             <option key={e.id} value={e.id}>
                               {e.name}
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Hospitals">
+                          {REVIEWABLE_ENTITIES.filter((e) => e.category === "hospital").map((e) => (
+                            <option key={e.id} value={e.id}>
+                              {e.name} ({e.location})
                             </option>
                           ))}
                         </optgroup>

@@ -270,6 +270,30 @@ export default function Emergency() {
                         <Radio size={13} className="text-[#087F68]" />
                         DGDA Grid Verified
                       </span>
+
+                      {hospital.recommended && (
+                        <span className="text-xs font-semibold bg-emerald-50 text-[#087F68] border border-emerald-200 px-2.5 py-1 rounded-lg">
+                          ★ Recommended
+                        </span>
+                      )}
+
+                      {hospital.affordable && (
+                        <span className="text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg">
+                          ৳ Affordable
+                        </span>
+                      )}
+
+                      {hospital.testing && (
+                        <span className="text-xs font-medium bg-slate-50 text-slate-600 border border-slate-200 px-2.5 py-1 rounded-lg">
+                          Tests: {hospital.testing}
+                        </span>
+                      )}
+
+                      {hospital.rating && (
+                        <span className="text-xs font-bold text-amber-600 px-1.5 py-1">
+                          ★ {hospital.rating}
+                        </span>
+                      )}
                     </div>
                   </div>
 
