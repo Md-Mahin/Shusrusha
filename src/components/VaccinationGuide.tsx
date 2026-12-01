@@ -461,7 +461,7 @@ export default function VaccinationGuide() {
                             {item.code}
                           </span>
                         </div>
-                        <h4 className="font-extrabold text-sm text-[#172D2A]">{item.name}</h4>
+                        <h4 className="font-extrabold text-sm text-[#172D2A]">{t(item.name)}</h4>
                         <p className="text-[11px] text-gray-500 line-clamp-1">{t(item.urgency)}</p>
                       </div>
                       <ChevronRight size={16} className={isSelected ? "text-[#087F68]" : "text-gray-300"} />
@@ -479,7 +479,7 @@ export default function VaccinationGuide() {
                     <Clock size={12} />
                     <span>{t(currentDaily.urgency)}</span>
                   </div>
-                  <h3 className="text-xl font-black text-[#172D2A]">{currentDaily.name}</h3>
+                  <h3 className="text-xl font-black text-[#172D2A]">{t(currentDaily.name)}</h3>
                 </div>
 
                 <div className="text-left sm:text-right">
@@ -610,10 +610,10 @@ export default function VaccinationGuide() {
                       <h4 className="font-extrabold text-sm text-[#172D2A]">{vac.name}</h4>
                       <div className="flex items-center gap-2 mt-1">
                         <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#DFF5EE] text-[#087F68]">
-                          {t("Dose:", "ডোজ:")} {vac.dosage}
+                          {t("Dose:", "ডোজ:")} {t(vac.dosage)}
                         </span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
-                          {vac.route}
+                          {t(vac.route)}
                         </span>
                       </div>
                     </div>

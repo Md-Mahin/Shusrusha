@@ -395,7 +395,7 @@ export default function ReviewSystem({
                       <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A] leading-tight">
                         {rev.targetName}
                       </h4>
-                      <p className="text-[11px] text-gray-500">{rev.targetSubtext}</p>
+                      <p className="text-[11px] text-gray-500">{t(rev.targetSubtext)}</p>
                     </div>
                   </div>
 
@@ -415,14 +415,14 @@ export default function ReviewSystem({
                       ))}
                     </div>
                     <span className="text-xs font-black text-gray-800">{rev.rating}.0</span>
-                    <span className="text-[11px] text-gray-400">• {rev.date}</span>
+                    <span className="text-[11px] text-gray-400">• {t(rev.date)}</span>
                   </div>
                 </div>
 
                 {/* Review Content */}
                 <div className="space-y-1.5">
-                  <h5 className="font-bold text-sm text-[#172D2A]">{rev.title}</h5>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{rev.comment}</p>
+                  <h5 className="font-bold text-sm text-[#172D2A]">{t(rev.title)}</h5>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{t(rev.comment)}</p>
                 </div>
 
                 {/* Tags & Author Info */}
@@ -433,7 +433,7 @@ export default function ReviewSystem({
                         key={i}
                         className="px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 font-medium text-[10px]"
                       >
-                        ✓ {tag}
+                        ✓ {t(tag)}
                       </span>
                     ))}
                   </div>
@@ -475,7 +475,7 @@ export default function ReviewSystem({
                     </span>
 
                     <span className="text-gray-500 text-[11px] font-semibold">
-                      {t("by", "লিখেছেন:")} <b>{rev.authorName}</b>
+                      {t("by", "লিখেছেন:")} <b>{rev.authorName === "Mahin (Patient)" ? t("Mahin (Patient)", "মাহিন (রোগী)") : rev.authorName}</b>
                     </span>
                   </div>
                 </div>
