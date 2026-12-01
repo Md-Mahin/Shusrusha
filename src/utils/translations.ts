@@ -351,6 +351,12 @@ export const BN_TRANSLATIONS: Record<string, string> = {
   "Ambulances": "অ্যাম্বুলেন্স",
   "Doctors": "ডাক্তার",
   "Hospitals": "হাসপাতাল",
+  "Prescription": "প্রেসক্রিপশন",
+  "New Upload": "নতুন আপলোড",
+  "Cardiac": "হৃদরোগ",
+  "Diabetes": "ডায়াবেটিস",
+  "Respiratory": "শ্বাসকষ্ট",
+  "Antibiotics": "অ্যান্টিবায়োটিক",
 
   // ── Doctor / Pharmacy / Supplier / Ambulance Subpages ───────────────────────
   "Patient Appointments & Clinical Schedule": "রোগীর অ্যাপয়েন্টমেন্ট ও ক্লিনিক্যাল সময়সূচি",

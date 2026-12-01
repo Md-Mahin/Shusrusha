@@ -56,13 +56,13 @@ export default function AmbulanceEquipment() {
               88% (1450 PSI)
             </span>
           </div>
-          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">Main 1000L O₂ Cylinder</h4>
+          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{t("Main 1000L O₂ Cylinder", "মূল 1000L O₂ সিলিন্ডার")}</h4>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Connected to central ambulance wall manifold. Dual pressure gauge tested without leakage.
+            {t("Connected to central ambulance wall manifold. Dual pressure gauge tested without leakage.", "কেন্দ্রীয় অ্যাম্বুলেন্স ওয়াল ম্যানিফোল্ডে সংযুক্ত। ডুয়াল প্রেসার গেজ লিক ছাড়াই পরীক্ষিত।")}
           </p>
           <div className="pt-2 border-t border-gray-100 text-[11px] text-gray-400 flex justify-between">
-            <span>Next Inspection: Dec 05</span>
-            <span className="font-bold text-emerald-600">✓ Calibrated</span>
+            <span>{t("Next Inspection: Dec 05", "পরবর্তী পরিদর্শন: Dec 05")}</span>
+            <span className="font-bold text-emerald-600">✓ {t("Calibrated", "ক্যালিব্রেটেড")}</span>
           </div>
         </div>
 
@@ -73,16 +73,16 @@ export default function AmbulanceEquipment() {
               <Droplets size={18} />
             </div>
             <span className="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-100 text-[#087F68]">
-              95% (Ready)
+              95% ({t("Ready", "প্রস্তুত")})
             </span>
           </div>
-          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">Portable Rescue O₂ Cylinder</h4>
+          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{t("Portable Rescue O₂ Cylinder", "পোর্টেবল রেসকিউ O₂ সিলিন্ডার")}</h4>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Carried by paramedic inside backpacks for high-rise apartment and stairwell rescues.
+            {t("Carried by paramedic inside backpacks for high-rise apartment and stairwell rescues.", "উঁচু ভবন ও সিঁড়িতে জরুরি উদ্ধারের জন্য প্যারামেডিক ব্যাকপ্যাকে বহন করেন।")}
           </p>
           <div className="pt-2 border-t border-gray-100 text-[11px] text-gray-400 flex justify-between">
             <span>Flowmeter: 0-15 L/min</span>
-            <span className="font-bold text-emerald-600">✓ Ready</span>
+            <span className="font-bold text-emerald-600">✓ {t("Ready", "প্রস্তুত")}</span>
           </div>
         </div>
 
@@ -93,16 +93,16 @@ export default function AmbulanceEquipment() {
               <Activity size={18} />
             </div>
             <span className="text-[10px] font-black px-2 py-0.5 rounded bg-blue-100 text-blue-700">
-              Tested OK
+              {t("Tested OK", "পরীক্ষিত OK")}
             </span>
           </div>
-          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">ICU Transport Ventilator</h4>
+          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{t("ICU Transport Ventilator", "ICU ট্রান্সপোর্ট ভেন্টিলেটর")}</h4>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Hamilton T1 / Mindray portable ventilator. Modes: CMV, SIMV, CPAP. Clean viral filters fitted.
+            {t("Hamilton T1 / Mindray portable ventilator. Modes: CMV, SIMV, CPAP. Clean viral filters fitted.", "Hamilton T1 / Mindray পোর্টেবল ভেন্টিলেটর। মোড: CMV, SIMV, CPAP। জীবাণুমুক্ত ফিল্টার যুক্ত।")}
           </p>
           <div className="pt-2 border-t border-gray-100 text-[11px] text-gray-400 flex justify-between">
-            <span>Battery: 100% (4h reserve)</span>
-            <span className="font-bold text-blue-600">✓ Active</span>
+            <span>{t("Battery: 100% (4h reserve)", "ব্যাটারি: ১০০% (৪ ঘণ্টা ব্যাকআপ)")}</span>
+            <span className="font-bold text-blue-600">✓ {t("Active", "সক্রিয়")}</span>
           </div>
         </div>
 
@@ -113,16 +113,16 @@ export default function AmbulanceEquipment() {
               <HeartPulse size={18} />
             </div>
             <span className="text-[10px] font-black px-2 py-0.5 rounded bg-rose-100 text-rose-700">
-              Ready
+              {t("Ready", "প্রস্তুত")}
             </span>
           </div>
-          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">Biphasic Defibrillator (AED)</h4>
+          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{t("Biphasic Defibrillator (AED)", "বাইফেজিক ডিফিব্রিলেটর (AED)")}</h4>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Adult & pediatric paddles, 12-lead ECG monitoring cables, and pulse oximeter probe tested.
+            {t("Adult & pediatric paddles, 12-lead ECG monitoring cables, and pulse oximeter probe tested.", "প্রাপ্তবয়স্ক ও শিশু প্যাডেল, 12-lead ECG কেবল এবং পালস অক্সিমিটার প্রোব পরীক্ষিত।")}
           </p>
           <div className="pt-2 border-t border-gray-100 text-[11px] text-gray-400 flex justify-between">
-            <span>Pacing Cable: In pouch</span>
-            <span className="font-bold text-rose-600">✓ Tested</span>
+            <span>{t("Pacing Cable: In pouch", "পেসিং কেবল: পাউচে সংরক্ষিত")}</span>
+            <span className="font-bold text-rose-600">✓ {t("Tested", "পরীক্ষিত")}</span>
           </div>
         </div>
 
@@ -133,16 +133,16 @@ export default function AmbulanceEquipment() {
               <ShieldCheck size={18} />
             </div>
             <span className="text-[10px] font-black px-2 py-0.5 rounded bg-purple-100 text-purple-700">
-              Sterile
+              {t("Sterile", "জীবাণুমুক্ত")}
             </span>
           </div>
-          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">Electric Airway Suction Machine</h4>
+          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{t("Electric Airway Suction Machine", "ইলেকট্রিক এয়ারওয়ে সাকশন মেশিন")}</h4>
           <p className="text-xs text-gray-500 leading-relaxed">
-            High vacuum (-600 mmHg), autoclave canister sanitized, yankauer suction tips stocked.
+            {t("High vacuum (-600 mmHg), autoclave canister sanitized, yankauer suction tips stocked.", "উচ্চ ভ্যাকুয়াম (-600 mmHg), অটোক্লেভ ক্যানিস্টার জীবাণুমুক্ত এবং সাকশন টিপ মজুত রয়েছে।")}
           </p>
           <div className="pt-2 border-t border-gray-100 text-[11px] text-gray-400 flex justify-between">
-            <span>Vacuum check: -550 mmHg</span>
-            <span className="font-bold text-purple-600">✓ Sterile</span>
+            <span>{t("Vacuum check: -550 mmHg", "ভ্যাকুয়াম পরীক্ষা: -550 mmHg")}</span>
+            <span className="font-bold text-purple-600">✓ {t("Sterile", "জীবাণুমুক্ত")}</span>
           </div>
         </div>
 
@@ -153,16 +153,16 @@ export default function AmbulanceEquipment() {
               <Sparkles size={18} />
             </div>
             <span className="text-[10px] font-black px-2 py-0.5 rounded bg-amber-100 text-amber-700">
-              Sanitized
+              {t("Sanitized", "স্যানিটাইজড")}
             </span>
           </div>
-          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">Cabin Sanitization & Hygiene</h4>
+          <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{t("Cabin Sanitization & Hygiene", "কেবিন স্যানিটাইজেশন ও পরিচ্ছন্নতা")}</h4>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Full antiseptic mist fogging completed post-trip at 10:15 AM. Fresh sterile disposable sheets on gurney.
+            {t("Full antiseptic mist fogging completed post-trip at 10:15 AM. Fresh sterile disposable sheets on gurney.", "সকাল ১০:১৫ মিনিটে ট্রিপ শেষে সম্পূর্ণ জীবাণুনাশক ফগিং সম্পন্ন। স্ট্রেচারে নতুন জীবাণুমুক্ত চাদর দেওয়া হয়েছে।")}
           </p>
           <div className="pt-2 border-t border-gray-100 text-[11px] text-gray-400 flex justify-between">
-            <span>Signed: Paramedic Kabir</span>
-            <span className="font-bold text-amber-600">✓ Hospital Ready</span>
+            <span>{t("Signed: Paramedic Kabir", "স্বাক্ষর: প্যারামেডিক কবির")}</span>
+            <span className="font-bold text-amber-600">✓ {t("Hospital Ready", "হাসপাতাল প্রস্তুত")}</span>
           </div>
         </div>
       </div>

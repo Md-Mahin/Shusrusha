@@ -179,7 +179,7 @@ export default function DoctorAppointments() {
                       : "bg-emerald-100 text-emerald-700"
                   }`}
                 >
-                  Triage {apt.triage}
+                  {t("Triage", "ট্রায়াজ")} {apt.triage === "Red" ? t("Red", "লাল") : apt.triage === "Yellow" ? t("Yellow", "হলুদ") : t("Green", "সবুজ")}
                 </span>
 
                 <span
@@ -191,13 +191,13 @@ export default function DoctorAppointments() {
                       : "bg-blue-50 text-blue-600"
                   }`}
                 >
-                  {apt.status}
+                  {t(apt.status)}
                 </span>
               </div>
             </div>
 
             <p className="text-xs text-gray-600 leading-relaxed font-medium">
-              <b>Clinical Note:</b> {apt.notes}
+              <b>{t("Clinical Note:", "ক্লিনিক্যাল নোট:")}</b> {apt.notes}
             </p>
 
             <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -207,7 +207,7 @@ export default function DoctorAppointments() {
               </span>
 
               <button className="px-3 py-1 rounded-lg bg-[#087F68] hover:bg-[#066855] text-white font-bold text-[11px] transition cursor-pointer">
-                Start Consultation
+                {t("Start Consultation", "পরামর্শ শুরু করুন")}
               </button>
             </div>
           </div>

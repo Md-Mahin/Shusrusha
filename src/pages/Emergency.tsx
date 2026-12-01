@@ -18,7 +18,7 @@ import EmergencyRadarAnimation from "../components/EmergencyRadarAnimation";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Emergency() {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const [requested, setRequested] = useState(false);
   const [focusedHospitalId, setFocusedHospitalId] = useState<string | null>(null);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
@@ -121,43 +121,43 @@ export default function Emergency() {
               <span className="text-sm font-semibold">{t("Total ICU Beds", "মোট আইসিইউ শয্যা")}</span>
             </div>
             <span className="text-xs bg-emerald-50 text-[#087F68] font-bold px-2 py-0.5 rounded-full">
-              {t("Live")}
+              {t("Live", "লাইভ")}
             </span>
           </div>
           <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">
             {totalIcuBeds.toString().padStart(2, "0")}
           </h3>
-          <p className="text-xs text-gray-500 mt-1">{t("Available across 4 monitored hospitals")}</p>
+          <p className="text-xs text-gray-500 mt-1">{t("Available across 4 monitored hospitals", "৪টি পর্যবেক্ষিত হাসপাতালে উপলব্ধ")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-purple-600">
               <HeartPulseIcon />
-              <span className="text-sm font-semibold">{t("Total CCU Beds")}</span>
+              <span className="text-sm font-semibold">{t("Total CCU Beds", "মোট সিসিইউ শয্যা")}</span>
             </div>
             <span className="text-xs bg-purple-50 text-purple-700 font-bold px-2 py-0.5 rounded-full">
-              {t("Critical Care")}
+              {t("Critical Care", "ক্রিটিক্যাল কেয়ার")}
             </span>
           </div>
           <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">
             {totalCcuBeds.toString().padStart(2, "0")}
           </h3>
-          <p className="text-xs text-gray-500 mt-1">{t("Monitored in real-time grid")}</p>
+          <p className="text-xs text-gray-500 mt-1">{t("Monitored in real-time grid", "রিয়েল-টাইম গ্রিডে পর্যবেক্ষিত")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-orange-600">
               <Clock size={20} />
-              <span className="text-sm font-semibold">{t("Fastest Transit ETA")}</span>
+              <span className="text-sm font-semibold">{t("Fastest Transit ETA", "দ্রুততম পৌঁছানোর সময়")}</span>
             </div>
             <span className="text-xs bg-orange-50 text-orange-700 font-bold px-2 py-0.5 rounded-full">
-              {t("Clear Wave")}
+              {t("Clear Wave", "ফাঁকা রুট")}
             </span>
           </div>
           <h3 className="text-3xl font-extrabold text-[#172D2A] mt-3">{t("03 min", "০৩ মিনিট")}</h3>
-          <p className="text-xs text-gray-500 mt-1">{t("To BSMMU Emergency via direct corridor")}</p>
+          <p className="text-xs text-gray-500 mt-1">{t("To BSMMU Emergency via direct corridor", "সরাসরি করিডোর দিয়ে BSMMU জরুরি বিভাগে")}</p>
         </div>
       </div>
 
@@ -167,14 +167,18 @@ export default function Emergency() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-xl font-extrabold text-[#172D2A]">
-                {t("Nearby Emergency Hospitals")}
+                {t("Nearby Emergency Hospitals", "নিকটস্থ জরুরি হাসপাতালসমূহ")}
               </h2>
               <span className="text-xs bg-gray-100 text-gray-700 font-semibold px-2 py-0.5 rounded-md">
-                {DEMO_HOSPITALS.length} Centers
+                {DEMO_HOSPITALS.length} {t("Centers", "টি কেন্দ্র")}
               </span>
             </div>
             <p className="text-sm text-gray-500 mt-1">
-              Select <b>Contact</b> to call immediately, or <b>Directions</b> to open real-time Google Maps navigation.
+              {isBn ? (
+                <>সরাসরি কল করতে <b>যোগাযোগ</b> বা লাইভ Google Maps নেভিগেশনের জন্য <b>দিকনির্দেশনা</b> নির্বাচন করুন।</>
+              ) : (
+                <>Select <b>Contact</b> to call immediately, or <b>Directions</b> to open real-time Google Maps navigation.</>
+              )}
             </p>
           </div>
 
@@ -183,13 +187,13 @@ export default function Emergency() {
               <>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span className="text-emerald-800 font-bold">
-                  Device GPS: {userLocation[0].toFixed(4)}, {userLocation[1].toFixed(4)}
+                  {t("Device GPS:", "ডিভাইস GPS:")} {userLocation[0].toFixed(4)}, {userLocation[1].toFixed(4)}
                 </span>
               </>
             ) : (
               <>
                 <MapPin size={15} className="text-[#087F68]" />
-                <span>Location Anchor: Central Dhaka (Shahbagh SOS Hub)</span>
+                <span>{t("Location Anchor: Central Dhaka (Shahbagh SOS Hub)", "অবস্থান কেন্দ্র: মধ্য ঢাকা (শাহবাগ SOS হাব)")}</span>
               </>
             )}
           </div>
@@ -224,7 +228,7 @@ export default function Emergency() {
                             : "bg-rose-100 text-rose-800"
                         }`}
                       >
-                        {hospital.status}
+                        {isAvailable ? t("Available", "উপলব্ধ") : t("Limited / Full", "সীমিত / পূর্ণ")}
                       </span>
 
                       {/* Traffic Corridor Pill */}
@@ -237,10 +241,10 @@ export default function Emergency() {
                             : "bg-red-50 text-red-700 border border-red-200"
                         }`}
                       >
-                        {hospital.trafficCondition === "Clear" && "🟢 Clear Route"}
-                        {hospital.trafficCondition === "Moderate" && "🟡 Moderate Route"}
-                        {hospital.trafficCondition === "Congested" && "🔴 Traffic Delay"}
-                        {" · ETA: " + hospital.eta}
+                        {hospital.trafficCondition === "Clear" && t("🟢 Clear Route", "🟢 ফাঁকা রুট")}
+                        {hospital.trafficCondition === "Moderate" && t("🟡 Moderate Route", "🟡 মাঝারি যানজট")}
+                        {hospital.trafficCondition === "Congested" && t("🔴 Traffic Delay", "🔴 যানজট বিলম্ব")}
+                        {` · ${t("ETA:", "সময়:")} ` + hospital.eta}
                       </span>
                     </div>
 
@@ -249,43 +253,43 @@ export default function Emergency() {
                       <MapPin size={13} className="text-[#087F68] shrink-0" />
                       <span className="truncate">{hospital.address}</span>
                       <span className="text-gray-300 shrink-0">•</span>
-                      <span className="font-semibold text-gray-700 shrink-0">{hospital.distance} from you</span>
+                      <span className="font-semibold text-gray-700 shrink-0">{hospital.distance} {t("from you", "দূরে")}</span>
                       <span className="text-gray-300 shrink-0">•</span>
-                      <span className="text-gray-600 font-medium shrink-0">Hotline: {hospital.phone}</span>
+                      <span className="text-gray-600 font-medium shrink-0">{t("Hotline:", "হটলাইন:")} {hospital.phone}</span>
                     </div>
 
                     {/* Bed Capacity Badges */}
                     <div className="flex flex-wrap gap-2 pt-1">
                       <span className="text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100 px-2.5 py-1 rounded-lg flex items-center gap-1">
                         <BedDouble size={13} />
-                        ICU: <b>{hospital.icu} beds</b>
+                        ICU: <b>{hospital.icu} {t("beds", "টি শয্যা")}</b>
                       </span>
 
                       <span className="text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-100 px-2.5 py-1 rounded-lg flex items-center gap-1">
                         <ShieldCheck size={13} />
-                        CCU: <b>{hospital.ccu} beds</b>
+                        CCU: <b>{hospital.ccu} {t("beds", "টি শয্যা")}</b>
                       </span>
 
                       <span className="text-xs font-semibold bg-gray-100 text-gray-700 px-2.5 py-1 rounded-lg flex items-center gap-1">
                         <Radio size={13} className="text-[#087F68]" />
-                        DGDA Grid Verified
+                        {t("DGDA Grid Verified", "DGDA গ্রিড যাচাইকৃত")}
                       </span>
 
                       {hospital.recommended && (
                         <span className="text-xs font-semibold bg-emerald-50 text-[#087F68] border border-emerald-200 px-2.5 py-1 rounded-lg">
-                          ★ Recommended
+                          ★ {t("Recommended", "সুপারিশকৃত")}
                         </span>
                       )}
 
                       {hospital.affordable && (
                         <span className="text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg">
-                          ৳ Affordable
+                          ৳ {t("Affordable", "সাশ্রয়ী")}
                         </span>
                       )}
 
                       {hospital.testing && (
                         <span className="text-xs font-medium bg-slate-50 text-slate-600 border border-slate-200 px-2.5 py-1 rounded-lg">
-                          Tests: {hospital.testing}
+                          {t("Tests:", "টেস্ট:")} {hospital.testing}
                         </span>
                       )}
 
@@ -303,20 +307,20 @@ export default function Emergency() {
                     <button
                       onClick={() => handleLocateHospital(hospital.id)}
                       className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#087F68] rounded-xl text-xs font-bold transition border border-emerald-200 cursor-pointer whitespace-nowrap"
-                      title="Focus on Leaflet Radar Map"
+                      title={t("Focus on Leaflet Radar Map", "রাডার ম্যাপে দেখুন")}
                     >
                       <Compass size={14} />
-                      <span>View on Radar</span>
+                      <span>{t("View on Radar", "রাডারে দেখুন")}</span>
                     </button>
 
                     {/* Contact Button (Phone link) */}
                     <a
                       href={`tel:${hospital.phone.replace(/[^0-9+]/g, "")}`}
                       className="w-full flex items-center justify-center gap-1.5 px-3 py-2 border border-[#E7EFEB] bg-white hover:bg-gray-50 rounded-xl text-xs font-bold text-gray-700 transition shadow-2xs whitespace-nowrap"
-                      title={`Call ${hospital.name}`}
+                      title={`${t("Call", "কল করুন")} ${hospital.name}`}
                     >
                       <Phone size={14} className="text-[#087F68]" />
-                      <span>Contact</span>
+                      <span>{t("Contact", "যোগাযোগ")}</span>
                       <span className="text-gray-400 font-normal">({hospital.phone})</span>
                     </a>
 
@@ -326,10 +330,10 @@ export default function Emergency() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-[#087F68] hover:bg-[#066553] text-white rounded-xl text-xs font-bold transition shadow-xs whitespace-nowrap"
-                      title="Open Turn-by-Turn Navigation in Google Maps"
+                      title={t("Open Turn-by-Turn Navigation in Google Maps", "Google Maps-এ দিকনির্দেশনা খুলুন")}
                     >
                       <Navigation size={14} />
-                      <span>Directions</span>
+                      <span>{t("Directions", "দিকনির্দেশনা")}</span>
                       <ExternalLink size={12} className="opacity-75" />
                     </a>
                   </div>
@@ -346,11 +350,11 @@ export default function Emergency() {
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#087F68] inline-block"></span>
             <h2 className="text-xl font-extrabold text-[#172D2A]">
-              Dhaka Emergency Corridor Radar & Active Ambulances
+              {t("Dhaka Emergency Corridor Radar & Active Ambulances", "ঢাকা জরুরি করিডোর রাডার ও সক্রিয় অ্যাম্বুলেন্স")}
             </h2>
           </div>
           <p className="text-sm text-gray-500 mt-1">
-            Interactive Leaflet transit view showing monitored hospital locations, traffic congestion tiers, and ongoing animated ambulances with specs and instant call lines.
+            {t("Interactive Leaflet transit view showing monitored hospital locations, traffic congestion tiers, and ongoing animated ambulances with specs and instant call lines.", "পর্যবেক্ষিত হাসপাতালের অবস্থান, যানজটের স্তর এবং সক্রিয় অ্যাম্বুলেন্স ও সরাসরি কল সুবিধাসহ ইন্টারেক্টিভ রাডার ম্যাপ।")}
           </p>
         </div>
 

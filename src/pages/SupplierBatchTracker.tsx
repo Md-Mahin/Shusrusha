@@ -204,20 +204,20 @@ export default function SupplierBatchTracker() {
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <div className="flex items-center justify-between text-xs text-gray-500">
-            <span>EXPIRING (&lt; 90 DAYS)</span>
+            <span>{t("EXPIRING (< 90 DAYS)", "মেয়াদোত্তীর্ণ হচ্ছে (< ৯০ দিন)")}</span>
             <Clock size={18} className="text-orange-500" />
           </div>
           <h3 className="text-3xl font-bold mt-2 text-orange-600">{counts.Expiring}</h3>
-          <p className="text-xs text-gray-400 mt-1">Clearance recommended</p>
+          <p className="text-xs text-gray-400 mt-1">{t("Clearance recommended", "ক্লিয়ারেন্স সুপারিশকৃত")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <div className="flex items-center justify-between text-xs text-gray-500">
-            <span>CRITICAL (&lt; 30 DAYS)</span>
+            <span>{t("CRITICAL (< 30 DAYS)", "জরুরি (< ৩০ দিন)")}</span>
             <AlertTriangle size={18} className="text-red-500" />
           </div>
           <h3 className="text-3xl font-bold mt-2 text-red-600">{counts.Critical}</h3>
-          <p className="text-xs text-gray-400 mt-1">Action required immediately</p>
+          <p className="text-xs text-gray-400 mt-1">{t("Action required immediately", "তাৎক্ষণিক ব্যবস্থা প্রয়োজন")}</p>
         </div>
       </section>
 
@@ -229,10 +229,13 @@ export default function SupplierBatchTracker() {
           </div>
           <div>
             <h3 className="font-bold text-sm text-[#172D2A]">
-              Shusrusha Expiry Loss Mitigation Strategy
+              {t("Shusrusha Expiry Loss Mitigation Strategy", "শুশ্রূষা মেয়াদোত্তীর্ণজনিত ক্ষতি হ্রাস কৌশল")}
             </h3>
             <p className="text-xs text-gray-500 mt-1 max-w-2xl leading-relaxed">
-              When batches enter the 90-day expiration window, Shusrusha automatically prompts high-turnover charitable clinics and hospital emergency dispensaries to purchase them at a 20-30% discount, recovering wholesale capital and preventing medical waste.
+              {t(
+                "When batches enter the 90-day expiration window, Shusrusha automatically prompts high-turnover charitable clinics and hospital emergency dispensaries to purchase them at a 20-30% discount, recovering wholesale capital and preventing medical waste.",
+                "কোনো ব্যাচের মেয়াদ ৯০ দিনের মধ্যে এলে শুশ্রূষা স্বয়ংক্রিয়ভাবে দাতব্য ক্লিনিক ও হাসপাতালের জরুরি ডিসপেনসারিতে ২০–৩০% ছাড়ে বিক্রির প্রস্তাব পাঠায়, যা পাইকারি মূলধন রক্ষা করে ও অপচয় কমায়।"
+              )}
             </p>
           </div>
         </div>
@@ -240,7 +243,7 @@ export default function SupplierBatchTracker() {
         <div className="flex items-center gap-2 self-start md:self-center shrink-0">
           <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-green-50 text-[#087F68] border border-green-200 flex items-center gap-1.5">
             <ShieldCheck size={14} />
-            <span>DGDA 100% Genuine Seals</span>
+            <span>{t("DGDA 100% Genuine Seals", "DGDA ১০০% আসল সিল")}</span>
           </span>
         </div>
       </section>
@@ -258,7 +261,7 @@ export default function SupplierBatchTracker() {
                   : "bg-gray-50 text-gray-600 hover:bg-gray-100"
               }`}
             >
-              {tab} ({counts[tab]})
+              {tab === "All" ? t("All", "সব") : tab === "Safe" ? t("Safe", "নিরাপদ") : tab === "Expiring" ? t("Expiring", "আসন্ন মেয়াদ") : t("Critical", "সংকটপূর্ণ")} ({counts[tab]})
             </button>
           ))}
         </div>
@@ -268,7 +271,7 @@ export default function SupplierBatchTracker() {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search batch #, medicine, or pharma..."
+            placeholder={t("Search batch #, medicine, or pharma...", "ব্যাচ #, ওষুধ বা কোম্পানি খুঁজুন...")}
             className="bg-transparent outline-none text-xs w-full text-gray-700"
           />
         </div>
@@ -280,13 +283,13 @@ export default function SupplierBatchTracker() {
           <table className="w-full text-left text-xs">
             <thead className="bg-[#F5FAF8] border-b border-[#E7EFEB] text-gray-500 uppercase font-semibold">
               <tr>
-                <th className="px-5 py-4">Batch Number</th>
-                <th className="px-4 py-4">Medicine & Manufacturer</th>
-                <th className="px-4 py-4">Mfg / Exp Date</th>
-                <th className="px-4 py-4">Countdown</th>
-                <th className="px-4 py-4">Quantity</th>
-                <th className="px-4 py-4">DGDA Status</th>
-                <th className="px-4 py-4 text-right">Clearance Action</th>
+                <th className="px-5 py-4">{t("Batch Number", "ব্যাচ নম্বর")}</th>
+                <th className="px-4 py-4">{t("Medicine & Manufacturer", "ওষুধ ও প্রস্তুতকারক")}</th>
+                <th className="px-4 py-4">{t("Mfg / Exp Date", "উৎপাদন / মেয়াদ")}</th>
+                <th className="px-4 py-4">{t("Countdown", "বাকি সময়")}</th>
+                <th className="px-4 py-4">{t("Quantity", "পরিমাণ")}</th>
+                <th className="px-4 py-4">{t("DGDA Status", "DGDA অবস্থা")}</th>
+                <th className="px-4 py-4 text-right">{t("Clearance Action", "ক্লিয়ারেন্স ব্যবস্থা")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EEF2F0]">
@@ -314,16 +317,16 @@ export default function SupplierBatchTracker() {
                           : "bg-red-50 text-red-700"
                       }`}
                     >
-                      {batch.daysRemaining} days remaining
+                      {batch.daysRemaining} {t("days remaining", "দিন বাকি")}
                     </span>
                   </td>
                   <td className="px-4 py-4 font-semibold text-gray-800">
-                    {batch.stockUnits.toLocaleString()} units
+                    {batch.stockUnits.toLocaleString()} {t("units", "টি")}
                   </td>
                   <td className="px-4 py-4">
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
                       <ShieldCheck size={12} />
-                      Verified
+                      {t("Verified", "যাচাইকৃত")}
                     </span>
                   </td>
                   <td className="px-4 py-4 text-right">
@@ -335,7 +338,7 @@ export default function SupplierBatchTracker() {
                           : "border border-gray-200 text-gray-600 hover:bg-gray-50"
                       }`}
                     >
-                      {batch.discountFlag ? "Flagged: 25% Off" : "Offer Clearance"}
+                      {batch.discountFlag ? t("Flagged: 25% Off", "চিহ্নিত: ২৫% ছাড়") : t("Offer Clearance", "ক্লিয়ারেন্স অফার")}
                     </button>
                   </td>
                 </tr>

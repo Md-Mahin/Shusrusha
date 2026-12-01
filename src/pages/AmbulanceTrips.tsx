@@ -133,7 +133,7 @@ export default function AmbulanceTrips() {
                     : "bg-gray-50 text-gray-600 hover:bg-gray-100 border border-gray-200"
                 }`}
               >
-                {st}
+                {st === "All" ? t("All", "সব") : st === "Dispatched" ? t("Dispatched", "প্রেরিত") : t("Completed", "সম্পন্ন")}
               </button>
             ))}
           </div>
@@ -161,7 +161,7 @@ export default function AmbulanceTrips() {
                       : "bg-emerald-100 text-emerald-700"
                   }`}
                 >
-                  {trip.status}
+                  {trip.status === "Dispatched" ? t("Dispatched", "প্রেরিত") : t("Completed", "সম্পন্ন")}
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-black bg-gray-100 text-gray-800">
                   {trip.fare}
@@ -172,11 +172,11 @@ export default function AmbulanceTrips() {
             <div className="space-y-2 text-xs">
               <div className="flex items-start gap-2">
                 <MapPin size={14} className="text-blue-500 shrink-0 mt-0.5" />
-                <span className="text-gray-700"><b>Pickup:</b> {trip.pickup}</span>
+                <span className="text-gray-700"><b>{t("Pickup:", "পিকআপ:")}</b> {trip.pickup}</span>
               </div>
               <div className="flex items-start gap-2">
                 <Navigation size={14} className="text-rose-500 shrink-0 mt-0.5" />
-                <span className="text-gray-700"><b>Hospital:</b> {trip.destination}</span>
+                <span className="text-gray-700"><b>{t("Hospital:", "হাসপাতাল:")}</b> {trip.destination}</span>
               </div>
             </div>
 

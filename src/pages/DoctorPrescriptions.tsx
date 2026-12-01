@@ -21,7 +21,7 @@ interface PrescribedMed {
 }
 
 export default function DoctorPrescriptions() {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const patientName = "Mahin Rahman (24y, Male)";
   const diagnosis = "Atypical Non-Cardiac Chest Discomfort, Mild Stress Tachycardia";
   const [meds, setMeds] = useState<PrescribedMed[]>([
@@ -111,7 +111,7 @@ export default function DoctorPrescriptions() {
       {savedSuccess && (
         <div className="p-4 rounded-2xl bg-[#DFF5EE] border border-[#087F68]/30 text-[#087F68] text-xs sm:text-sm font-bold flex items-center gap-2">
           <CheckCircle2 size={18} />
-          <span>E-Prescription successfully signed and synced to Patient Record and Lazz Pharma network!</span>
+          <span>{t("E-Prescription successfully signed and synced to Patient Record and Lazz Pharma network!", "ই-প্রেসক্রিপশন সফলভাবে স্বাক্ষরিত হয়ে রোগীর রেকর্ড এবং Lazz Pharma নেটওয়ার্কে যুক্ত হয়েছে!")}</span>
         </div>
       )}
 
@@ -126,7 +126,7 @@ export default function DoctorPrescriptions() {
               <p className="text-[11px] text-gray-400">National Heart Foundation & Hospital, Dhaka</p>
             </div>
             <div className="text-right text-xs text-gray-400">
-              <span className="font-bold text-gray-700 block">Date: Nov 29, 2026</span>
+              <span className="font-bold text-gray-700 block">{t("Date:", "তারিখ:")} Nov 29, 2026</span>
               <span>Rx ID: #SHU-88219</span>
             </div>
           </div>
@@ -134,11 +134,11 @@ export default function DoctorPrescriptions() {
           {/* Patient Details */}
           <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <span className="text-gray-400 block font-semibold">Patient:</span>
+              <span className="text-gray-400 block font-semibold">{t("Patient:", "রোগী:")}</span>
               <span className="font-black text-gray-800">{patientName}</span>
             </div>
             <div>
-              <span className="text-gray-400 block font-semibold">Clinical Impression:</span>
+              <span className="text-gray-400 block font-semibold">{t("Clinical Impression:", "রোগ নির্ণয়:")}</span>
               <span className="font-bold text-gray-700">{diagnosis}</span>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function DoctorPrescriptions() {
                       <span className="text-[10px] text-gray-400">({med.generic})</span>
                     </div>
                     <p className="text-gray-600 pl-7">
-                      <b>Dose:</b> {med.frequency} • {med.duration} • <i>{med.instruction}</i>
+                      <b>{t("Dose:", "ডোজ:")}</b> {med.frequency} • {med.duration} • <i>{med.instruction}</i>
                     </p>
                   </div>
 
@@ -182,7 +182,9 @@ export default function DoctorPrescriptions() {
           <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/60 text-emerald-900 text-xs flex items-center gap-2.5">
             <ShieldCheck size={16} className="text-[#087F68] shrink-0" />
             <span>
-              <b>Gemini Interaction Screening:</b> Zero contraindications detected between Seclo 20mg and Napa Extend. Safe for cardiac patient.
+              {isBn
+                ? <><b>Gemini ইন্টারঅ্যাকশন স্ক্রিনিং:</b> Seclo 20mg এবং Napa Extend-এর মধ্যে কোনো পার্শ্বপ্রতিক্রিয়া পাওয়া যায়নি। হৃদরোগীর জন্য নিরাপদ।</>
+                : <><b>Gemini Interaction Screening:</b> Zero contraindications detected between Seclo 20mg and Napa Extend. Safe for cardiac patient.</>}
             </span>
           </div>
         </div>
@@ -191,61 +193,61 @@ export default function DoctorPrescriptions() {
         <div className="lg:col-span-5 bg-white border border-[#E7EFEB] rounded-3xl p-6 shadow-xs space-y-4">
           <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
             <Plus size={18} className="text-[#087F68]" />
-            <h4 className="font-extrabold text-base text-[#172D2A]">Add Medicine to Rx</h4>
+            <h4 className="font-extrabold text-base text-[#172D2A]">{t("Add Medicine to Rx", "প্রেসক্রিপশনে ওষুধ যোগ করুন")}</h4>
           </div>
 
           <form onSubmit={handleAddMed} className="space-y-3.5 text-xs">
             <div className="space-y-1">
-              <label className="font-bold text-gray-700 block">Medicine Brand Name:</label>
+              <label className="font-bold text-gray-700 block">{t("Medicine Brand Name:", "ওষুধের ব্র্যান্ড নাম:")}</label>
               <input
                 type="text"
                 value={newMedName}
                 onChange={(e) => setNewMedName(e.target.value)}
-                placeholder="e.g. Ace Plus / Azithromycin 500mg"
+                placeholder={t("e.g. Ace Plus / Azithromycin 500mg", "যেমন: Ace Plus / Azithromycin 500mg")}
                 className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs font-semibold"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
-                <label className="font-bold text-gray-700 block">Strength:</label>
+                <label className="font-bold text-gray-700 block">{t("Strength:", "মাত্রা:")}</label>
                 <input
                   type="text"
                   value={newDosage}
                   onChange={(e) => setNewDosage(e.target.value)}
-                  placeholder="e.g. 500mg"
+                  placeholder={t("e.g. 500mg", "যেমন: 500mg")}
                   className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-gray-700 block">Frequency:</label>
+                <label className="font-bold text-gray-700 block">{t("Frequency:", "খাওয়ার নিয়ম:")}</label>
                 <select
                   value={newFreq}
                   onChange={(e) => setNewFreq(e.target.value)}
                   className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs font-semibold"
                 >
-                  <option value="1 + 0 + 1">1 + 0 + 1 (Twice daily)</option>
-                  <option value="1 + 1 + 1">1 + 1 + 1 (Thrice daily)</option>
-                  <option value="1 + 0 + 0">1 + 0 + 0 (Morning)</option>
-                  <option value="0 + 0 + 1">0 + 0 + 1 (Bedtime)</option>
-                  <option value="1 SOS">1 SOS (As needed)</option>
+                  <option value="1 + 0 + 1">{isBn ? "১ + ০ + ১ (দৈনিক ২ বার)" : "1 + 0 + 1 (Twice daily)"}</option>
+                  <option value="1 + 1 + 1">{isBn ? "১ + ১ + ১ (দৈনিক ৩ বার)" : "1 + 1 + 1 (Thrice daily)"}</option>
+                  <option value="1 + 0 + 0">{isBn ? "১ + ০ + ০ (সকালে)" : "1 + 0 + 0 (Morning)"}</option>
+                  <option value="0 + 0 + 1">{isBn ? "০ + ০ + ১ (রাতে)" : "0 + 0 + 1 (Bedtime)"}</option>
+                  <option value="1 SOS">{isBn ? "১ SOS (প্রয়োজনে)" : "1 SOS (As needed)"}</option>
                 </select>
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-gray-700 block">Duration:</label>
+              <label className="font-bold text-gray-700 block">{t("Duration:", "মেয়াদ:")}</label>
               <select
                 value={newDuration}
                 onChange={(e) => setNewDuration(e.target.value)}
                 className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 outline-none focus:border-[#087F68] text-xs font-semibold"
               >
-                <option value="5 days">5 days</option>
-                <option value="7 days">7 days</option>
-                <option value="14 days">14 days</option>
-                <option value="1 month">1 month</option>
-                <option value="Continue">Continue indefinitely</option>
+                <option value="5 days">{isBn ? "৫ দিন" : "5 days"}</option>
+                <option value="7 days">{isBn ? "৭ দিন" : "7 days"}</option>
+                <option value="14 days">{isBn ? "১৪ দিন" : "14 days"}</option>
+                <option value="1 month">{isBn ? "১ মাস" : "1 month"}</option>
+                <option value="Continue">{isBn ? "চলমান রাখুন" : "Continue indefinitely"}</option>
               </select>
             </div>
 
@@ -254,13 +256,13 @@ export default function DoctorPrescriptions() {
               className="w-full py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
             >
               <Plus size={14} />
-              <span>Add to Prescription</span>
+              <span>{t("Add to Prescription", "প্রেসক্রিপশনে যোগ করুন")}</span>
             </button>
           </form>
 
           {/* Quick Frequent Meds */}
           <div className="pt-3 border-t border-gray-100 space-y-2 text-xs">
-            <span className="font-bold text-gray-400 text-[11px] uppercase block">Frequent Cardiology Meds:</span>
+            <span className="font-bold text-gray-400 text-[11px] uppercase block">{t("Frequent Cardiology Meds:", "নিয়মিত কার্ডিওলজি ওষুধ:")}</span>
             <div className="flex flex-wrap gap-1.5">
               {[
                 { name: "Telmisartan 40mg", dose: "40mg" },

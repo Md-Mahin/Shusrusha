@@ -271,31 +271,31 @@ export default function SupplierInventory() {
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <div className="flex items-center justify-between text-gray-500 text-xs">
-            <span>ACTIVE SKUS</span>
+            <span>{t("ACTIVE SKUS", "সক্রিয় SKU")}</span>
             <Package size={18} className="text-[#087F68]" />
           </div>
           <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">{totalSKUs}</h3>
-          <p className="text-xs text-gray-400 mt-1">Registered pharmaceuticals</p>
+          <p className="text-xs text-gray-400 mt-1">{t("Registered pharmaceuticals", "নিবন্ধিত ফার্মাসিউটিক্যালস")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <div className="flex items-center justify-between text-gray-500 text-xs">
-            <span>TOTAL STOCK CARTONS</span>
+            <span>{t("TOTAL STOCK CARTONS", "মোট মজুত কার্টন")}</span>
             <Boxes size={18} className="text-blue-600" />
           </div>
           <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">
             {inventory.reduce((sum, item) => sum + item.stockCartons, 0).toLocaleString()}
           </h3>
-          <p className="text-xs text-gray-400 mt-1">Stored across central depot</p>
+          <p className="text-xs text-gray-400 mt-1">{t("Stored across central depot", "কেন্দ্রীয় ডিপোতে সংরক্ষিত")}</p>
         </div>
 
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <div className="flex items-center justify-between text-gray-500 text-xs">
-            <span>LOW BUFFER ALERTS</span>
+            <span>{t("LOW BUFFER ALERTS", "কম বাফার সতর্কতা")}</span>
             <AlertTriangle size={18} className="text-orange-500" />
           </div>
           <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">{lowBufferCount}</h3>
-          <p className="text-xs text-gray-400 mt-1">Require manufacturer restock</p>
+          <p className="text-xs text-gray-400 mt-1">{t("Require manufacturer restock", "প্রস্তুতকারকের রিস্টক প্রয়োজন")}</p>
         </div>
       </section>
 
@@ -314,7 +314,7 @@ export default function SupplierInventory() {
                     : "bg-gray-50 text-gray-600 hover:bg-gray-100"
                 }`}
               >
-                {cat}
+                {t(cat)}
               </button>
             ))}
           </div>
@@ -325,7 +325,7 @@ export default function SupplierInventory() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name, generic, or pharma..."
+              placeholder={t("Search by name, generic, or pharma...", "নাম, জেনেরিক বা কোম্পানি খুঁজুন...")}
               className="bg-transparent outline-none text-xs w-full text-gray-700"
             />
           </div>
@@ -338,13 +338,13 @@ export default function SupplierInventory() {
           <table className="w-full text-left text-xs">
             <thead className="bg-[#F5FAF8] border-b border-[#E7EFEB] text-gray-500 uppercase font-semibold">
               <tr>
-                <th className="px-5 py-4">Medicine & Generic</th>
-                <th className="px-4 py-4">Manufacturer</th>
-                <th className="px-4 py-4">Category</th>
-                <th className="px-4 py-4">Depot Stock</th>
-                <th className="px-4 py-4">Wholesale Price</th>
+                <th className="px-5 py-4">{t("Medicine & Generic", "ওষুধ ও জেনেরিক")}</th>
+                <th className="px-4 py-4">{t("Manufacturer", "প্রস্তুতকারক")}</th>
+                <th className="px-4 py-4">{t("Category", "ধরন")}</th>
+                <th className="px-4 py-4">{t("Depot Stock", "ডিপো মজুত")}</th>
+                <th className="px-4 py-4">{t("Wholesale Price", "পাইকারি মূল্য")}</th>
                 <th className="px-4 py-4">MOQ</th>
-                <th className="px-4 py-4 text-right">Actions</th>
+                <th className="px-4 py-4 text-right">{t("Actions", "কার্যক্রম")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EEF2F0]">
@@ -365,7 +365,7 @@ export default function SupplierInventory() {
                   <td className="px-4 py-4">
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-gray-800">
-                        {item.stockCartons.toLocaleString()} cartons
+                        {item.stockCartons.toLocaleString()} {t("cartons", "কার্টন")}
                       </span>
                       <span
                         className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
@@ -376,29 +376,29 @@ export default function SupplierInventory() {
                             : "bg-red-50 text-red-700"
                         }`}
                       >
-                        {item.status}
+                        {item.status === "Plentiful" ? t("Plentiful", "পর্যাপ্ত") : item.status === "Adequate" ? t("Adequate", "স্বাভাবিক") : t("Low Buffer", "কম বাফার")}
                       </span>
                     </div>
                   </td>
                   <td className="px-4 py-4 font-semibold text-[#087F68]">
-                    ৳{item.wholesalePrice} <span className="text-gray-400 font-normal">/ unit</span>
+                    ৳{item.wholesalePrice} <span className="text-gray-400 font-normal">/ {t("unit", "ইউনিট")}</span>
                   </td>
                   <td className="px-4 py-4 text-gray-600 font-medium">
-                    {item.moq} boxes
+                    {item.moq} {t("boxes", "বক্স")}
                   </td>
                   <td className="px-4 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => handleEdit(item)}
                         className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition"
-                        title="Edit product"
+                        title={t("Edit product", "পণ্য সম্পাদনা")}
                       >
                         <Pencil size={15} />
                       </button>
                       <button
                         onClick={() => handleDelete(item.id)}
                         className="p-1.5 rounded-lg text-red-400 hover:text-red-700 hover:bg-red-50 transition"
-                        title="Remove product"
+                        title={t("Remove product", "পণ্য সরান")}
                       >
                         <Trash2 size={15} />
                       </button>
@@ -417,7 +417,7 @@ export default function SupplierInventory() {
           <div className="bg-white rounded-2xl w-full max-w-lg p-6 space-y-5 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-[#172D2A]">
-                {editingId ? "Edit Wholesale SKU" : "Add New Wholesale SKU"}
+                {editingId ? t("Edit Wholesale SKU", "পাইকারি SKU সম্পাদনা") : t("Add New Wholesale SKU", "নতুন পাইকারি SKU যোগ করুন")}
               </h3>
               <button
                 onClick={resetForm}
@@ -430,26 +430,26 @@ export default function SupplierInventory() {
             <form onSubmit={handleSave} className="space-y-4 text-xs">
               <div>
                 <label className="block font-semibold text-gray-700 mb-1">
-                  Medicine Brand Name
+                  {t("Medicine Brand Name", "ওষুধের ব্র্যান্ড নাম")}
                 </label>
                 <input
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g., Napa 500mg, Seclo 20mg"
+                  placeholder={t("e.g., Napa 500mg, Seclo 20mg", "যেমন: Napa 500mg, Seclo 20mg")}
                   className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68]"
                 />
               </div>
 
               <div>
                 <label className="block font-semibold text-gray-700 mb-1">
-                  Generic Composition
+                  {t("Generic Composition", "জেনেরিক উপাদান")}
                 </label>
                 <input
                   required
                   value={generic}
                   onChange={(e) => setGeneric(e.target.value)}
-                  placeholder="e.g., Paracetamol, Omeprazole"
+                  placeholder={t("e.g., Paracetamol, Omeprazole", "যেমন: Paracetamol, Omeprazole")}
                   className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68]"
                 />
               </div>
@@ -457,7 +457,7 @@ export default function SupplierInventory() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    Category
+                    {t("Category", "ধরন")}
                   </label>
                   <select
                     value={category}
@@ -465,14 +465,14 @@ export default function SupplierInventory() {
                     className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#087F68] bg-white"
                   >
                     {categories.filter((c) => c !== "All").map((c) => (
-                      <option key={c} value={c}>{c}</option>
+                      <option key={c} value={c}>{t(c)}</option>
                     ))}
                   </select>
                 </div>
 
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    Manufacturer
+                    {t("Manufacturer", "প্রস্তুতকারক")}
                   </label>
                   <input
                     required
@@ -486,7 +486,7 @@ export default function SupplierInventory() {
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    Stock (Cartons)
+                    {t("Stock (Cartons)", "মজুত (কার্টন)")}
                   </label>
                   <input
                     type="number"
@@ -500,7 +500,7 @@ export default function SupplierInventory() {
 
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    Price (৳/unit)
+                    {t("Price (৳/unit)", "মূল্য (৳/ইউনিট)")}
                   </label>
                   <input
                     type="number"
@@ -514,7 +514,7 @@ export default function SupplierInventory() {
 
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    MOQ (Boxes)
+                    {t("MOQ (Boxes)", "MOQ (বক্স)")}
                   </label>
                   <input
                     type="number"
@@ -533,13 +533,13 @@ export default function SupplierInventory() {
                   onClick={resetForm}
                   className="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 font-semibold hover:bg-gray-50 transition"
                 >
-                  Cancel
+                  {t("Cancel", "বাতিল")}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white font-semibold transition"
                 >
-                  {editingId ? "Save Changes" : "Create SKU"}
+                  {editingId ? t("Save Changes", "পরিবর্তন সংরক্ষণ") : t("Create SKU", "SKU তৈরি করুন")}
                 </button>
               </div>
             </form>

@@ -21,7 +21,7 @@ const suggestions = [
 ];
 
 export default function AIAssistant() {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const [message, setMessage] = useState("");
   const [conversation, setConversation] = useState<
     { role: "user" | "assistant"; text: string }[]
@@ -35,7 +35,9 @@ export default function AIAssistant() {
       { role: "user", text: text.trim() },
       {
         role: "assistant",
-        text: "This is a demonstration response. The AI assistant is not connected yet. During the development phase, this area will provide carefully designed health information and medical report summaries."
+        text: isBn
+          ? "এটি একটি প্রদর্শনী উত্তর। AI অ্যাসিস্ট্যান্ট এখনো লাইভ সার্ভারে সংযুক্ত নয়। পূর্ণাঙ্গ সংস্করণে এখানে আপনার স্বাস্থ্য তথ্য ও মেডিকেল রিপোর্টের সারসংক্ষেপ প্রদান করা হবে।"
+          : "This is a demonstration response. The AI assistant is not connected yet. During the development phase, this area will provide carefully designed health information and medical report summaries."
       }
     ]);
 
@@ -110,14 +112,14 @@ export default function AIAssistant() {
           </div>
 
           <div>
-            <h3 className="font-bold text-gray-800">Chat with Shusrusha AI</h3>
+            <h3 className="font-bold text-gray-800">{t("Chat with Shusrusha AI", "শুশ্রূষা এআই-এর সাথে চ্যাট করুন")}</h3>
             <p className="text-xs text-gray-400">
-              Interactive interface demonstration
+              {t("Interactive interface demonstration", "ইন্টারেক্টিভ ইন্টারফেস প্রদর্শনী")}
             </p>
           </div>
 
           <span className="ml-auto text-xs bg-orange-50 text-orange-600 px-3 py-2 rounded-lg">
-            Demo mode
+            {t("Demo mode", "ডেমো মোড")}
           </span>
         </div>
 
@@ -130,23 +132,31 @@ export default function AIAssistant() {
               </div>
 
               <h3 className="font-bold text-gray-800 mt-4">
-                Hello! How can I help you?
+                {t("Hello! How can I help you?", "হ্যালো! আমি আপনাকে কীভাবে সাহায্য করতে পারি?")}
               </h3>
 
               <p className="text-sm text-gray-400 mt-2">
-                Choose a sample prompt to explore this prototype.
+                {t("Choose a sample prompt to explore this prototype.", "এই প্রোটোটাইপটি দেখতে নিচের একটি নমুনা প্রশ্ন নির্বাচন করুন।")}
               </p>
 
               <div className="flex flex-col gap-2 mt-6">
-                {suggestions.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    onClick={() => handleSend(suggestion)}
-                    className="text-left text-sm border border-[#E7EFEB] hover:bg-[#F5FAF8] p-3 rounded-xl text-gray-600 transition"
-                  >
-                    {suggestion}
-                  </button>
-                ))}
+                {suggestions.map((suggestion) => {
+                  const localizedSuggestion =
+                    suggestion === "Explain my blood test report"
+                      ? t(suggestion, "আমার রক্ত পরীক্ষার রিপোর্টটি বুঝিয়ে দিন")
+                      : suggestion === "What does blood pressure mean?"
+                      ? t(suggestion, "রক্তচাপ বা ব্লাড প্রেসার বলতে কী বোঝায়?")
+                      : t(suggestion, "আমি কীভাবে আমার স্বাস্থ্য রেকর্ড গুছিয়ে রাখব?");
+                  return (
+                    <button
+                      key={suggestion}
+                      onClick={() => handleSend(localizedSuggestion)}
+                      className="text-left text-sm border border-[#E7EFEB] hover:bg-[#F5FAF8] p-3 rounded-xl text-gray-600 transition"
+                    >
+                      {localizedSuggestion}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -199,7 +209,7 @@ export default function AIAssistant() {
 
           <label
             className="bg-[#E5F5EF] hover:bg-[#d2efe5] text-[#087F68] px-3 py-3 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0 transition"
-            title="Upload lab report for AI summary & doctor overview"
+            title={t("Upload lab report for AI summary & doctor overview", "AI সারসংক্ষেপ ও ডাক্তারের ওভারভিউর জন্য ল্যাব রিপোর্ট আপলোড করুন")}
           >
             <Upload size={16} />
             <span className="hidden sm:inline">{t("Lab Report", "ল্যাব রিপোর্ট")}</span>
@@ -212,10 +222,15 @@ export default function AIAssistant() {
                 if (!file) return;
                 setConversation((prev) => [
                   ...prev,
-                  { role: "user", text: `Uploaded lab report: ${file.name}` },
+                  {
+                    role: "user",
+                    text: isBn ? `ল্যাব রিপোর্ট আপলোড করা হয়েছে: ${file.name}` : `Uploaded lab report: ${file.name}`
+                  },
                   {
                     role: "assistant",
-                    text: `Summary (${file.name}): Values within reference range except mild borderline markers. Quick suggestion: Stay hydrated & follow up with Dr. Ayesha Rahman (ready for doctor overview).`,
+                    text: isBn
+                      ? `সারসংক্ষেপ (${file.name}): অধিকাংশ মান স্বাভাবিক সীমার মধ্যে রয়েছে, কিছু সূচক সামান্য বর্ডারলাইন। দ্রুত পরামর্শ: পর্যাপ্ত পানি পান করুন এবং Dr. Ayesha Rahman-এর সাথে ফলো-আপ করুন (ডাক্তারের ওভারভিউর জন্য প্রস্তুত)।`
+                      : `Summary (${file.name}): Values within reference range except mild borderline markers. Quick suggestion: Stay hydrated & follow up with Dr. Ayesha Rahman (ready for doctor overview).`,
                   },
                 ]);
                 e.target.value = "";
@@ -236,9 +251,17 @@ export default function AIAssistant() {
       <div className="flex items-start gap-3 bg-orange-50 border border-orange-100 rounded-xl p-4">
         <AlertTriangle size={19} className="text-orange-600 shrink-0 mt-0.5" />
         <p className="text-xs text-orange-800 leading-relaxed">
-          <strong>Medical safety notice:</strong> This is a UI demonstration,
-          not a medical advice service. It does not analyze reports or diagnose
-          conditions. For urgent symptoms, seek immediate professional care.
+          {isBn ? (
+            <>
+              <strong>চিকিৎসা নিরাপত্তাবিষয়ক নোটিশ:</strong> এটি শুধুমাত্র একটি UI প্রদর্শনী, সরাসরি চিকিৎসাসেবা নয়। এটি রিপোর্ট বিশ্লেষণ বা রোগ নির্ণয় করে না। জরুরি উপসর্গের জন্য দ্রুত বিশেষজ্ঞ চিকিৎসকের শরণাপন্ন হোন।
+            </>
+          ) : (
+            <>
+              <strong>Medical safety notice:</strong> This is a UI demonstration,
+              not a medical advice service. It does not analyze reports or diagnose
+              conditions. For urgent symptoms, seek immediate professional care.
+            </>
+          )}
         </p>
       </div>
 

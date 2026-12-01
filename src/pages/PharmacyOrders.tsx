@@ -108,9 +108,9 @@ export default function PharmacyOrders() {
               <Search size={18} className="text-gray-400" />
               <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("Search orders...", "অর্ডার খুঁজুন...")} className="bg-transparent outline-none text-sm w-full" />
             </label>
-            <label className="sr-only" htmlFor="order-status-filter">Filter orders by status</label>
+            <label className="sr-only" htmlFor="order-status-filter">{t("Filter orders by status", "অবস্থা অনুযায়ী অর্ডার ফিল্টার")}</label>
             <select id="order-status-filter" value={filter} onChange={(event) => setFilter(event.target.value as OrderFilter)} className="border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white">
-              <option>All</option>{statuses.map((status) => <option key={status}>{status}</option>)}
+              <option value="All">{t("All", "সব")}</option>{statuses.map((status) => <option key={status} value={status}>{t(status)}</option>)}
             </select>
           </div>
         </div>
@@ -124,30 +124,30 @@ export default function PharmacyOrders() {
                   <div>
                     <h3 className="font-bold text-[#172D2A]">{order.id}</h3>
                     <p className="text-sm text-gray-600 mt-1">{order.customer}</p>
-                    <p className="text-sm text-gray-500 mt-1">{order.medicine} · {order.quantity} units</p>
+                    <p className="text-sm text-gray-500 mt-1">{order.medicine} · {order.quantity} {t("units", "টি")}</p>
                     <p className="text-xs text-gray-400 mt-1">{order.date}</p>
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="mr-2">
-                    <p className="text-xs text-gray-400">Order total</p>
+                    <p className="text-xs text-gray-400">{t("Order total", "মোট মূল্য")}</p>
                     <p className="font-bold text-[#172D2A]">৳{order.total.toFixed(2)}</p>
                   </div>
-                  <span className={`text-xs px-3 py-2 rounded-lg font-medium ${statusStyle(order.status)}`}>{order.status}</span>
+                  <span className={`text-xs px-3 py-2 rounded-lg font-medium ${statusStyle(order.status)}`}>{t(order.status)}</span>
                   <label className="sr-only" htmlFor={`order-${order.id}-status`}>Update {order.id} status</label>
                   <select id={`order-${order.id}-status`} value={order.status} onChange={(event) => updateStatus(order.id, event.target.value as OrderStatus)} className="border border-gray-200 rounded-lg p-2 text-xs bg-white">
-                    {statuses.map((status) => <option key={status}>{status}</option>)}
+                    {statuses.map((status) => <option key={status} value={status}>{t(status)}</option>)}
                   </select>
                 </div>
               </div>
             </article>
           ))}
           {filteredOrders.length === 0 && (
-            <div className="text-center py-10 text-gray-400"><XCircle size={28} className="mx-auto mb-2" />No orders match your search and filter.</div>
+            <div className="text-center py-10 text-gray-400"><XCircle size={28} className="mx-auto mb-2" />{t("No orders match your search and filter.", "আপনার অনুসন্ধান ও ফিল্টারের সাথে কোনো অর্ডার মেলেনি।")}</div>
           )}
         </div>
       </section>
-      <p className="text-xs text-gray-400">Demo orders only. No real customers, payments, or deliveries are connected. Status changes reset when the page reloads.</p>
+      <p className="text-xs text-gray-400">{t("Demo orders only. No real customers, payments, or deliveries are connected. Status changes reset when the page reloads.", "শুধুমাত্র ডেমো অর্ডার। কোনো বাস্তব গ্রাহক, পেমেন্ট বা ডেলিভারি সংযুক্ত নয়। পেজ রিলোড করলে পরিবর্তন রিসেট হবে।")}</p>
     </div>
   );
 }

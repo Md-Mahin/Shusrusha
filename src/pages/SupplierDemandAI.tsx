@@ -128,10 +128,10 @@ export default function SupplierDemandAI() {
           <CheckCircle2 className="text-[#087F68] shrink-0" size={20} />
           <div>
             <p className="font-semibold text-xs text-[#172D2A]">
-              Manufacturer Reorder Drafted via Gemini AI!
+              {t("Manufacturer Reorder Drafted via Gemini AI!", "Gemini AI-এর মাধ্যমে প্রস্তুতকারকের রিঅর্ডার খসড়া তৈরি হয়েছে!")}
             </p>
             <p className="text-[11px] text-gray-600 mt-0.5">
-              Drafted 1,200 cartons Normal Saline (Beximco) + 600 cartons Napa Extend based on predicted demand curve.
+              {t("Drafted 1,200 cartons Normal Saline (Beximco) + 600 cartons Napa Extend based on predicted demand curve.", "চাহিদার পূর্বাভাস অনুযায়ী 1,200 কার্টন Normal Saline (Beximco) + 600 কার্টন Napa Extend-এর খসড়া তৈরি হয়েছে।")}
             </p>
           </div>
         </div>
@@ -146,14 +146,14 @@ export default function SupplierDemandAI() {
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-bold text-sm text-[#172D2A]">
-                Predictive Model: Shusrusha HealthCast v2.4
+                {t("Predictive Model: Shusrusha HealthCast v2.4", "পূর্বাভাস মডেল: Shusrusha HealthCast v2.4")}
               </h3>
               <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-[#087F68]">
-                Confidence: 94.2%
+                {t("Confidence: 94.2%", "নির্ভরযোগ্যতা: ৯৪.২%")}
               </span>
             </div>
             <p className="text-xs text-gray-500 mt-1">
-              Data streams: 42 Dhaka retail pharmacy POS logs, weather forecast APIs, and historic seasonal outbreak records.
+              {t("Data streams: 42 Dhaka retail pharmacy POS logs, weather forecast APIs, and historic seasonal outbreak records.", "তথ্যসূত্র: ঢাকার ৪২টি খুচরা ফার্মেসির POS লগ, আবহাওয়া পূর্বাভাস API এবং পূর্ববর্তী মৌসুমি প্রাদুর্ভাবের রেকর্ড।")}
             </p>
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function SupplierDemandAI() {
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
-              {tab}
+              {tab === "All" ? t("All", "সব") : tab === "Critical" ? t("Critical", "সংকটপূর্ণ") : t("Stable", "স্থিতিশীল")}
             </button>
           ))}
         </div>
@@ -221,13 +221,13 @@ export default function SupplierDemandAI() {
             <div className="space-y-2 text-xs">
               <div className="flex items-center gap-1.5 text-gray-600">
                 <MapPin size={14} className="text-[#087F68] shrink-0" />
-                <span><b>High Impact Zones:</b> {insight.affectedZones}</span>
+                <span><b>{t("High Impact Zones:", "উচ্চ প্রভাবিত এলাকা:")}</b> {insight.affectedZones}</span>
               </div>
 
               <div className="flex items-center gap-1.5 text-gray-600">
                 <Pill size={14} className="text-[#087F68] shrink-0" />
                 <span>
-                  <b>Target Medications:</b>{" "}
+                  <b>{t("Target Medications:", "লক্ষ্য ওষুধসমূহ:")}</b>{" "}
                   {insight.targetMeds.map((med) => (
                     <span
                       key={med}
@@ -243,7 +243,7 @@ export default function SupplierDemandAI() {
             <div className="p-3.5 rounded-xl bg-[#F5FAF8] border border-[#EEF2F0] text-xs">
               <p className="font-semibold text-[#087F68] flex items-center gap-1.5">
                 <Sparkles size={13} />
-                <span>AI Restocking Recommendation</span>
+                <span>{t("AI Restocking Recommendation", "AI রিস্টকিং পরামর্শ")}</span>
               </p>
               <p className="text-gray-600 mt-1 leading-relaxed">
                 {insight.recommendation}
@@ -257,10 +257,10 @@ export default function SupplierDemandAI() {
       <section className="bg-white border border-[#E7EFEB] rounded-2xl p-6">
         <div className="mb-5">
           <h3 className="text-lg font-bold text-[#172D2A]">
-            Dhaka Regional Pharmacy Demand Pressure
+            {t("Dhaka Regional Pharmacy Demand Pressure", "ঢাকা আঞ্চলিক ফার্মেসি চাহিদার চাপ")}
           </h3>
           <p className="text-xs text-gray-400 mt-1">
-            Real-time aggregate consumption pressure calculated across local pharmacy orders.
+            {t("Real-time aggregate consumption pressure calculated across local pharmacy orders.", "স্থানীয় ফার্মেসি অর্ডারগুলোর ভিত্তিতে হিসাবকৃত লাইভ চাহিদার চাপ।")}
           </p>
         </div>
 
@@ -290,7 +290,7 @@ export default function SupplierDemandAI() {
               </div>
 
               <p className="text-[11px] text-gray-400">
-                Primary demand drivers: {cluster.meds}
+                {t("Primary demand drivers:", "প্রধান চাহিদার ওষুধ:")} {cluster.meds}
               </p>
             </div>
           ))}

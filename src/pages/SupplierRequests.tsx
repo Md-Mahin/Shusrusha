@@ -196,7 +196,7 @@ export default function SupplierRequests() {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search pharmacy, medicine, or location..."
+            placeholder={t("Search pharmacy, medicine, or location...", "ফার্মেসি, ওষুধ বা এলাকা খুঁজুন...")}
             className="bg-transparent outline-none text-xs w-full text-gray-700"
           />
         </div>
@@ -207,8 +207,8 @@ export default function SupplierRequests() {
         {filteredOrders.length === 0 ? (
           <div className="bg-white border border-[#E7EFEB] rounded-2xl p-12 text-center text-gray-400">
             <Clock size={36} className="mx-auto mb-2 text-gray-300" />
-            <p className="font-semibold text-gray-600">No requests match your filter.</p>
-            <p className="text-xs mt-1">Try clearing your search or switching status tabs.</p>
+            <p className="font-semibold text-gray-600">{t("No requests match your filter.", "আপনার ফিল্টারের সাথে কোনো অনুরোধ মেলেনি।")}</p>
+            <p className="text-xs mt-1">{t("Try clearing your search or switching status tabs.", "অনুসন্ধান পরিষ্কার করুন বা অন্য স্ট্যাটাস ট্যাব দেখুন।")}</p>
           </div>
         ) : (
           filteredOrders.map((order) => {
@@ -232,7 +232,7 @@ export default function SupplierRequests() {
                       </span>
                       {order.priority === "Emergency" && (
                         <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200">
-                          🚨 Emergency Priority
+                          🚨 {t("Emergency Priority", "জরুরি অগ্রাধিকার")}
                         </span>
                       )}
                     </div>
@@ -255,24 +255,24 @@ export default function SupplierRequests() {
                       </div>
                       <span className="text-gray-300">|</span>
                       <div>
-                        Order Quantity: <b className="text-gray-800">{order.quantity} boxes</b>
+                        {t("Order Quantity:", "অর্ডারের পরিমাণ:")} <b className="text-gray-800">{order.quantity} {t("boxes", "বক্স")}</b>
                       </div>
                       <span className="text-gray-300">|</span>
                       <div>
-                        Total: <b className="text-[#087F68]">৳{order.total.toLocaleString()}</b>
+                        {t("Total:", "মোট:")} <b className="text-[#087F68]">৳{order.total.toLocaleString()}</b>
                       </div>
                     </div>
 
                     {/* Stock check indicator */}
                     <div className="text-[11px] flex items-center gap-1.5 pt-1">
-                      <span className="text-gray-400">Depot Availability:</span>
+                      <span className="text-gray-400">{t("Depot Availability:", "ডিপো মজুত:")}</span>
                       {hasStockShortage ? (
                         <span className="font-semibold text-red-600">
-                          ⚠️ Shortage alert: Only {order.depotAvailable} in depot!
+                          ⚠️ {t("Shortage alert: Only", "ঘাটতি সতর্কতা: ডিপোতে মাত্র")} {order.depotAvailable} {t("in depot!", "টি রয়েছে!")}
                         </span>
                       ) : (
                         <span className="font-semibold text-green-700">
-                          ✓ Adequate depot reserve ({order.depotAvailable} boxes in stock)
+                          ✓ {t("Adequate depot reserve", "পর্যাপ্ত ডিপো মজুত")} ({order.depotAvailable} {t("boxes in stock", "বক্স মজুত")})
                         </span>
                       )}
                     </div>
@@ -287,14 +287,14 @@ export default function SupplierRequests() {
                           className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition shadow-sm"
                         >
                           <CheckCircle2 size={16} />
-                          <span>Approve & Dispatch</span>
+                          <span>{t("Approve & Dispatch", "অনুমোদন ও প্রেরণ")}</span>
                         </button>
                         <button
                           onClick={() => updateStatus(order.id, "Rejected")}
                           className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold flex items-center justify-center gap-1.5 transition"
                         >
                           <XCircle size={16} />
-                          <span>Decline</span>
+                          <span>{t("Decline", "প্রত্যাখ্যান")}</span>
                         </button>
                       </>
                     ) : (
@@ -309,12 +309,12 @@ export default function SupplierRequests() {
                           {order.status === "Accepted" ? (
                             <>
                               <Truck size={14} />
-                              <span>Dispatched (Van #04)</span>
+                              <span>{t("Dispatched (Van #04)", "প্রেরিত (ভ্যান #০৪)")}</span>
                             </>
                           ) : (
                             <>
                               <XCircle size={14} />
-                              <span>Order Declined</span>
+                              <span>{t("Order Declined", "অর্ডার প্রত্যাখ্যাত")}</span>
                             </>
                           )}
                         </span>
@@ -322,7 +322,7 @@ export default function SupplierRequests() {
                           onClick={() => updateStatus(order.id, "Pending")}
                           className="text-[11px] text-gray-400 hover:text-gray-600 underline"
                         >
-                          Reset
+                          {t("Reset", "রিসেট")}
                         </button>
                       </div>
                     )}

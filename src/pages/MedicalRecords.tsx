@@ -51,7 +51,7 @@ const initialRecords = [
 ];
 
 export default function MedicalRecords() {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const [search, setSearch] = useState("");
   const [records, setRecords] = useState(initialRecords);
   const [message, setMessage] = useState("");
@@ -79,7 +79,11 @@ export default function MedicalRecords() {
 
     setRecords((previous) => [newRecord, ...previous]);
     addUploadedPrescription(file, "Dr. Sarah Ahmed, MBBS");
-    setMessage(`${file.name} uploaded and added to your Medical Records & Medication Reminders.`);
+    setMessage(
+      isBn
+        ? `${file.name} আপলোড হয়েছে এবং আপনার মেডিকেল রেকর্ড ও ওষুধের রিমাইন্ডারে যুক্ত হয়েছে।`
+        : `${file.name} uploaded and added to your Medical Records & Medication Reminders.`
+    );
     event.target.value = "";
   }
 
@@ -143,7 +147,7 @@ export default function MedicalRecords() {
         <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
           <FilePlus2 className="text-orange-500" size={23} />
           <h2 className="text-3xl font-bold mt-4">EHR</h2>
-          <p className="text-sm text-gray-500 mt-1">Digital health records</p>
+          <p className="text-sm text-gray-500 mt-1">{t("Digital health records", "ডিজিটাল স্বাস্থ্য রেকর্ড")}</p>
         </div>
       </div>
 
@@ -151,10 +155,10 @@ export default function MedicalRecords() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="text-xl font-bold text-[#172D2A]">
-              Your Reports
+              {t("Your Reports", "আপনার রিপোর্টসমূহ")}
             </h2>
             <p className="text-sm text-gray-400 mt-1">
-              Example records for prototype demonstration.
+              {t("Example records for prototype demonstration.", "প্রোটোটাইপ প্রদর্শনের জন্য নমুনা রেকর্ড।")}
             </p>
           </div>
 
@@ -163,7 +167,7 @@ export default function MedicalRecords() {
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search reports..."
+              placeholder={t("Search reports...", "রিপোর্ট খুঁজুন...")}
               className="bg-transparent outline-none text-sm w-full"
             />
           </div>
@@ -172,7 +176,7 @@ export default function MedicalRecords() {
         <div className="space-y-3">
           {filteredRecords.length === 0 && (
             <p className="text-center text-gray-400 py-8">
-              No matching reports found.
+              {t("No matching reports found.", "কোনো মিল থাকা রিপোর্ট পাওয়া যায়নি।")}
             </p>
           )}
 
@@ -194,7 +198,7 @@ export default function MedicalRecords() {
                     {record.name}
                   </h3>
                   <p className="text-xs text-gray-400 mt-1">
-                    {record.category} · {record.date}
+                    {t(record.category)} · {record.date}
                   </p>
                   <p className="text-xs text-gray-400 mt-1">
                     {record.doctor}
@@ -208,7 +212,7 @@ export default function MedicalRecords() {
                 </span>
 
                 <button
-                  title="Demo download unavailable"
+                  title={t("Demo download unavailable", "ডেমো ডাউনলোড উপলব্ধ নয়")}
                   className="p-2.5 rounded-lg border border-[#E7EFEB] text-gray-500"
                 >
                   <Download size={17} />
@@ -220,8 +224,10 @@ export default function MedicalRecords() {
       </section>
 
       <p className="text-xs text-gray-400">
-        Prototype only: uploaded file contents are not stored or sent to a server.
-        The report list resets when the page is refreshed.
+        {t(
+          "Prototype only: uploaded file contents are not stored or sent to a server. The report list resets when the page is refreshed.",
+          "শুধুমাত্র প্রোটোটাইপ: আপলোড করা ফাইলের তথ্য সার্ভারে সংরক্ষিত বা পাঠানো হয় না। পেজ রিফ্রেশ করলে তালিকা রিসেট হয়ে যাবে।"
+        )}
       </p>
 
     </div>

@@ -133,7 +133,7 @@ const BLOOD_BANKS = [
 ];
 
 export default function BloodBank() {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const [selectedGroup, setSelectedGroup] = useState<string>("All");
   const [selectedComponent, setSelectedComponent] = useState<string>("All");
   const [search, setSearch] = useState("");
@@ -154,7 +154,12 @@ export default function BloodBank() {
   const handleBroadcast = (e: React.FormEvent) => {
     e.preventDefault();
     setIsRequestModalOpen(false);
-    setBroadcastToast("Emergency Blood Broadcast transmitted to 42 nearby volunteer donors and Red Crescent!");
+    setBroadcastToast(
+      t(
+        "Emergency Blood Broadcast transmitted to 42 nearby volunteer donors and Red Crescent!",
+        "নিকটস্থ ৪২ জন স্বেচ্ছাসেবী রক্তদাতা এবং রেড ক্রিসেন্টের কাছে জরুরি রক্তের অনুরোধ পাঠানো হয়েছে!"
+      )
+    );
     setTimeout(() => setBroadcastToast(null), 4000);
   };
 
@@ -203,9 +208,13 @@ export default function BloodBank() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
           <div className="flex items-center gap-2">
             <Droplets size={16} className="text-rose-600" />
-            <h4 className="font-extrabold text-sm text-[#172D2A]">Select Patient's Required Blood Group:</h4>
+            <h4 className="font-extrabold text-sm text-[#172D2A]">
+              {t("Select Patient's Required Blood Group:", "রোগীর প্রয়োজনীয় রক্তের গ্রুপ নির্বাচন করুন:")}
+            </h4>
           </div>
-          <span className="text-xs text-gray-400 font-semibold">Matched Donors: {filteredDonors.length} Found</span>
+          <span className="text-xs text-gray-400 font-semibold">
+            {t("Matched Donors:", "মিলে যাওয়া রক্তদাতা:")} {filteredDonors.length} {t("Found", "জন পাওয়া গেছে")}
+          </span>
         </div>
 
         {/* Group Selector Chips */}
@@ -220,7 +229,7 @@ export default function BloodBank() {
                   : "bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200"
               }`}
             >
-              {grp}
+              {grp === "All" ? t("All", "সব") : grp}
             </button>
           ))}
         </div>
@@ -229,17 +238,22 @@ export default function BloodBank() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           {/* Component Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-semibold">
-            {["All", "Whole Blood", "Platelets PRP", "Plasma FFP"].map((comp) => (
+            {[
+              { id: "All", label: t("All", "সব") },
+              { id: "Whole Blood", label: t("Whole Blood", "সম্পূর্ণ রক্ত") },
+              { id: "Platelets PRP", label: t("Platelets PRP", "প্লাটিলেট (PRP)") },
+              { id: "Plasma FFP", label: t("Plasma FFP", "প্লাজমা (FFP)") },
+            ].map((comp) => (
               <button
-                key={comp}
-                onClick={() => setSelectedComponent(comp)}
+                key={comp.id}
+                onClick={() => setSelectedComponent(comp.id)}
                 className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap cursor-pointer ${
-                  selectedComponent === comp
+                  selectedComponent === comp.id
                     ? "bg-[#087F68] text-white font-bold"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
-                {comp}
+                {comp.label}
               </button>
             ))}
           </div>
@@ -251,7 +265,7 @@ export default function BloodBank() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search donor name, area (Dhanmondi, Shahbagh)..."
+              placeholder={t("Search donor name, area (Dhanmondi, Shahbagh)...", "রক্তদাতার নাম বা এলাকা খুঁজুন (ধানমন্ডি, শাহবাগ)...")}
               className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-rose-500"
             />
           </div>
@@ -261,7 +275,7 @@ export default function BloodBank() {
       {/* 4. MATCHED VOLUNTEER DONORS GRID */}
       <div className="space-y-3">
         <h3 className="font-extrabold text-base text-[#172D2A] px-1">
-          Verified Nearby Volunteer Donors ({filteredDonors.length})
+          {t("Verified Nearby Volunteer Donors", "নিকটস্থ যাচাইকৃত স্বেচ্ছাসেবী রক্তদাতা")} ({filteredDonors.length})
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -287,23 +301,23 @@ export default function BloodBank() {
 
                 <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 text-[11px] text-gray-600 space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Component:</span>
+                    <span className="text-gray-400">{t("Component:", "উপাদান:")}</span>
                     <span className="font-bold text-[#087F68]">{donor.componentType}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Total Donations:</span>
-                    <span className="font-bold text-gray-800">{donor.donationsCount} Times</span>
+                    <span className="text-gray-400">{t("Total Donations:", "মোট রক্তদান:")}</span>
+                    <span className="font-bold text-gray-800">{donor.donationsCount} {t("Times", "বার")}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Last Donated:</span>
-                    <span className="font-bold text-emerald-600">{donor.lastDonated} (Eligible)</span>
+                    <span className="text-gray-400">{t("Last Donated:", "সর্বশেষ দান:")}</span>
+                    <span className="font-bold text-emerald-600">{donor.lastDonated} ({t("Eligible", "যোগ্য")})</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
                 <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-                  ● {donor.availableStatus}
+                  ● {donor.availableStatus === "Available Now" ? t("Available Now", "এখনই উপলব্ধ") : donor.availableStatus === "On Standby" ? t("On Standby", "প্রস্তুত আছেন") : t("Unavailable", "অনুপলব্ধ")}
                 </span>
 
                 <a
@@ -311,7 +325,7 @@ export default function BloodBank() {
                   className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs"
                 >
                   <PhoneCall size={13} />
-                  <span>Call Donor</span>
+                  <span>{t("Call Donor", "দাতাকে কল করুন")}</span>
                 </a>
               </div>
             </div>
@@ -324,7 +338,7 @@ export default function BloodBank() {
         <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
           <Building2 size={18} className="text-[#087F68]" />
           <h3 className="font-extrabold text-base text-[#172D2A]">
-            Central Hospital Blood Banks & Apheresis Centers
+            {t("Central Hospital Blood Banks & Apheresis Centers", "কেন্দ্রীয় হাসপাতাল ব্লাড ব্যাংক ও অ্যাফেরেসিস কেন্দ্র")}
           </h3>
         </div>
 
@@ -341,7 +355,9 @@ export default function BloodBank() {
               </div>
 
               <div className="pt-2 border-t border-gray-200 space-y-2">
-                <span className="font-bold text-[10px] text-gray-400 uppercase block">Available Stock (Bags):</span>
+                <span className="font-bold text-[10px] text-gray-400 uppercase block">
+                  {t("Available Stock (Bags):", "উপলব্ধ মজুত (ব্যাগ):")}
+                </span>
                 <div className="flex flex-wrap gap-1">
                   {Object.entries(bb.stock).map(([grp, qty]) => (
                     <span
@@ -358,7 +374,7 @@ export default function BloodBank() {
                   className="w-full py-1.5 rounded-lg bg-gray-900 text-white text-[11px] font-bold flex items-center justify-center gap-1 mt-2"
                 >
                   <PhoneCall size={12} />
-                  <span>Hotline: {bb.hotline}</span>
+                  <span>{t("Hotline:", "হটলাইন:")} {bb.hotline}</span>
                 </a>
               </div>
             </div>
@@ -379,7 +395,9 @@ export default function BloodBank() {
               <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                 <div className="flex items-center gap-2">
                   <Droplets size={20} className="text-rose-600" />
-                  <h3 className="font-extrabold text-lg text-[#172D2A]">Broadcast Emergency Blood Call</h3>
+                  <h3 className="font-extrabold text-lg text-[#172D2A]">
+                    {t("Broadcast Emergency Blood Call", "জরুরি রক্তের কল সম্প্রচার করুন")}
+                  </h3>
                 </div>
                 <button
                   onClick={() => setIsRequestModalOpen(false)}
@@ -392,10 +410,12 @@ export default function BloodBank() {
               <form onSubmit={handleBroadcast} className="space-y-3.5 text-xs">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
-                    <label className="font-bold text-gray-700 block">Required Blood Group:</label>
+                    <label className="font-bold text-gray-700 block">
+                      {t("Required Blood Group:", "প্রয়োজনীয় রক্তের গ্রুপ:")}
+                    </label>
                     <select className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 font-bold text-rose-600 outline-none">
                       <option value="O+">O Positive (O+)</option>
-                      <option value="O-">O Negative (O-) [Urgent]</option>
+                      <option value="O-">O Negative (O-) [{t("Urgent", "জরুরি")}]</option>
                       <option value="A+">A Positive (A+)</option>
                       <option value="A-">A Negative (A-)</option>
                       <option value="B+">B Positive (B+)</option>
@@ -406,18 +426,22 @@ export default function BloodBank() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-gray-700 block">Quantity Needed (Bags):</label>
+                    <label className="font-bold text-gray-700 block">
+                      {t("Quantity Needed (Bags):", "প্রয়োজনীয় পরিমাণ (ব্যাগ):")}
+                    </label>
                     <select className="w-full p-2.5 rounded-xl bg-gray-50 border border-gray-200 font-bold outline-none">
-                      <option value="1">1 Bag (450 mL)</option>
-                      <option value="2">2 Bags (900 mL)</option>
-                      <option value="3">3 Bags (Trauma/Surgery)</option>
-                      <option value="4">4+ Bags (Critical Emergency)</option>
+                      <option value="1">{isBn ? "১ ব্যাগ (450 mL)" : "1 Bag (450 mL)"}</option>
+                      <option value="2">{isBn ? "২ ব্যাগ (900 mL)" : "2 Bags (900 mL)"}</option>
+                      <option value="3">{isBn ? "৩ ব্যাগ (ট্রমা/সার্জারি)" : "3 Bags (Trauma/Surgery)"}</option>
+                      <option value="4">{isBn ? "৪+ ব্যাগ (অতি জরুরি)" : "4+ Bags (Critical Emergency)"}</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-gray-700 block">Patient Hospital & Bed Location:</label>
+                  <label className="font-bold text-gray-700 block">
+                    {t("Patient Hospital & Bed Location:", "রোগীর হাসপাতাল ও শয্যা অবস্থান:")}
+                  </label>
                   <input
                     type="text"
                     defaultValue="Dhaka Medical College Hospital, Bed 14, ICU Ward"
@@ -427,7 +451,9 @@ export default function BloodBank() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-gray-700 block">Contact Phone Number:</label>
+                  <label className="font-bold text-gray-700 block">
+                    {t("Contact Phone Number:", "যোগাযোগের ফোন নম্বর:")}
+                  </label>
                   <input
                     type="tel"
                     defaultValue="+880 1711-234567"
@@ -437,7 +463,9 @@ export default function BloodBank() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-gray-700 block">Clinical Reason:</label>
+                  <label className="font-bold text-gray-700 block">
+                    {t("Clinical Reason:", "চিকিৎসাগত কারণ:")}
+                  </label>
                   <input
                     type="text"
                     defaultValue="Emergency coronary bypass surgery / scheduled tomorrow 8 AM"
@@ -452,14 +480,14 @@ export default function BloodBank() {
                     onClick={() => setIsRequestModalOpen(false)}
                     className="px-4 py-2 rounded-xl border border-gray-200 text-gray-600 font-bold hover:bg-gray-50 cursor-pointer"
                   >
-                    Cancel
+                    {t("Cancel", "বাতিল")}
                   </button>
 
                   <button
                     type="submit"
                     className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition cursor-pointer shadow-xs"
                   >
-                    Send Emergency Broadcast
+                    {t("Send Emergency Broadcast", "জরুরি সম্প্রচার পাঠান")}
                   </button>
                 </div>
               </form>

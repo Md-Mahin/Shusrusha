@@ -96,7 +96,7 @@ const INITIAL_CAMPAIGNS: DonationCampaign[] = [
 ];
 
 export default function EmergencyDonations() {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const [campaigns, setCampaigns] = useState<DonationCampaign[]>(INITIAL_CAMPAIGNS);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [donatedToast, setDonatedToast] = useState<string | null>(null);
@@ -132,7 +132,11 @@ export default function EmergencyDonations() {
 
     setCampaigns([created, ...campaigns]);
     setIsModalOpen(false);
-    setDonatedToast(`Your emergency funding appeal for ${created.patientName} has been submitted for hospital settlement!`);
+    setDonatedToast(
+      isBn
+        ? `${created.patientName}-এর জন্য আপনার জরুরি তহবিল আবেদন হাসপাতাল নিষ্পত্তির জন্য জমা দেওয়া হয়েছে!`
+        : `Your emergency funding appeal for ${created.patientName} has been submitted for hospital settlement!`
+    );
     setTimeout(() => setDonatedToast(null), 4000);
   };
 
@@ -150,7 +154,11 @@ export default function EmergencyDonations() {
         return c;
       })
     );
-    setDonatedToast(`৳ ${amount.toLocaleString()} simulated contribution successfully credited via bKash/Nagad mock gateway!`);
+    setDonatedToast(
+      isBn
+        ? `bKash/Nagad ডেমো গেটওয়ের মাধ্যমে ৳ ${amount.toLocaleString()} অনুদান সফলভাবে যুক্ত হয়েছে!`
+        : `৳ ${amount.toLocaleString()} simulated contribution successfully credited via bKash/Nagad mock gateway!`
+    );
     setTimeout(() => setDonatedToast(null), 3500);
   };
 
@@ -213,7 +221,11 @@ export default function EmergencyDonations() {
                         : "bg-amber-100 text-amber-700"
                     }`}
                   >
-                    {camp.urgency}
+                    {camp.urgency.includes("48 Hours")
+                      ? t("Emergency (48 Hours)", "জরুরি (৪৮ ঘণ্টা)")
+                      : camp.urgency === "Moderate"
+                      ? t("Moderate", "মাঝারি")
+                      : camp.urgency}
                   </span>
 
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600">
@@ -224,7 +236,7 @@ export default function EmergencyDonations() {
                 {/* Patient & Condition */}
                 <div>
                   <h4 className="font-extrabold text-base sm:text-lg text-[#172D2A] leading-snug">
-                    {camp.patientName} ({camp.age}y)
+                    {camp.patientName} ({camp.age}{t("y", " বছর")})
                   </h4>
                   <p className="text-xs font-bold text-[#087F68] mt-0.5">{camp.condition}</p>
                   <p className="text-[11px] text-gray-500 mt-1 flex items-center gap-1">
@@ -242,9 +254,9 @@ export default function EmergencyDonations() {
                 <div className="space-y-1.5 pt-1">
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="text-[#172D2A]">
-                      ৳ {camp.raisedAmount.toLocaleString()} <span className="text-gray-400 font-normal">raised</span>
+                      ৳ {camp.raisedAmount.toLocaleString()} <span className="text-gray-400 font-normal">{t("raised", "সংগৃহীত")}</span>
                     </span>
-                    <span className="text-gray-500 font-semibold">Goal: ৳ {camp.targetAmount.toLocaleString()}</span>
+                    <span className="text-gray-500 font-semibold">{t("Goal:", "লক্ষ্য:")} ৳ {camp.targetAmount.toLocaleString()}</span>
                   </div>
 
                   <div className="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
@@ -255,8 +267,8 @@ export default function EmergencyDonations() {
                   </div>
 
                   <div className="flex items-center justify-between text-[11px] text-gray-400 pt-0.5">
-                    <span>{percent}% funded</span>
-                    <span>{camp.donorsCount} verified donors</span>
+                    <span>{percent}% {t("funded", "সংগ্রহ সম্পন্ন")}</span>
+                    <span>{camp.donorsCount} {t("verified donors", "জন যাচাইকৃত দাতা")}</span>
                   </div>
                 </div>
               </div>
@@ -283,7 +295,7 @@ export default function EmergencyDonations() {
                   className="px-4 py-1.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs transition shadow-xs cursor-pointer flex items-center gap-1"
                 >
                   <HeartHandshake size={14} />
-                  <span>Donate Online</span>
+                  <span>{t("Donate Online", "অনলাইনে দান করুন")}</span>
                 </button>
               </div>
             </div>
@@ -304,7 +316,7 @@ export default function EmergencyDonations() {
               <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                 <div className="flex items-center gap-2">
                   <Coins size={20} className="text-[#087F68]" />
-                  <h3 className="font-extrabold text-lg text-[#172D2A]">Request Medical Donation</h3>
+                  <h3 className="font-extrabold text-lg text-[#172D2A]">{t("Request Medical Donation", "চিকিৎসা সহায়তার আবেদন")}</h3>
                 </div>
                 <button
                   onClick={() => setIsModalOpen(false)}
@@ -317,7 +329,7 @@ export default function EmergencyDonations() {
               <form onSubmit={handleCreateMockAppeal} className="space-y-3.5 text-xs">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
-                    <label className="font-bold text-gray-700 block">Patient Name:</label>
+                    <label className="font-bold text-gray-700 block">{t("Patient Name:", "রোগীর নাম:")}</label>
                     <input
                       type="text"
                       value={mockName}
@@ -327,7 +339,7 @@ export default function EmergencyDonations() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="font-bold text-gray-700 block">Age:</label>
+                    <label className="font-bold text-gray-700 block">{t("Age:", "বয়স:")}</label>
                     <input
                       type="number"
                       value={mockAge}
@@ -339,7 +351,7 @@ export default function EmergencyDonations() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-gray-700 block">Diagnosis / Surgical Procedure:</label>
+                  <label className="font-bold text-gray-700 block">{t("Diagnosis / Surgical Procedure:", "রোগ নির্ণয় / অস্ত্রোপচার:")}</label>
                   <input
                     type="text"
                     value={mockCondition}
@@ -350,7 +362,7 @@ export default function EmergencyDonations() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-gray-700 block">Treating Hospital & Department:</label>
+                  <label className="font-bold text-gray-700 block">{t("Treating Hospital & Department:", "চিকিৎসাধীন হাসপাতাল ও বিভাগ:")}</label>
                   <input
                     type="text"
                     value={mockHospital}
@@ -362,7 +374,7 @@ export default function EmergencyDonations() {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
-                    <label className="font-bold text-gray-700 block">Target Needed (৳ BDT):</label>
+                    <label className="font-bold text-gray-700 block">{t("Target Needed (৳ BDT):", "প্রয়োজনীয় তহবিল (৳ BDT):")}</label>
                     <input
                       type="number"
                       value={mockTarget}
@@ -373,7 +385,7 @@ export default function EmergencyDonations() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-gray-700 block">Treating Doctor BMDC ID:</label>
+                    <label className="font-bold text-gray-700 block">{t("Treating Doctor BMDC ID:", "চিকিৎসকের BMDC আইডি:")}</label>
                     <input
                       type="text"
                       value={mockDoctor}
@@ -385,7 +397,7 @@ export default function EmergencyDonations() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-gray-700 block">Clinical Summary & Medical Background:</label>
+                  <label className="font-bold text-gray-700 block">{t("Clinical Summary & Medical Background:", "চিকিৎসার সারসংক্ষেপ ও বিবরণ:")}</label>
                   <textarea
                     rows={3}
                     value={mockStory}
@@ -398,7 +410,11 @@ export default function EmergencyDonations() {
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] flex items-center gap-2">
                   <ShieldCheck size={16} className="text-[#087F68] shrink-0" />
                   <span>
-                    <b>Direct Settlement Guarantee:</b> Donated amounts are remitted directly to the billing counter of {mockHospital}.
+                    {isBn ? (
+                      <><b>সরাসরি বিল নিষ্পত্তির নিশ্চয়তা:</b> অনুদানের অর্থ সরাসরি {mockHospital}-এর বিলিং কাউন্টারে পাঠানো হয়।</>
+                    ) : (
+                      <><b>Direct Settlement Guarantee:</b> Donated amounts are remitted directly to the billing counter of {mockHospital}.</>
+                    )}
                   </span>
                 </div>
 
@@ -408,14 +424,14 @@ export default function EmergencyDonations() {
                     onClick={() => setIsModalOpen(false)}
                     className="px-4 py-2 rounded-xl border border-gray-200 text-gray-600 font-bold hover:bg-gray-50 cursor-pointer"
                   >
-                    Cancel
+                    {t("Cancel", "বাতিল")}
                   </button>
 
                   <button
                     type="submit"
                     className="px-5 py-2 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold transition cursor-pointer shadow-xs"
                   >
-                    Publish Verified Appeal
+                    {t("Publish Verified Appeal", "যাচাইকৃত আবেদন প্রকাশ করুন")}
                   </button>
                 </div>
               </form>

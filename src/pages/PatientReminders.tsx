@@ -34,7 +34,7 @@ import {
 } from "../utils/mockReminders";
 
 export default function PatientReminders() {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const [prescriptions, setPrescriptions] = useState<UploadedPrescription[]>(getStoredPrescriptions());
   const [appointment] = useState(DEFAULT_APPOINTMENT);
   const [vaccination] = useState(DEFAULT_VACCINATION);
@@ -52,7 +52,11 @@ export default function PatientReminders() {
 
     const newRx = addUploadedPrescription(file, "Dr. Ayesha Rahman, MBBS, FCPS");
     setPrescriptions(getStoredPrescriptions());
-    showToast(`Prescription "${file.name}" uploaded! Extracted ${newRx.medications.length} medication dose reminders.`);
+    showToast(
+      isBn
+        ? `প্রেসক্রিপশন "${file.name}" আপলোড হয়েছে! ${newRx.medications.length}টি ওষুধের ডোজ রিমাইন্ডার যুক্ত হয়েছে।`
+        : `Prescription "${file.name}" uploaded! Extracted ${newRx.medications.length} medication dose reminders.`
+    );
     e.target.value = "";
   };
 
@@ -60,21 +64,27 @@ export default function PatientReminders() {
   const handleToggleMed = (medId: string, medName: string) => {
     const updated = toggleMedicationTaken(medId);
     setPrescriptions(updated);
-    showToast(`Updated status for ${medName}.`);
+    showToast(
+      isBn ? `${medName}-এর অবস্থা আপডেট করা হয়েছে।` : `Updated status for ${medName}.`
+    );
   };
 
   // Remove prescription
   const handleRemoveRx = (rxId: string, rxName: string) => {
     const updated = removePrescription(rxId);
     setPrescriptions(updated);
-    showToast(`Prescription "${rxName}" removed.`);
+    showToast(
+      isBn ? `প্রেসক্রিপশন "${rxName}" সরানো হয়েছে।` : `Prescription "${rxName}" removed.`
+    );
   };
 
   // Reset to default sample
   const handleResetSample = () => {
     const reset = resetDemoPrescriptions();
     setPrescriptions(reset);
-    showToast("Restored demo prescription and dose schedules.");
+    showToast(
+      isBn ? "নমুনা প্রেসক্রিপশন ও ডোজ সময়সূচি পুনরুদ্ধার করা হয়েছে।" : "Restored demo prescription and dose schedules."
+    );
   };
 
   // Gather all medications across all uploaded prescriptions
@@ -132,7 +142,7 @@ export default function PatientReminders() {
               onClick={() => setNotificationToast(null)}
               className="text-gray-400 hover:text-gray-600 text-xs font-bold"
             >
-              Dismiss
+              {t("Dismiss", "বাতিল")}
             </button>
           </motion.div>
         )}
@@ -149,10 +159,10 @@ export default function PatientReminders() {
               </div>
               <div>
                 <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
-                  Upcoming Vaccination
+                  {t("Upcoming Vaccination", "আসন্ন টিকাদান")}
                 </span>
                 <h4 className="text-sm font-bold text-[#172D2A]">
-                  WHO EPI Protocol
+                  {t("WHO EPI Protocol", "WHO EPI প্রোটোকল")}
                 </h4>
               </div>
             </div>
@@ -187,7 +197,7 @@ export default function PatientReminders() {
               to="/patient/health-education"
               className="text-[#087F68] font-bold hover:underline flex items-center gap-1"
             >
-              <span>Dosage Info</span>
+              <span>{t("Dosage Info", "ডোজের তথ্য")}</span>
               <ChevronRight size={14} />
             </Link>
           </div>
@@ -202,10 +212,10 @@ export default function PatientReminders() {
               </div>
               <div>
                 <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider">
-                  Doctor Appointment
+                  {t("Doctor Appointment", "ডাক্তারের অ্যাপয়েন্টমেন্ট")}
                 </span>
                 <h4 className="text-sm font-bold text-[#172D2A]">
-                  Confirmed OPD Visit
+                  {t("Confirmed OPD Visit", "নিশ্চিত OPD ভিজিট")}
                 </h4>
               </div>
             </div>
@@ -241,7 +251,7 @@ export default function PatientReminders() {
             </span>
             <span className="text-emerald-600 font-bold flex items-center gap-1 text-[11px]">
               <CheckCircle2 size={13} />
-              Confirmed
+              {t("Confirmed", "নিশ্চিত")}
             </span>
           </div>
         </div>
@@ -255,10 +265,10 @@ export default function PatientReminders() {
               </div>
               <div>
                 <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider">
-                  Next Medication
+                  {t("Next Medication", "পরবর্তী ওষুধ")}
                 </span>
                 <h4 className="text-sm font-bold text-[#172D2A]">
-                  Prescription Timer
+                  {t("Prescription Timer", "প্রেসক্রিপশন টাইমার")}
                 </h4>
               </div>
             </div>
@@ -268,7 +278,7 @@ export default function PatientReminders() {
                   ? "bg-emerald-100 text-emerald-800"
                   : "bg-rose-100 text-rose-800 animate-pulse"
               }`}>
-                {nextMedication.takenToday ? "Taken" : nextMedication.scheduledTime}
+                {nextMedication.takenToday ? t("Taken", "খাওয়া হয়েছে") : nextMedication.scheduledTime}
               </span>
             )}
           </div>
@@ -294,7 +304,7 @@ export default function PatientReminders() {
 
               <div className="pt-2 flex items-center justify-between border-t border-gray-100 text-xs">
                 <span className="text-[11px] text-gray-400">
-                  {nextMedication.takenToday ? nextMedication.takenAt : "Pending dose"}
+                  {nextMedication.takenToday ? nextMedication.takenAt : t("Pending dose", "ডোজ বাকি আছে")}
                 </span>
                 <button
                   onClick={() => handleToggleMed(nextMedication.id, nextMedication.name)}
@@ -305,18 +315,18 @@ export default function PatientReminders() {
                   }`}
                 >
                   <Check size={13} />
-                  <span>{nextMedication.takenToday ? "Taken (Undo)" : "Take Dose Now"}</span>
+                  <span>{nextMedication.takenToday ? t("Taken (Undo)", "খাওয়া হয়েছে (বাতিল)") : t("Take Dose Now", "এখনই ডোজ নিন")}</span>
                 </button>
               </div>
             </div>
           ) : (
             <div className="space-y-3 pt-4 text-center">
               <p className="text-xs text-gray-400">
-                No active prescriptions uploaded. Upload a doctor&apos;s slip to automatically schedule daily medication timers.
+                {t("No active prescriptions uploaded. Upload a doctor's slip to automatically schedule daily medication timers.", "কোনো সক্রিয় প্রেসক্রিপশন আপলোড করা নেই। স্বয়ংক্রিয় টাইমার সেট করতে ডাক্তারের প্রেসক্রিপশন আপলোড করুন।")}
               </p>
               <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#087F68] text-white font-bold text-xs cursor-pointer hover:bg-[#066b58] transition">
                 <Upload size={14} />
-                <span>Upload Rx</span>
+                <span>{t("Upload Rx", "প্রেসক্রিপশন আপলোড")}</span>
                 <input
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png"
@@ -335,20 +345,20 @@ export default function PatientReminders() {
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold mb-1.5">
               <Pill size={13} />
-              <span>Prescription Alarms & Dose Intervals</span>
+              <span>{t("Prescription Alarms & Dose Intervals", "প্রেসক্রিপশন অ্যালার্ম ও ডোজ সময়সূচি")}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-              Daily Medication Taking Times
+              {t("Daily Medication Taking Times", "দৈনিক ওষুধ খাওয়ার সময়সূচি")}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-1 max-w-xl">
-              Automatic dose schedules parsed from your uploaded prescriptions. Mark medicines as taken to keep an accurate digital therapy log.
+              {t("Automatic dose schedules parsed from your uploaded prescriptions. Mark medicines as taken to keep an accurate digital therapy log.", "আপনার আপলোড করা প্রেসক্রিপশন থেকে স্বয়ংক্রিয় ডোজ সময়সূচি তৈরি হয়েছে। নিয়মিত লগ রাখতে ওষুধ খাওয়া হলে চিহ্নিত করুন।")}
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <label className="flex items-center gap-2 bg-[#087F68] hover:bg-[#066b58] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition shadow-xs">
               <Upload size={16} />
-              <span>Add New Prescription</span>
+              <span>{t("Add New Prescription", "নতুন প্রেসক্রিপশন যোগ করুন")}</span>
               <input
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png"
@@ -363,7 +373,7 @@ export default function PatientReminders() {
                 className="px-3.5 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw size={14} />
-                <span>Load Sample Rx</span>
+                <span>{t("Load Sample Rx", "নমুনা প্রেসক্রিপশন লোড করুন")}</span>
               </button>
             )}
           </div>
@@ -375,15 +385,15 @@ export default function PatientReminders() {
               <FileText size={24} />
             </div>
             <h3 className="font-bold text-gray-700 text-sm">
-              No Prescriptions Uploaded
+              {t("No Prescriptions Uploaded", "কোনো প্রেসক্রিপশন আপলোড করা হয়নি")}
             </h3>
             <p className="text-xs text-gray-500 max-w-md mx-auto">
-              Upload your doctor&apos;s digital prescription or clinic slip image (.pdf, .jpg, .png). Shusrusha will analyze the dosage and schedule automatic morning, afternoon, and night reminder alarms.
+              {t("Upload your doctor's digital prescription or clinic slip image (.pdf, .jpg, .png). Shusrusha will analyze the dosage and schedule automatic morning, afternoon, and night reminder alarms.", "আপনার ডাক্তারের ডিজিটাল প্রেসক্রিপশন বা স্লিপের ছবি (.pdf, .jpg, .png) আপলোড করুন। শুশ্রূষা স্বয়ংক্রিয়ভাবে সকাল, দুপুর ও রাতের রিমাইন্ডার সেট করবে।")}
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <label className="inline-flex items-center gap-2 bg-[#087F68] hover:bg-[#066b58] text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition">
                 <Upload size={14} />
-                <span>Upload Prescription File</span>
+                <span>{t("Upload Prescription File", "প্রেসক্রিপশন ফাইল আপলোড")}</span>
                 <input
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png"
@@ -396,7 +406,7 @@ export default function PatientReminders() {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 text-gray-600 hover:bg-white text-xs font-bold transition cursor-pointer"
               >
                 <Sparkles size={14} className="text-amber-500" />
-                <span>Load Demo Prescription</span>
+                <span>{t("Load Demo Prescription", "ডেমো প্রেসক্রিপশন লোড করুন")}</span>
               </button>
             </div>
           </div>
@@ -419,11 +429,11 @@ export default function PatientReminders() {
                           {rx.fileName}
                         </h3>
                         <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
-                          Verified Rx
+                          {t("Verified Rx", "যাচাইকৃত প্রেসক্রিপশন")}
                         </span>
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        Prescribed by {rx.doctorName} · {rx.hospital} · {rx.date}
+                        {t("Prescribed by", "চিকিৎসক:")} {rx.doctorName} · {rx.hospital} · {rx.date}
                       </p>
                     </div>
                   </div>
@@ -432,7 +442,7 @@ export default function PatientReminders() {
                     <button
                       onClick={() => handleRemoveRx(rx.id, rx.fileName)}
                       className="p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer"
-                      title="Remove prescription"
+                      title={t("Remove prescription", "প্রেসক্রিপশন সরান")}
                     >
                       <Trash2 size={16} />
                     </button>
@@ -491,12 +501,12 @@ export default function PatientReminders() {
                             {isTaken ? (
                               <span className="text-emerald-700 font-semibold flex items-center gap-1">
                                 <CheckCircle2 size={12} />
-                                {med.takenAt || "Taken"}
+                                {med.takenAt || t("Taken", "খাওয়া হয়েছে")}
                               </span>
                             ) : (
                               <span className="text-amber-700 font-semibold flex items-center gap-1">
                                 <Clock size={12} />
-                                Pending
+                                {t("Pending", "বাকি আছে")}
                               </span>
                             )}
                           </span>
@@ -510,7 +520,7 @@ export default function PatientReminders() {
                             }`}
                           >
                             <Check size={12} />
-                            <span>{isTaken ? "Undo" : "Mark as Taken"}</span>
+                            <span>{isTaken ? t("Undo", "বাতিল") : t("Mark as Taken", "খাওয়া হয়েছে")}</span>
                           </button>
                         </div>
                       </div>
@@ -534,15 +544,15 @@ export default function PatientReminders() {
               </div>
               <div>
                 <h3 className="font-bold text-base text-[#172D2A]">
-                  Upcoming Immunization Schedule
+                  {t("Upcoming Immunization Schedule", "আসন্ন টিকাদান সময়সূচি")}
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Official WHO & Bangladesh EPI Vaccination Record
+                  {t("Official WHO & Bangladesh EPI Vaccination Record", "অফিসিয়াল WHO এবং বাংলাদেশ EPI টিকাদান রেকর্ড")}
                 </p>
               </div>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">
-              Next: Dec 18
+              {t("Next: Dec 18", "পরবর্তী: Dec 18")}
             </span>
           </div>
 
@@ -553,7 +563,7 @@ export default function PatientReminders() {
                   {vaccination.vaccineName}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-white text-[#087F68] font-bold border border-[#CFE7DF]">
-                  Confirmed
+                  {t("Confirmed", "নিশ্চিত")}
                 </span>
               </div>
               <p className="text-gray-600">
@@ -561,15 +571,15 @@ export default function PatientReminders() {
               </p>
               <div className="grid grid-cols-2 gap-2 pt-2 text-gray-500">
                 <div>
-                  <span className="text-gray-400 block text-[10px]">SCHEDULED DATE</span>
+                  <span className="text-gray-400 block text-[10px]">{t("SCHEDULED DATE", "নির্ধারিত তারিখ")}</span>
                   <span className="font-semibold text-gray-800">{vaccination.date}</span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block text-[10px]">TIME WINDOW</span>
+                  <span className="text-gray-400 block text-[10px]">{t("TIME WINDOW", "সময়সীমা")}</span>
                   <span className="font-semibold text-gray-800">{vaccination.time}</span>
                 </div>
                 <div className="col-span-2">
-                  <span className="text-gray-400 block text-[10px]">VACCINATION CENTER</span>
+                  <span className="text-gray-400 block text-[10px]">{t("VACCINATION CENTER", "টিকাদান কেন্দ্র")}</span>
                   <span className="font-semibold text-gray-800">{vaccination.center} ({vaccination.booth})</span>
                 </div>
               </div>
@@ -577,13 +587,13 @@ export default function PatientReminders() {
 
             <div className="flex items-center justify-between pt-2">
               <span className="text-gray-400 text-[11px]">
-                Target: {vaccination.targetAge} · WHO EPI Compliant
+                {t("Target:", "লক্ষ্য:")} {vaccination.targetAge} · {t("WHO EPI Compliant", "WHO EPI অনুমোদিত")}
               </span>
               <Link
                 to="/patient/health-education"
                 className="text-[#087F68] font-bold hover:underline flex items-center gap-1"
               >
-                <span>Read Full Vaccine Guide</span>
+                <span>{t("Read Full Vaccine Guide", "সম্পূর্ণ টিকা গাইড পড়ুন")}</span>
                 <ExternalLink size={13} />
               </Link>
             </div>
@@ -599,15 +609,15 @@ export default function PatientReminders() {
               </div>
               <div>
                 <h3 className="font-bold text-base text-[#172D2A]">
-                  Confirmed Doctor Appointments
+                  {t("Confirmed Doctor Appointments", "নিশ্চিত ডাক্তারের অ্যাপয়েন্টমেন্ট")}
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Specialist Consultation & Follow-up Timeline
+                  {t("Specialist Consultation & Follow-up Timeline", "বিশেষজ্ঞ পরামর্শ ও ফলো-আপ সময়সূচি")}
                 </p>
               </div>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-xs">
-              Next: Dec 05
+              {t("Next: Dec 05", "পরবর্তী: Dec 05")}
             </span>
           </div>
 
@@ -633,15 +643,15 @@ export default function PatientReminders() {
 
               <div className="grid grid-cols-2 gap-2 pt-2 text-gray-500">
                 <div>
-                  <span className="text-gray-400 block text-[10px]">APPOINTMENT DATE</span>
+                  <span className="text-gray-400 block text-[10px]">{t("APPOINTMENT DATE", "অ্যাপয়েন্টমেন্ট তারিখ")}</span>
                   <span className="font-semibold text-gray-800">{appointment.date}</span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block text-[10px]">CONSULTATION TIME</span>
+                  <span className="text-gray-400 block text-[10px]">{t("CONSULTATION TIME", "পরামর্শের সময়")}</span>
                   <span className="font-semibold text-gray-800">{appointment.time}</span>
                 </div>
                 <div className="col-span-2">
-                  <span className="text-gray-400 block text-[10px]">HOSPITAL & CHAMBER</span>
+                  <span className="text-gray-400 block text-[10px]">{t("HOSPITAL & CHAMBER", "হাসপাতাল ও চেম্বার")}</span>
                   <span className="font-semibold text-gray-800">{appointment.hospital} ({appointment.room})</span>
                 </div>
               </div>
@@ -650,13 +660,13 @@ export default function PatientReminders() {
             <div className="flex items-center justify-between pt-2">
               <span className="text-emerald-700 font-bold flex items-center gap-1.5 text-[11px]">
                 <CheckCircle2 size={14} />
-                Appointment verified by Square Hospital OPD desk
+                {t("Appointment verified by Square Hospital OPD desk", "Square Hospital OPD ডেস্ক কর্তৃক অ্যাপয়েন্টমেন্ট যাচাইকৃত")}
               </span>
               <Link
                 to="/patient/medical-records"
                 className="text-blue-600 font-bold hover:underline flex items-center gap-1"
               >
-                <span>Attached Reports</span>
+                <span>{t("Attached Reports", "সংযুক্ত রিপোর্ট")}</span>
                 <ExternalLink size={13} />
               </Link>
             </div>
