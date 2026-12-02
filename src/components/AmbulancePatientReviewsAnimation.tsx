@@ -5,7 +5,7 @@ import { useLanguage } from "../context/LanguageContext";
 export default function AmbulancePatientReviewsAnimation() {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#FFFDF5] border border-[#FDE68A] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#FFFDF5] border border-[#FDE68A] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
@@ -15,26 +15,23 @@ export default function AmbulancePatientReviewsAnimation() {
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-            <Star size={14} className="text-amber-500 fill-amber-500" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+            <Star size={13} className="text-amber-500 fill-amber-500" />
             <span>{t("Verified Patient Ratings & Service Trust", "যাচাইকৃত রোগীর রেটিং ও সেবার আস্থা")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-lg font-black text-[#172D2A]">
             {t("Patient Emergency Feedback & Paramedic Ratings", "জরুরি সেবায় রোগীর মতামত ও প্যারামেডিক রেটিং")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Firsthand ratings submitted exclusively by emergency callers on ambulance arrival speed, life support readiness, and zero-surge metered fares.", "অ্যাম্বুলেন্স পৌঁছানোর গতি, লাইফ সাপোর্ট প্রস্তুতি এবং নির্ধারিত ভাড়ার ওপর জরুরি রোগীদের দেওয়া সরাসরি মূল্যায়ন।")}
-          </p>
         </div>
 
         {/* Center / Right Animated Emergency Shield, 5 Golden Stars & Review Bubbles SVG */}
         <div className="w-full md:w-auto flex items-center justify-center">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[230px] h-[74px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >

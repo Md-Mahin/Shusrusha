@@ -6,13 +6,13 @@ import {
   LogOut,
   Package,
   Settings,
-  Sparkles,
   TrendingUp,
   Truck,
 } from "lucide-react";
 import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
+import FloatingAIAssistant from "../components/FloatingAIAssistant";
 import logo from "../assets/Logo.jpg";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -72,17 +72,6 @@ export default function SupplierLayout() {
               </NavLink>
             ))}
           </nav>
-
-          {/* AI Highlight Badge */}
-          <div className="mt-5 p-3.5 rounded-xl bg-gradient-to-br from-green-50 to-emerald-50 border border-green-100 shrink-0">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#087F68]">
-              <Sparkles size={14} />
-              <span>{t("Demand Intelligence")}</span>
-            </div>
-            <p className="text-[11px] text-gray-500 mt-1 leading-snug">
-              {t("Predictive restocking active for 4 Dhaka pharmacy clusters.")}
-            </p>
-          </div>
         </div>
 
         {/* Fixed Bottom Utility Menu */}
@@ -128,11 +117,12 @@ export default function SupplierLayout() {
           <PortalNavigation />
         </div>
 
-        <main className="p-5 pb-24 md:p-8 max-w-[1600px] w-full mx-auto">
+        <main className="p-4 pb-20 md:p-6 max-w-[1600px] w-full mx-auto">
           <Outlet />
         </main>
       </div>
 
+      <FloatingAIAssistant role="supplier" />
       <MobileNavigation />
     </div>
   );

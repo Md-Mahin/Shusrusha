@@ -1,11 +1,12 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { Package } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
-export default function SupplierWarehouseInventoryAnimation() {
+export default function SupplierWarehouseInventoryAnimation({ children }: { children?: ReactNode }) {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#F4F9F7] border border-[#CFEBE1] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#F4F9F7] border border-[#CFEBE1] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
@@ -15,26 +16,23 @@ export default function SupplierWarehouseInventoryAnimation() {
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
-            <Package size={14} className="text-[#087F68]" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DFF5EE] text-[#087F68] text-[11px] font-bold">
+            <Package size={13} className="text-[#087F68]" />
             <span>{t("Central Wholesale Pharmaceutical Depot", "কেন্দ্রীয় পাইকারি ওষুধ ডিপো")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-lg font-black text-[#172D2A]">
             {t("High-Bay Pallet Racks & Wholesale Carton Storage", "হাই-বে প্যালেট র‍্যাক ও পাইকারি কার্টন সংরক্ষণ")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Manage bulk medication stocks, minimum order quantities (MOQ), manufacturer lot barcodes, and DGDA certified buffer reserves.", "বৃহৎ ওষুধের মজুত, সর্বনিম্ন অর্ডার পরিমাণ (MOQ), লট বারকোড এবং DGDA অনুমোদিত বাফার স্টক পরিচালনা।")}
-          </p>
         </div>
 
         {/* Center / Right Animated High-Bay Racks, Pallets & Scanner SVG */}
         <div className="w-full md:w-auto flex items-center justify-center">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[230px] h-[74px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -130,6 +128,12 @@ export default function SupplierWarehouseInventoryAnimation() {
           </svg>
         </div>
       </div>
+
+      {children && (
+        <div className="relative z-10 mt-3 pt-2.5 border-t border-[#CFEBE1]/70">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

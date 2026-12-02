@@ -3,13 +3,13 @@ import {
   LayoutDashboard,
   Navigation,
   Activity,
-  Star,
   Settings,
   LogOut,
   Ambulance
 } from "lucide-react";
 import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
+import FloatingAIAssistant from "../components/FloatingAIAssistant";
 import logo from "../assets/Logo.jpg";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -17,7 +17,6 @@ const ambulanceLinks = [
   { name: "Fleet Dashboard", path: "/ambulance", icon: LayoutDashboard },
   { name: "Live Dispatches & Trips", path: "/ambulance/trips", icon: Navigation },
   { name: "Life Support Gear", path: "/ambulance/equipment", icon: Activity },
-  { name: "Patient Reviews", path: "/ambulance/reviews", icon: Star },
 ];
 
 export default function AmbulanceLayout() {
@@ -115,10 +114,12 @@ export default function AmbulanceLayout() {
           <PortalNavigation />
         </div>
 
-        <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
+        <main className="p-4 pb-20 md:p-6 max-w-[1600px] mx-auto">
           <Outlet />
         </main>
       </div>
+
+      <FloatingAIAssistant role="ambulance" />
     </div>
   );
 }

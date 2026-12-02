@@ -1,13 +1,21 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Search, ChevronDown, Languages, FileText, Bell, Star } from "lucide-react";
+import { Search, ChevronDown, Languages, FileText, Bell, Star, UserCog } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import NotificationDropdown from "./NotificationDropdown";
+import ProfileEditModal from "./ProfileEditModal";
 import { useLanguage } from "../context/LanguageContext";
+import {
+  AVATAR_THEMES,
+  PROFILE_UPDATED_EVENT,
+  loadUserProfile,
+  type PortalRole,
+  type UserProfileData,
+} from "../utils/userProfile";
 
 type TopbarProps = {
   accountName?: string;
   accountType?: "Patient" | "Pharmacy" | "Supplier" | "Doctor" | "Ambulance" | string;
-  role?: "patient" | "pharmacy" | "supplier" | "doctor" | "ambulance";
+  role?: PortalRole;
   avatarInitials?: string;
   badge?: ReactNode;
   searchPlaceholder?: string;
@@ -25,6 +33,25 @@ export default function Topbar({
   const profileMenuId = useId();
   const popoverRef = useRef<HTMLElement>(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [profile, setProfile] = useState<UserProfileData>(() =>
+    loadUserProfile(role, { accountName, accountType, avatarInitials })
+  );
+
+  useEffect(() => {
+    setProfile(loadUserProfile(role, { accountName, accountType, avatarInitials }));
+  }, [role, accountName, accountType, avatarInitials]);
+
+  useEffect(() => {
+    const onProfileUpdated = (ev: Event) => {
+      const updated = (ev as CustomEvent<UserProfileData>).detail;
+      if (updated && updated.role === role) {
+        setProfile(updated);
+      }
+    };
+    window.addEventListener(PROFILE_UPDATED_EVENT, onProfileUpdated);
+    return () => window.removeEventListener(PROFILE_UPDATED_EVENT, onProfileUpdated);
+  }, [role]);
 
   useEffect(() => {
     const el = popoverRef.current;
@@ -38,17 +65,32 @@ export default function Topbar({
   }, []);
 
   const displayInitials =
+    profile.avatarInitials ||
     avatarInitials ||
-    (accountName
+    (profile.accountName
       .split(" ")
       .map((n) => n[0])
       .slice(0, 2)
       .join("")
       .toUpperCase() || "M");
 
-  const localizedName = t(accountName);
-  const localizedType = t(accountType);
+  const theme = AVATAR_THEMES[profile.avatarTheme] ?? AVATAR_THEMES.emerald;
+  const localizedName = t(profile.accountName);
+  const localizedType = t(profile.accountType);
   const localizedPlaceholder = t(searchPlaceholder);
+
+  const profileQuickLinks =
+    role === "patient"
+      ? [
+          { to: "/patient/medical-records", label: "Medical Records", icon: FileText, iconClass: "text-indigo-600" },
+          { to: "/patient/reminders", label: "Reminder", icon: Bell, iconClass: "text-orange-500" },
+          { to: "/patient/reviews", label: "Ratings & Reviews", icon: Star, iconClass: "text-yellow-500" },
+        ]
+      : role === "ambulance"
+      ? [
+          { to: "/ambulance/reviews", label: "Patient Reviews", icon: Star, iconClass: "text-amber-500" },
+        ]
+      : [];
 
   return (
     <header className="relative z-20 h-[76px] bg-white border-b border-[#E7EFEB] flex items-center justify-between gap-3 px-4 md:px-8">
@@ -113,112 +155,96 @@ export default function Topbar({
 
         <NotificationDropdown role={role} />
 
-        {role === "patient" ? (
-          <div className="relative shrink-0">
-            <button
-              type="button"
-              popoverTarget={profileMenuId}
-              aria-expanded={isProfileOpen}
-              aria-controls={profileMenuId}
-              className="flex items-center gap-2.5 sm:gap-3 rounded-xl px-2 py-1.5 hover:bg-[#F5FAF8] transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F68]"
-            >
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            popoverTarget={profileMenuId}
+            aria-expanded={isProfileOpen}
+            aria-controls={profileMenuId}
+            className="flex items-center gap-2.5 sm:gap-3 rounded-xl px-2 py-1.5 hover:bg-[#F5FAF8] transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F68]"
+          >
+            {profile.avatarImage ? (
+              <img
+                src={profile.avatarImage}
+                alt={localizedName}
+                className="w-10 h-10 rounded-full object-cover border border-[#E7EFEB] shrink-0"
+              />
+            ) : (
               <div
                 aria-hidden="true"
-                className="w-10 h-10 rounded-full bg-[#DFF5EE] flex items-center justify-center text-[#087F68] font-bold text-sm shrink-0"
+                className={`w-10 h-10 rounded-full ${theme.bgClass} ${theme.textClass} flex items-center justify-center font-bold text-sm shrink-0`}
               >
                 {displayInitials}
               </div>
+            )}
 
-              <div className="hidden sm:block text-left">
-                <p className="text-sm font-semibold text-gray-800 leading-tight">
-                  {localizedName}
-                </p>
-                <p className="text-xs text-gray-400">{localizedType}</p>
-              </div>
-
-              <ChevronDown
-                size={16}
-                className={`text-gray-400 shrink-0 transition-transform duration-150 ${
-                  isProfileOpen ? "rotate-180 text-[#087F68]" : ""
-                }`}
-              />
-            </button>
-
-            <nav
-              ref={popoverRef}
-              id={profileMenuId}
-              popover="auto"
-              aria-label={t("Patient quick links")}
-              className="topbar-profile-popover w-56 bg-white border border-[#E7EFEB] shadow-lg"
-            >
-              <div className="p-2 space-y-1">
-                <NavLink
-                  to="/patient/medical-records"
-                  onClick={() => popoverRef.current?.hidePopover()}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
-                      isActive
-                        ? "bg-[#E5F5EF] text-[#087F68]"
-                        : "text-gray-600 hover:bg-[#F5FAF8] hover:text-gray-800"
-                    }`
-                  }
-                >
-                  <FileText size={17} className="text-indigo-600 shrink-0" />
-                  <span>{t("Medical Records")}</span>
-                </NavLink>
-
-                <NavLink
-                  to="/patient/reminders"
-                  onClick={() => popoverRef.current?.hidePopover()}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
-                      isActive
-                        ? "bg-[#E5F5EF] text-[#087F68]"
-                        : "text-gray-600 hover:bg-[#F5FAF8] hover:text-gray-800"
-                    }`
-                  }
-                >
-                  <Bell size={17} className="text-orange-500 shrink-0" />
-                  <span>{t("Reminder")}</span>
-                </NavLink>
-
-                <NavLink
-                  to="/patient/reviews"
-                  onClick={() => popoverRef.current?.hidePopover()}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
-                      isActive
-                        ? "bg-[#E5F5EF] text-[#087F68]"
-                        : "text-gray-600 hover:bg-[#F5FAF8] hover:text-gray-800"
-                    }`
-                  }
-                >
-                  <Star size={17} className="text-yellow-500 shrink-0" />
-                  <span>{t("Ratings & Reviews")}</span>
-                </NavLink>
-              </div>
-            </nav>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <div
-              aria-label={localizedName}
-              className="w-10 h-10 rounded-full bg-[#DFF5EE] flex items-center justify-center text-[#087F68] font-bold text-sm shrink-0"
-            >
-              {displayInitials}
-            </div>
-
-            <div className="hidden sm:block">
+            <div className="hidden sm:block text-left">
               <p className="text-sm font-semibold text-gray-800 leading-tight">
                 {localizedName}
               </p>
               <p className="text-xs text-gray-400">{localizedType}</p>
             </div>
 
-            <ChevronDown size={16} className="text-gray-400 shrink-0 hidden sm:block" />
-          </div>
-        )}
+            <ChevronDown
+              size={16}
+              className={`text-gray-400 shrink-0 transition-transform duration-150 ${
+                isProfileOpen ? "rotate-180 text-[#087F68]" : ""
+              }`}
+            />
+          </button>
+
+          <nav
+            ref={popoverRef}
+            id={profileMenuId}
+            popover="auto"
+            aria-label={t("Account quick menu")}
+            className="topbar-profile-popover w-56 bg-white border border-[#E7EFEB] shadow-lg"
+          >
+            <div className="p-2 space-y-1">
+              {profileQuickLinks.map(({ to, label, icon: Icon, iconClass }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  onClick={() => popoverRef.current?.hidePopover()}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+                      isActive
+                        ? "bg-[#E5F5EF] text-[#087F68]"
+                        : "text-gray-600 hover:bg-[#F5FAF8] hover:text-gray-800"
+                    }`
+                  }
+                >
+                  <Icon size={17} className={`${iconClass} shrink-0`} />
+                  <span>{t(label)}</span>
+                </NavLink>
+              ))}
+
+              {profileQuickLinks.length > 0 && (
+                <div className="my-1 border-t border-[#EEF2F0]" />
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  popoverRef.current?.hidePopover();
+                  setIsEditModalOpen(true);
+                }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#087F68] hover:bg-[#E5F5EF] transition cursor-pointer text-left"
+              >
+                <UserCog size={17} className="shrink-0" aria-hidden="true" />
+                <span>{t("Edit Profile Details")}</span>
+              </button>
+            </div>
+          </nav>
+        </div>
       </div>
+
+      <ProfileEditModal
+        open={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+        profile={profile}
+        onSaved={(updated) => setProfile(updated)}
+      />
     </header>
   );
 }

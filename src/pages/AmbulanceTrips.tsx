@@ -86,43 +86,11 @@ export default function AmbulanceTrips() {
   });
 
   return (
-    <div className="space-y-6">
-      {/* 0. Top Animated Emergency Trips & GPS Dispatches Banner */}
-      <AmbulanceTripsAnimation />
-
-      {/* Header */}
-      <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-              {t("Emergency Fleet Trips & GPS Dispatches")}
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-500">
-              {t("Complete log of emergency calls, hospital handoffs, patient condition, and metered fares.", "জরুরি কল, হাসপাতালে হস্তান্তর, রোগীর অবস্থা এবং মিটার ভাড়ার সম্পূর্ণ বিবরণ।")}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs font-bold">
-            <span className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
-              {t("4 Recorded Dispatches Today", "আজ ৪টি নথিভুক্ত ডিসপ্যাচ")}
-            </span>
-          </div>
-        </div>
-
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-gray-100">
-          <div className="relative flex-1 max-w-sm">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t("Search pickup, hospital, patient...", "পিকআপ, হাসপাতাল বা রোগী খুঁজুন...")}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-rose-500"
-            />
-          </div>
-
-          <div className="flex items-center gap-1.5 text-xs font-bold">
+    <div className="space-y-4">
+      {/* Top Animated GPS Banner with Merged Filter, Search & Daily Count */}
+      <AmbulanceTripsAnimation>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
             {["All", "Dispatched", "Completed"].map((st) => (
               <button
                 key={st}
@@ -130,24 +98,38 @@ export default function AmbulanceTrips() {
                 className={`px-3 py-1.5 rounded-xl transition cursor-pointer ${
                   filterStatus === st
                     ? "bg-rose-600 text-white shadow-xs"
-                    : "bg-gray-50 text-gray-600 hover:bg-gray-100 border border-gray-200"
+                    : "bg-white text-gray-600 hover:bg-gray-50 border border-[#BFDBFE]"
                 }`}
               >
                 {st === "All" ? t("All", "সব") : st === "Dispatched" ? t("Dispatched", "প্রেরিত") : t("Completed", "সম্পন্ন")}
               </button>
             ))}
+            <span className="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[11px]">
+              {t("4 Recorded Today", "আজ ৪টি নথিভুক্ত")}
+            </span>
+          </div>
+
+          <div className="relative flex-1 md:max-w-xs">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t("Search pickup, hospital, patient...", "পিকআপ, হাসপাতাল বা রোগী খুঁজুন...")}
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-[#BFDBFE] text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-rose-500"
+            />
           </div>
         </div>
-      </div>
+      </AmbulanceTripsAnimation>
 
       {/* Trips Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {filtered.map((trip) => (
           <div
             key={trip.id}
-            className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-3 hover:border-rose-300 transition"
+            className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-xs space-y-2.5 hover:border-rose-300 transition"
           >
-            <div className="flex items-start justify-between gap-2 border-b border-gray-100 pb-3">
+            <div className="flex items-start justify-between gap-2 border-b border-gray-100 pb-2.5">
               <div>
                 <span className="text-[10px] font-bold text-gray-400">{trip.id} • {trip.time}</span>
                 <h4 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{trip.patientName}</h4>

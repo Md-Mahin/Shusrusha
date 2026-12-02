@@ -10,6 +10,7 @@ import {
 import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
 import MobileNavigation from "../components/MobileNavigation";
+import FloatingAIAssistant from "../components/FloatingAIAssistant";
 import logo from "../assets/Logo.jpg";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -100,10 +101,11 @@ export default function PharmacyLayout() {
           <PortalNavigation />
         </div>
 
-        <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
+        <main className="p-4 pb-20 md:p-6 max-w-[1600px] mx-auto">
           <Outlet />
         </main>
       </div>
+      <FloatingAIAssistant role="pharmacy" />
       <MobileNavigation />
     </div>
   );

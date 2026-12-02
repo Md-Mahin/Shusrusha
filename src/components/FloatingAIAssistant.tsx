@@ -3,21 +3,34 @@ import { Link, useLocation } from "react-router-dom";
 import { Bot, Maximize2, Send, Sparkles, User, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import {
-  AI_SUGGESTIONS,
+  PORTAL_AI_CONFIG,
   type ChatMessage,
-  getDemoAssistantReply,
+  getPortalAssistantReply,
 } from "../utils/aiDemoChat";
+import type { PortalRole } from "../utils/userProfile";
 
-export default function FloatingAIAssistant() {
+function inferRoleFromPath(pathname: string): PortalRole {
+  if (pathname.startsWith("/doctor")) return "doctor";
+  if (pathname.startsWith("/pharmacy")) return "pharmacy";
+  if (pathname.startsWith("/supplier")) return "supplier";
+  if (pathname.startsWith("/ambulance")) return "ambulance";
+  return "patient";
+}
+
+export default function FloatingAIAssistant({ role }: { role?: PortalRole }) {
   const { pathname } = useLocation();
   const { t, isBn } = useLanguage();
   const dialogId = useId();
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
+  const activeRole = role ?? inferRoleFromPath(pathname);
+  const config = PORTAL_AI_CONFIG[activeRole];
+
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
-  const [conversation, setConversation] = useState<ChatMessage[]>([]);
+  const [conversations, setConversations] = useState<Partial<Record<PortalRole, ChatMessage[]>>>({});
+  const conversation = conversations[activeRole] ?? [];
 
   const supportsPopover =
     typeof HTMLElement !== "undefined" &&
@@ -55,11 +68,15 @@ export default function FloatingAIAssistant() {
     const trimmed = text.trim();
     if (!trimmed) return;
 
-    setConversation((prev) => [
+    const reply = getPortalAssistantReply(activeRole, trimmed, isBn);
+    setConversations((prev) => ({
       ...prev,
-      { role: "user", text: trimmed },
-      { role: "assistant", text: getDemoAssistantReply(isBn) },
-    ]);
+      [activeRole]: [
+        ...(prev[activeRole] ?? []),
+        { role: "user", text: trimmed },
+        { role: "assistant", text: reply },
+      ],
+    }));
     setMessage("");
   }
 
@@ -71,14 +88,14 @@ export default function FloatingAIAssistant() {
         onClick={!supportsPopover ? () => setIsOpen((v) => !v) : undefined}
         aria-expanded={isOpen}
         aria-controls={dialogId}
-        aria-label={t("Open AI Assistant", "এআই অ্যাসিস্ট্যান্ট খুলুন")}
+        aria-label={t(config.titleEn, config.titleBn)}
         className="fixed bottom-20 md:bottom-6 right-5 md:right-6 z-40 inline-flex items-center gap-2.5 bg-[#087F68] hover:bg-[#066855] text-white font-bold text-sm px-4 py-3.5 rounded-full shadow-[0_10px_28px_rgba(8,127,104,0.35)] border border-white/20 transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#087F68]"
       >
         <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-white/15">
           <Bot size={18} />
           <Sparkles size={10} className="absolute -top-0.5 -right-0.5 text-amber-300" />
         </span>
-        <span className="pr-1">{t("AI Assistant")}</span>
+        <span className="pr-1">{t(config.titleEn, config.titleBn)}</span>
       </button>
 
       <dialog
@@ -90,7 +107,7 @@ export default function FloatingAIAssistant() {
         aria-labelledby={titleId}
         className="ai-floating-dialog w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] bg-white border border-[#DCEAE4] rounded-2xl shadow-2xl overflow-hidden text-[#172D2A]"
       >
-        {/* Header with Full-Page link and visible Close control */}
+        {/* Header with Optional Full-Page link and visible Close control */}
         <div className="bg-[#087F68] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
@@ -98,24 +115,26 @@ export default function FloatingAIAssistant() {
             </div>
             <div className="min-w-0">
               <h2 id={titleId} className="text-sm font-bold truncate">
-                {t("AI Clinical Assistant")}
+                {t(config.titleEn, config.titleBn)}
               </h2>
               <p className="text-[11px] text-green-100 truncate">
-                {t("SHUSRUSHA AI", "শুশ্রূষা এআই")}
+                {t(config.subtitleEn, config.subtitleBn)}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <Link
-              to="/patient/ai-assistant"
-              onClick={closePopup}
-              title={t("Open full page", "পূর্ণ পেজে খুলুন")}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-lg transition"
-            >
-              <Maximize2 size={13} />
-              <span>{t("Full View", "বড় পর্দা")}</span>
-            </Link>
+            {config.fullViewPath && (
+              <Link
+                to={config.fullViewPath}
+                onClick={closePopup}
+                title={t("Open full page", "পূর্ণ পেজে খুলুন")}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-lg transition"
+              >
+                <Maximize2 size={13} />
+                <span>{t("Full View", "বড় পর্দা")}</span>
+              </Link>
+            )}
 
             <button
               type="button"
@@ -135,14 +154,11 @@ export default function FloatingAIAssistant() {
           {conversation.length === 0 ? (
             <div className="space-y-3">
               <div className="bg-white border border-[#E7EFEB] rounded-2xl p-3.5 text-xs text-gray-600 leading-relaxed">
-                {t(
-                  "Hello! Ask a quick health question below or open the full view for lab report uploads.",
-                  "হ্যালো! নিচে দ্রুত স্বাস্থ্যবিষয়ক প্রশ্ন করুন অথবা ল্যাব রিপোর্ট আপলোডের জন্য পূর্ণ পেজ খুলুন।"
-                )}
+                {t(config.greetingEn, config.greetingBn)}
               </div>
 
               <div className="space-y-1.5">
-                {AI_SUGGESTIONS.map((item) => {
+                {config.suggestions.map((item) => {
                   const label = t(item.en, item.bn);
                   return (
                     <button
@@ -202,10 +218,7 @@ export default function FloatingAIAssistant() {
           <input
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder={t(
-              "Ask a health-related question...",
-              "স্বাস্থ্যবিষয়ক যেকোনো প্রশ্ন করুন..."
-            )}
+            placeholder={t(config.placeholderEn, config.placeholderBn)}
             className="flex-1 min-w-0 bg-[#F5FAF8] rounded-xl px-3.5 py-2.5 outline-none text-xs text-gray-800 placeholder-gray-400"
           />
           <button

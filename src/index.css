@@ -159,6 +159,24 @@ dialog::backdrop {
   backdrop-filter: blur(2px);
 }
 
+/* Form validation deferred until after user interaction (:user-invalid / :user-valid) */
+.profile-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #d93025;
+  background-color: #fef2f2;
+}
+
+.profile-input:is(:user-invalid, .user-invalid-fallback) + .profile-error-msg {
+  display: flex;
+}
+
+.profile-input:user-valid {
+  border-color: #087f68;
+}
+
+.profile-error-msg {
+  display: none;
+}
+
 html[lang="bn"],
 html[lang="bn"] body {
   font-family: 'Noto Sans Bengali', 'Inter', ui-sans-serif, system-ui, sans-serif;

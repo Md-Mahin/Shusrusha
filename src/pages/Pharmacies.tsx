@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import PharmacyStockAnimation from "../components/PharmacyStockAnimation";
+import PatientSortBar, { type PatientSortKey } from "../components/PatientSortBar";
 import { useLanguage } from "../context/LanguageContext";
 import {
   Search,
@@ -17,9 +18,9 @@ const medicines = [
     generic: "Paracetamol",
     category: "Pain Relief",
     pharmacies: [
-      { name: "Lazz Pharma", price: 12, stock: true, rating: 4.8, isNew: false },
-      { name: "Popular Pharmacy", price: 13, stock: true, rating: 4.6, isNew: false },
-      { name: "MediCare Pharmacy", price: 11, stock: false, rating: 4.9, isNew: true }
+      { name: "Lazz Pharma", price: 12, stock: true, rating: 4.8, distanceKm: 0.8, isNew: false },
+      { name: "Popular Pharmacy", price: 11, stock: true, rating: 4.6, distanceKm: 2.3, isNew: false },
+      { name: "MediCare Pharmacy", price: 13, stock: false, rating: 4.9, distanceKm: 1.5, isNew: true }
     ]
   },
   {
@@ -27,9 +28,9 @@ const medicines = [
     generic: "Omeprazole",
     category: "Gastric",
     pharmacies: [
-      { name: "Lazz Pharma", price: 65, stock: true, rating: 4.8, isNew: false },
-      { name: "Popular Pharmacy", price: 68, stock: true, rating: 4.6, isNew: false },
-      { name: "MediCare Pharmacy", price: 63, stock: true, rating: 4.9, isNew: true }
+      { name: "Lazz Pharma", price: 65, stock: true, rating: 4.8, distanceKm: 0.8, isNew: false },
+      { name: "Popular Pharmacy", price: 61, stock: true, rating: 4.6, distanceKm: 2.3, isNew: false },
+      { name: "MediCare Pharmacy", price: 66, stock: true, rating: 4.9, distanceKm: 1.5, isNew: true }
     ]
   },
   {
@@ -37,9 +38,9 @@ const medicines = [
     generic: "Paracetamol",
     category: "Pain Relief",
     pharmacies: [
-      { name: "Lazz Pharma", price: 25, stock: true, rating: 4.8, isNew: false },
-      { name: "Popular Pharmacy", price: 27, stock: false, rating: 4.6, isNew: false },
-      { name: "MediCare Pharmacy", price: 24, stock: true, rating: 4.9, isNew: true }
+      { name: "Lazz Pharma", price: 25, stock: true, rating: 4.8, distanceKm: 0.8, isNew: false },
+      { name: "Popular Pharmacy", price: 23, stock: false, rating: 4.6, distanceKm: 2.3, isNew: false },
+      { name: "MediCare Pharmacy", price: 26, stock: true, rating: 4.9, distanceKm: 1.5, isNew: true }
     ]
   }
 ];
@@ -47,6 +48,20 @@ const medicines = [
 export default function Pharmacies() {
   const { t } = useLanguage();
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState<PatientSortKey>("default");
+
+  const sortPharmacies = <T extends { price: number; distanceKm: number; rating: number }>(
+    list: T[]
+  ): T[] => {
+    if (sortBy === "default") return list;
+    return [...list].sort((a, b) => {
+      if (sortBy === "price-asc") return a.price - b.price;
+      if (sortBy === "price-desc") return b.price - a.price;
+      if (sortBy === "distance") return a.distanceKm - b.distanceKm;
+      if (sortBy === "rating") return b.rating - a.rating;
+      return 0;
+    });
+  };
 
   const filteredMedicines = medicines.filter((medicine) =>
     `${medicine.name} ${medicine.generic} ${medicine.category}`
@@ -92,19 +107,22 @@ export default function Pharmacies() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2 text-sm text-gray-500">
-        <MapPin size={17} className="text-[#087F68]" />
-        {t("Dhaka, Bangladesh")}
-      </div>
-
       <section className="space-y-3.5">
-        <div>
-          <h2 className="text-xl font-bold text-[#172D2A]">
-            {t("Medicine price comparison")}
-          </h2>
-          <p className="text-sm text-gray-400 mt-0.5">
-            {t("Fictional prices and stock for UI demonstration only.", "এগুলো শুধুমাত্র প্রদর্শনের জন্য নমুনা মূল্য ও মজুত।")}
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3">
+          <div className="flex items-center gap-3">
+            <h2 className="text-lg font-bold text-[#172D2A]">
+              {t("Medicine price comparison")}
+            </h2>
+            <span className="inline-flex items-center gap-1 text-xs text-gray-500 font-medium">
+              <MapPin size={14} className="text-[#087F68]" />
+              {t("Dhaka, Bangladesh")}
+            </span>
+          </div>
+          <PatientSortBar
+            value={sortBy}
+            onChange={setSortBy}
+            ariaLabel="Pharmacy comparison sort options"
+          />
         </div>
 
         {filteredMedicines.length === 0 && (
@@ -138,7 +156,7 @@ export default function Pharmacies() {
             </div>
 
             <div className="space-y-2.5">
-              {medicine.pharmacies.map((pharmacy) => (
+              {sortPharmacies(medicine.pharmacies).map((pharmacy) => (
                 <div
                   key={pharmacy.name}
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#EEF2F0] rounded-xl p-3"
@@ -150,6 +168,9 @@ export default function Pharmacies() {
                       </p>
                       <span className="text-xs font-bold text-amber-600">
                         ★ {pharmacy.rating}
+                      </span>
+                      <span className="text-xs text-gray-500 font-medium">
+                        · {pharmacy.distanceKm.toFixed(1)} km
                       </span>
                       {pharmacy.isNew && (
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E5F5EF] text-[#087F68]">

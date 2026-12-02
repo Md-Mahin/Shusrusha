@@ -2,7 +2,6 @@ import { useState } from "react";
 import DoctorPrescriptionsAnimation from "../components/DoctorPrescriptionsAnimation";
 import { useLanguage } from "../context/LanguageContext";
 import {
-  FileText,
   Plus,
   Trash2,
   CheckCircle2,
@@ -77,47 +76,38 @@ export default function DoctorPrescriptions() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* 0. Top Animated E-Prescriptions & Dispatch Banner */}
-      <DoctorPrescriptionsAnimation />
-
-      {/* Header */}
-      <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
-            <FileText size={14} />
-            <span>{t("Smart Digital Prescription (Rx)")}</span>
+    <div className="space-y-4">
+      {/* 0 & 1. MERGED E-PRESCRIPTIONS BANNER & ISSUE CTA */}
+      <DoctorPrescriptionsAnimation>
+        <div className="relative z-10 mt-3 pt-3 border-t border-[#C6EFE0]/80 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="text-xs font-semibold text-gray-600">
+            <span className="text-[#087F68] font-bold">Rx #SHU-88219</span> · {patientName}
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-            {t("E-Prescription & Pharmacy Dispatch Generator")}
-          </h2>
-          <p className="text-xs sm:text-sm text-gray-500">
-            {t("Issue certified, trackable e-prescriptions with automatic drug-drug interaction screening.", "স্বয়ংক্রিয় ওষুধের প্রতিক্রিয়া যাচাইসহ সনদপ্রাপ্ত ই-প্রেসক্রিপশন তৈরি ও প্রেরণ করুন।")}
-          </p>
-        </div>
 
-        <button
-          onClick={() => {
-            setSavedSuccess(true);
-            setTimeout(() => setSavedSuccess(false), 3000);
-          }}
-          className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-xs cursor-pointer self-start sm:self-auto"
-        >
-          <Printer size={16} />
-          <span>{t("Issue & Transmit Rx")}</span>
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSavedSuccess(true);
+              setTimeout(() => setSavedSuccess(false), 3000);
+            }}
+            className="px-4 py-2 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+          >
+            <Printer size={15} aria-hidden="true" />
+            <span>{t("Issue & Transmit Rx")}</span>
+          </button>
+        </div>
+      </DoctorPrescriptionsAnimation>
 
       {savedSuccess && (
-        <div className="p-4 rounded-2xl bg-[#DFF5EE] border border-[#087F68]/30 text-[#087F68] text-xs sm:text-sm font-bold flex items-center gap-2">
-          <CheckCircle2 size={18} />
+        <div role="status" aria-live="polite" className="p-3.5 rounded-2xl bg-[#DFF5EE] border border-[#087F68]/30 text-[#087F68] text-xs sm:text-sm font-bold flex items-center gap-2">
+          <CheckCircle2 size={18} aria-hidden="true" />
           <span>{t("E-Prescription successfully signed and synced to Patient Record and Lazz Pharma network!", "ই-প্রেসক্রিপশন সফলভাবে স্বাক্ষরিত হয়ে রোগীর রেকর্ড এবং Lazz Pharma নেটওয়ার্কে যুক্ত হয়েছে!")}</span>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Prescription Preview Pad (7 cols) */}
-        <div className="lg:col-span-7 bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="lg:col-span-7 bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
           {/* Clinic Header */}
           <div className="border-b-2 border-gray-100 pb-5 flex justify-between items-start">
             <div>
@@ -190,7 +180,7 @@ export default function DoctorPrescriptions() {
         </div>
 
         {/* Add Medication Form (5 cols) */}
-        <div className="lg:col-span-5 bg-white border border-[#E7EFEB] rounded-3xl p-6 shadow-xs space-y-4">
+        <div className="lg:col-span-5 bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
           <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
             <Plus size={18} className="text-[#087F68]" />
             <h4 className="font-extrabold text-base text-[#172D2A]">{t("Add Medicine to Rx", "প্রেসক্রিপশনে ওষুধ যোগ করুন")}</h4>

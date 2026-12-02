@@ -4,11 +4,14 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  MapPin,
   Search,
+  Star,
   Stethoscope,
   Trash2
 } from "lucide-react";
 import CheckupBookingAnimation from "../components/CheckupBookingAnimation";
+import PatientSortBar, { type PatientSortKey } from "../components/PatientSortBar";
 import { useLanguage } from "../context/LanguageContext";
 
 type DiseaseCategory =
@@ -32,6 +35,7 @@ interface CheckupDoctor {
   followUpFee: number;
   slots: string[];
   rating: number;
+  distanceKm: number;
   experienceYears: number;
 }
 
@@ -60,6 +64,7 @@ const CHECKUP_DOCTORS: CheckupDoctor[] = [
     followUpFee: 600,
     slots: ["Today · 4:30 PM", "Today · 6:30 PM", "Tomorrow · 10:30 AM", "Tomorrow · 5:00 PM"],
     rating: 4.9,
+    distanceKm: 1.2,
     experienceYears: 18,
   },
   {
@@ -74,6 +79,7 @@ const CHECKUP_DOCTORS: CheckupDoctor[] = [
     followUpFee: 400,
     slots: ["Today · 3:30 PM", "Today · 7:00 PM", "Tomorrow · 11:00 AM", "Tomorrow · 4:00 PM"],
     rating: 4.8,
+    distanceKm: 2.4,
     experienceYears: 12,
   },
   {
@@ -88,6 +94,7 @@ const CHECKUP_DOCTORS: CheckupDoctor[] = [
     followUpFee: 900,
     slots: ["Today · 5:00 PM", "Tomorrow · 10:00 AM", "Tomorrow · 12:30 PM", "Tomorrow · 6:00 PM"],
     rating: 4.8,
+    distanceKm: 4.1,
     experienceYears: 11,
   },
   {
@@ -102,6 +109,7 @@ const CHECKUP_DOCTORS: CheckupDoctor[] = [
     followUpFee: 1000,
     slots: ["Today · 6:00 PM", "Tomorrow · 9:30 AM", "Tomorrow · 3:00 PM"],
     rating: 4.9,
+    distanceKm: 7.8,
     experienceYears: 15,
   },
   {
@@ -116,6 +124,7 @@ const CHECKUP_DOCTORS: CheckupDoctor[] = [
     followUpFee: 350,
     slots: ["Today · 4:00 PM", "Today · 5:30 PM", "Tomorrow · 10:00 AM", "Tomorrow · 4:30 PM"],
     rating: 4.7,
+    distanceKm: 2.4,
     experienceYears: 10,
   },
   {
@@ -130,6 +139,7 @@ const CHECKUP_DOCTORS: CheckupDoctor[] = [
     followUpFee: 700,
     slots: ["Today · 5:15 PM", "Tomorrow · 11:30 AM", "Tomorrow · 6:15 PM"],
     rating: 4.8,
+    distanceKm: 4.1,
     experienceYears: 9,
   },
 ];
@@ -161,6 +171,7 @@ export default function PatientCheckup() {
   const [selectedDiseaseCategory, setSelectedDiseaseCategory] = useState<DiseaseCategory>("All");
   const [selectedHospital, setSelectedHospital] = useState<string>("All Hospitals");
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<PatientSortKey>("price-asc");
 
   const filteredDoctors = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -172,8 +183,13 @@ export default function PatientCheckup() {
         if (!hay.includes(q)) return false;
       }
       return true;
-    }).sort((a, b) => a.fee - b.fee);
-  }, [searchQuery, selectedDiseaseCategory, selectedHospital]);
+    }).sort((a, b) => {
+      if (sortBy === "price-desc") return b.fee - a.fee;
+      if (sortBy === "distance") return a.distanceKm - b.distanceKm;
+      if (sortBy === "rating") return b.rating - a.rating || a.fee - b.fee;
+      return a.fee - b.fee;
+    });
+  }, [searchQuery, selectedDiseaseCategory, selectedHospital, sortBy]);
 
   const [selectedDoctorId, setSelectedDoctorId] = useState<string>(CHECKUP_DOCTORS[0].id);
   const selectedDoctor = useMemo(
@@ -293,29 +309,38 @@ export default function PatientCheckup() {
           </div>
         </div>
 
-        <div
-          role="group"
-          aria-label={t("Disease category filter", "রোগের ধরন ফিল্টার")}
-          className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-gray-100"
-        >
-          {DISEASE_CATEGORIES.map((category) => {
-            const active = selectedDiseaseCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedDiseaseCategory(category)}
-                aria-pressed={active}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                  active
-                    ? "bg-[#087F68] text-white shadow-xs"
-                    : "bg-[#F5FAF8] text-[#087F68] border border-[#D5EADB] hover:bg-emerald-50"
-                }`}
-              >
-                {t(category)}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
+          <div
+            role="group"
+            aria-label={t("Disease category filter", "রোগের ধরন ফিল্টার")}
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {DISEASE_CATEGORIES.map((category) => {
+              const active = selectedDiseaseCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedDiseaseCategory(category)}
+                  aria-pressed={active}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
+                    active
+                      ? "bg-[#087F68] text-white shadow-xs"
+                      : "bg-[#F5FAF8] text-[#087F68] border border-[#D5EADB] hover:bg-emerald-50"
+                  }`}
+                >
+                  {t(category)}
+                </button>
+              );
+            })}
+          </div>
+
+          <PatientSortBar
+            value={sortBy}
+            onChange={setSortBy}
+            options={["price-asc", "price-desc", "distance", "rating"]}
+            ariaLabel="Doctor sort options"
+          />
         </div>
       </div>
 
@@ -381,10 +406,22 @@ export default function PatientCheckup() {
                         </div>
                       </div>
 
-                      <p className="text-xs text-gray-600 flex items-center gap-1.5">
-                        <Building2 size={13} className="text-[#087F68] shrink-0" aria-hidden="true" />
-                        <span className="font-medium truncate">{doc.hospital}</span>
-                      </p>
+                      <div className="text-xs text-gray-600 flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 min-w-0">
+                          <Building2 size={13} className="text-[#087F68] shrink-0" aria-hidden="true" />
+                          <span className="font-medium truncate">{doc.hospital}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-2 text-[11px] shrink-0">
+                          <span className="inline-flex items-center gap-0.5 text-gray-500 font-medium">
+                            <MapPin size={11} className="text-[#087F68]" aria-hidden="true" />
+                            {doc.distanceKm.toFixed(1)} km
+                          </span>
+                          <span className="inline-flex items-center gap-0.5 text-amber-600 font-bold">
+                            <Star size={11} className="fill-amber-500 text-amber-500" aria-hidden="true" />
+                            {doc.rating}
+                          </span>
+                        </span>
+                      </div>
 
                       <div className="flex flex-wrap gap-1">
                         {doc.diseases.map((disease) => (

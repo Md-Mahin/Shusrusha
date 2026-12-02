@@ -33,6 +33,7 @@ interface ReviewSystemProps {
   lockedCategory?: ReviewCategory;
   title?: string;
   subtitle?: string;
+  hideHeaderTitle?: boolean;
   allowWriteReview?: boolean;
 }
 
@@ -42,6 +43,7 @@ export default function ReviewSystem({
   lockedCategory,
   title = "Healthcare Trust & Verification Network",
   subtitle = "Doctors and patients submit transparent reviews on medicine authenticity, pharmacy stock, emergency ambulances, and pharmaceutical supply chains.",
+  hideHeaderTitle = false,
   allowWriteReview
 }: ReviewSystemProps) {
   const { t, isBn } = useLanguage();
@@ -230,39 +232,41 @@ export default function ReviewSystem({
   };
 
   return (
-    <div className="space-y-6">
-      {/* ---------------------------------------------------- */}
-      {/* 1. HEADER & ACTION BAR                               */}
-      {/* ---------------------------------------------------- */}
-      <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
-              <Sparkles size={14} />
-              <span>{t("Transparent Healthcare Rating System", "স্বচ্ছ স্বাস্থ্যসেবা রেটিং নেটওয়ার্ক")}</span>
+    <div className="space-y-4">
+      {/* 1. HEADER & ACTION BAR */}
+      <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+        {!hideHeaderTitle && (
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
+                <Sparkles size={14} />
+                <span>{t("Transparent Healthcare Rating System", "স্বচ্ছ স্বাস্থ্যসেবা রেটিং নেটওয়ার্ক")}</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-[#172D2A] tracking-tight">{t(title)}</h2>
+              {subtitle && (
+                <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">{t(subtitle)}</p>
+              )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#172D2A] tracking-tight">{t(title)}</h2>
-            <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">{t(subtitle)}</p>
-          </div>
 
-          {canWrite ? (
-            <button
-              onClick={openReviewModal}
-              className="px-5 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap self-start md:self-auto"
-            >
-              <MessageSquarePlus size={16} />
-              <span>{currentRole === "Doctor" ? t("Write Doctor Audit") : t("Write a Review")}</span>
-            </button>
-          ) : (
-            <div className="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-gray-500 font-semibold text-xs flex items-center gap-2 self-start md:self-auto">
-              <ShieldCheck size={15} className="text-[#087F68]" />
-              <span>{t("Verified Patient Ratings Only")}</span>
-            </div>
-          )}
-        </div>
+            {canWrite ? (
+              <button
+                onClick={openReviewModal}
+                className="px-4 py-2 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap self-start md:self-auto"
+              >
+                <MessageSquarePlus size={16} />
+                <span>{currentRole === "Doctor" ? t("Write Doctor Audit") : t("Write a Review")}</span>
+              </button>
+            ) : (
+              <div className="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-gray-500 font-semibold text-xs flex items-center gap-2 self-start md:self-auto">
+                <ShieldCheck size={15} className="text-[#087F68]" />
+                <span>{t("Verified Patient Ratings Only")}</span>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Search & Category Filter Tabs */}
-        <div className="pt-2 flex flex-col md:flex-row md:items-center justify-between gap-3 border-t border-gray-100">
+        <div className={`${hideHeaderTitle ? "" : "pt-2 border-t border-gray-100"} flex flex-col lg:flex-row lg:items-center justify-between gap-3`}>
           {/* Search Box */}
           <div className="relative flex-1 max-w-sm">
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -311,6 +315,17 @@ export default function ReviewSystem({
                 );
               })}
             </div>
+          )}
+
+          {hideHeaderTitle && canWrite && (
+            <button
+              type="button"
+              onClick={openReviewModal}
+              className="px-4 py-2 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap shrink-0"
+            >
+              <MessageSquarePlus size={15} aria-hidden="true" />
+              <span>{currentRole === "Doctor" ? t("Write Doctor Audit") : t("Write a Review")}</span>
+            </button>
           )}
         </div>
       </div>

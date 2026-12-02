@@ -87,107 +87,118 @@ export default function DoctorDashboard() {
   const activePatient = PATIENT_QUEUE[activePatientIndex];
 
   return (
-    <div className="space-y-7">
-      {/* ---------------------------------------------------- */}
-      {/* 1. WELCOME & CLINIC STATUS                           */}
-      {/* ---------------------------------------------------- */}
-      <section className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-sm text-gray-500">
-            <span>{t("Sunday, November 29, 2026")}</span>
-            <span>•</span>
-            <span className="text-[#087F68] font-bold">{t("Room 402, Outpatient Cardiology Wing")}</span>
+    <div className="space-y-4">
+      {/* 1 & 2. LEFT HALF ANIMATION + RIGHT HALF 2x2 KPI BUTTONS */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-2.5 min-w-0">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500">
+                <span>{t("Sunday, November 29, 2026")}</span>
+                <span>•</span>
+                <span className="text-[#087F68] font-bold">{t("Room 402, Outpatient Cardiology Wing")}</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-black text-[#172D2A] mt-0.5 leading-tight truncate">
+                {t("Welcome back, Dr. Ayesha Rahman")}
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+              <Link
+                to="/doctor/prescriptions"
+                className="px-3 py-1.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-[11px] transition inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+              >
+                <FileText size={13} aria-hidden="true" />
+                <span>{t("New E-Prescription")}</span>
+              </Link>
+
+              <Link
+                to="/doctor/reviews"
+                className="px-3 py-1.5 rounded-xl bg-[#F5FAF8] border border-[#E7EFEB] hover:bg-emerald-50 text-gray-700 font-bold text-[11px] transition inline-flex items-center gap-1.5 whitespace-nowrap"
+              >
+                <Star size={13} className="text-amber-500" aria-hidden="true" />
+                <span>{t("Rate Pharmacies / Suppliers")}</span>
+              </Link>
+            </div>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#172D2A] mt-1">
-            {t("Welcome back, Dr. Ayesha Rahman")}
-          </h2>
-          <p className="text-gray-500 text-sm mt-1">
-            {t("OPD Live Queue: 4 patients waiting. Triage priority sorting is active.")}
-          </p>
+
+          <DoctorClinicalAnimation />
         </div>
 
-        <div className="flex items-center gap-2 self-start md:self-auto">
-          <Link
-            to="/doctor/prescriptions"
-            className="px-4 py-2.5 rounded-xl bg-[#087F68] hover:bg-[#066855] text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-xs"
-          >
-            <FileText size={15} />
-            <span>{t("New E-Prescription")}</span>
-          </Link>
-
-          <Link
-            to="/doctor/reviews"
-            className="px-4 py-2.5 rounded-xl bg-white border border-[#E7EFEB] hover:bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-2xs"
-          >
-            <Star size={15} className="text-amber-500" />
-            <span>{t("Rate Pharmacies / Suppliers")}</span>
-          </Link>
+        <div className="grid grid-cols-2 gap-3 h-full">
+          {[
+            {
+              to: "/doctor/appointments",
+              label: t("Today's Patients"),
+              badge: t("6 Done"),
+              value: "18",
+              icon: Users,
+              iconClass: "bg-blue-50 text-blue-600",
+              badgeClass: "bg-emerald-50 text-emerald-700",
+              valueClass: "text-[#172D2A]",
+            },
+            {
+              to: "/doctor/appointments",
+              label: t("Urgent Triage", "জরুরি ট্রায়াজ"),
+              badge: t("ER Red", "জরুরি"),
+              value: "02",
+              icon: Activity,
+              iconClass: "bg-rose-50 text-rose-600",
+              badgeClass: "bg-rose-100 text-rose-700",
+              valueClass: "text-rose-600",
+            },
+            {
+              to: "/doctor/prescriptions",
+              label: t("Lab Reviews"),
+              badge: t("AI Ready"),
+              value: "05",
+              icon: FileText,
+              iconClass: "bg-purple-50 text-purple-600",
+              badgeClass: "bg-purple-50 text-purple-700",
+              valueClass: "text-[#172D2A]",
+            },
+            {
+              to: "/doctor/reviews",
+              label: t("Trust Rating"),
+              badge: t("Top 1%"),
+              value: "4.9",
+              icon: Star,
+              iconClass: "bg-amber-50 text-amber-500",
+              badgeClass: "bg-amber-50 text-amber-700",
+              valueClass: "text-[#172D2A]",
+            },
+          ].map(({ to, label, badge, value, icon: Icon, iconClass, badgeClass, valueClass }) => (
+            <Link
+              key={label}
+              to={to}
+              className="bg-white border border-[#E7EFEB] hover:border-[#087F68]/40 rounded-2xl px-4 py-3 shadow-xs hover:shadow-sm flex items-center justify-between gap-2.5 transition"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <div className={`p-2 rounded-xl shrink-0 ${iconClass}`}>
+                  <Icon size={17} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xs font-bold text-gray-700 block truncate">
+                    {label}
+                  </span>
+                  <span className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full mt-0.5 ${badgeClass}`}>
+                    {badge}
+                  </span>
+                </div>
+              </div>
+              <span className={`text-2xl font-black tabular-nums shrink-0 ${valueClass}`}>
+                {value}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Clinical Rounds & ECG Telemetry Corridor Animation */}
-      <DoctorClinicalAnimation />
-
-      {/* ---------------------------------------------------- */}
-      {/* 2. STATS OVERVIEW CARDS                              */}
-      {/* ---------------------------------------------------- */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between text-gray-500">
-            <span className="text-xs font-bold uppercase tracking-wider">{t("Today's Patients")}</span>
-            <Users size={18} className="text-blue-500" />
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-[#172D2A]">18</span>
-            <span className="text-xs text-emerald-600 font-bold">{t("6 Done")}</span>
-          </div>
-          <p className="text-[11px] text-gray-400">{t("12 remaining in queue")}</p>
-        </div>
-
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between text-gray-500">
-            <span className="text-xs font-bold uppercase tracking-wider">{t("Emergency Triage (Red)")}</span>
-            <Activity size={18} className="text-rose-500" />
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-rose-600">2</span>
-            <span className="text-xs text-rose-500 font-bold">{t("Urgent")}</span>
-          </div>
-          <p className="text-[11px] text-gray-400">{t("1 orthopnea, 1 severe chest pain")}</p>
-        </div>
-
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between text-gray-500">
-            <span className="text-xs font-bold uppercase tracking-wider">{t("Pending Lab Reviews")}</span>
-            <FileText size={18} className="text-purple-500" />
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-[#172D2A]">5</span>
-            <span className="text-xs text-purple-600 font-bold">{t("AI Summarized")}</span>
-          </div>
-          <p className="text-[11px] text-gray-400">{t("Lipid, Troponin, CBC")}</p>
-        </div>
-
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between text-gray-500">
-            <span className="text-xs font-bold uppercase tracking-wider">{t("Quality Trust Rating")}</span>
-            <Star size={18} className="text-amber-500 fill-amber-500" />
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-[#172D2A]">4.9</span>
-            <span className="text-xs text-amber-600 font-bold">{t("Top 1%")}</span>
-          </div>
-          <p className="text-[11px] text-gray-400">{t("215 patient reviews verified")}</p>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------- */}
-      {/* 3. ACTIVE CONSULTATION & LIVE WAITING QUEUE          */}
-      {/* ---------------------------------------------------- */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* 3. ACTIVE CONSULTATION & LIVE WAITING QUEUE */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Active Consultation Pod (7 cols) */}
-        <div className="lg:col-span-7 bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-4">
+        <div className="lg:col-span-7 bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-teal-50 text-[#087F68] flex items-center justify-center font-bold">
                 <Stethoscope size={20} />
@@ -219,31 +230,31 @@ export default function DoctorDashboard() {
           </div>
 
           {/* Vitals Summary Strip */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-center">
+          <div className="grid grid-cols-3 gap-2.5">
+            <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 text-center">
               <span className="text-[10px] font-bold text-gray-400 block uppercase">{t("Blood Pressure")}</span>
-              <span className="text-sm sm:text-base font-black text-gray-800">{activePatient.vitals.bp}</span>
+              <span className="text-sm font-black text-gray-800">{activePatient.vitals.bp}</span>
             </div>
-            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-center">
+            <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 text-center">
               <span className="text-[10px] font-bold text-gray-400 block uppercase">{t("Heart Rate")}</span>
-              <span className="text-sm sm:text-base font-black text-gray-800">{activePatient.vitals.pulse}</span>
+              <span className="text-sm font-black text-gray-800">{activePatient.vitals.pulse}</span>
             </div>
-            <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 text-center">
+            <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 text-center">
               <span className="text-[10px] font-bold text-gray-400 block uppercase">{t("Blood Oxygen")}</span>
-              <span className="text-sm sm:text-base font-black text-emerald-600">{activePatient.vitals.spo2}</span>
+              <span className="text-sm font-black text-emerald-600">{activePatient.vitals.spo2}</span>
             </div>
           </div>
 
           {/* Chief Complaint */}
-          <div className="p-4 rounded-xl bg-[#F7FAF9] border border-[#E1EFEA] space-y-1">
-            <span className="text-xs font-bold text-[#087F68] uppercase tracking-wider block">{t("Chief Symptoms")}</span>
+          <div className="p-3 rounded-xl bg-[#F7FAF9] border border-[#E1EFEA] space-y-0.5">
+            <span className="text-[11px] font-bold text-[#087F68] uppercase tracking-wider block">{t("Chief Symptoms")}</span>
             <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium">
               "{activePatient.chiefComplaint}"
             </p>
           </div>
 
           {/* Gemini Clinical Co-Pilot Overview */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-teal-50/60 to-emerald-50/60 border border-teal-200/60 space-y-2">
+          <div className="p-3 rounded-2xl bg-gradient-to-r from-teal-50/60 to-emerald-50/60 border border-teal-200/60 space-y-1.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#087F68]">
               <Sparkles size={14} />
               <span>{t("AI Clinical Diagnostic Summary (Gemini 2.5)")}</span>
@@ -287,16 +298,16 @@ export default function DoctorDashboard() {
         </div>
 
         {/* Live OPD Queue List (5 cols) */}
-        <div className="lg:col-span-5 bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div className="lg:col-span-5 bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
             <div className="flex items-center gap-2">
               <Clock size={16} className="text-[#087F68]" />
-              <h3 className="font-extrabold text-base text-[#172D2A]">{t("Today's OPD Queue")}</h3>
+              <h3 className="font-extrabold text-sm sm:text-base text-[#172D2A]">{t("Today's OPD Queue")}</h3>
             </div>
             <span className="text-xs font-bold text-gray-400">{t("4 Waiting")}</span>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {PATIENT_QUEUE.map((pt, idx) => {
               const isSelected = idx === activePatientIndex;
               return (
@@ -306,7 +317,7 @@ export default function DoctorDashboard() {
                     setActivePatientIndex(idx);
                     setConsultCompleted(false);
                   }}
-                  className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                  className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
                     isSelected
                       ? "bg-[#F3FAF7] border-[#087F68] shadow-xs"
                       : "bg-gray-50/70 border-gray-200 hover:bg-gray-100/70"
@@ -353,10 +364,8 @@ export default function DoctorDashboard() {
         </div>
       </section>
 
-      {/* ---------------------------------------------------- */}
-      {/* 4. HOSPITAL DISPENSARY STOCK & MAINTENANCE           */}
-      {/* ---------------------------------------------------- */}
-      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs">
+      {/* 4. HOSPITAL DISPENSARY STOCK & MAINTENANCE */}
+      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-xs">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-bold text-sm text-[#172D2A]">
             {t("Hospital Dispensary Stock & Maintenance", "হাসপাতাল ডিসপেনসারি মজুত ও রক্ষণাবেক্ষণ")}

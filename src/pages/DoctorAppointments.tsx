@@ -97,66 +97,54 @@ export default function DoctorAppointments() {
   });
 
   return (
-    <div className="space-y-6">
-      {/* 0. Top Animated Appointments & Triage Banner */}
-      <DoctorAppointmentsAnimation />
-
-      {/* Header */}
-      <div className="bg-white border border-[#E7EFEB] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-[#172D2A]">
-              {t("Patient Appointments & Clinical Schedule")}
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-500">
-              {t("Manage daily out-patient bookings, tele-consultations, and emergency hospital triage.")}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs font-bold">
-            <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-[#087F68] border border-emerald-200">
-              {t("5 Appointments Scheduled", "৫টি নির্ধারিত অ্যাপয়েন্টমেন্ট")}
-            </span>
-          </div>
-        </div>
-
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-gray-100">
+    <div className="space-y-4">
+      {/* 0 & 1. MERGED APPOINTMENTS BANNER, SEARCH & FILTER BAR */}
+      <DoctorAppointmentsAnimation>
+        <div className="relative z-10 mt-3 pt-3 border-t border-[#DDDDF8]/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-sm">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
             <input
-              type="text"
+              type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              aria-label={t("Search patient, phone, symptoms", "রোগী, ফোন বা উপসর্গ খুঁজুন")}
               placeholder={t("Search patient, phone, symptoms...", "রোগী, ফোন বা উপসর্গ খুঁজুন...")}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-[#087F68]"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-[#DDDDF8] text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-[#087F68]"
             />
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-bold">
-            {["All", "Waiting", "Confirmed", "Completed"].map((st) => (
-              <button
-                key={st}
-                onClick={() => setFilterType(st)}
-                className={`px-3 py-1.5 rounded-xl transition cursor-pointer ${
-                  filterType === st
-                    ? "bg-[#087F68] text-white shadow-xs"
-                    : "bg-gray-50 text-gray-600 hover:bg-gray-100 border border-gray-200"
-                }`}
-              >
-                {t(st)}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#087F68] border border-emerald-200 text-[11px] font-bold whitespace-nowrap">
+              {filtered.length} / {APPOINTMENTS.length} {t("Scheduled", "নির্ধারিত")}
+            </span>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-bold" role="group" aria-label={t("Appointment status filter", "অ্যাপয়েন্টমেন্ট ফিল্টার")}>
+              {["All", "Waiting", "Confirmed", "Completed"].map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setFilterType(st)}
+                  aria-pressed={filterType === st}
+                  className={`px-3 py-1.5 rounded-xl transition cursor-pointer whitespace-nowrap ${
+                    filterType === st
+                      ? "bg-[#087F68] text-white shadow-xs"
+                      : "bg-white text-gray-600 hover:bg-gray-50 border border-gray-200"
+                  }`}
+                >
+                  {t(st)}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      </DoctorAppointmentsAnimation>
 
       {/* Appointment Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {filtered.map((apt) => (
           <div
             key={apt.id}
-            className="bg-white border border-[#E7EFEB] rounded-2xl p-5 shadow-xs space-y-3 hover:border-[#087F68]/40 transition"
+            className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-xs space-y-2.5 hover:border-[#087F68]/40 transition"
           >
             <div className="flex items-start justify-between gap-2 border-b border-gray-100 pb-3">
               <div>

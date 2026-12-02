@@ -156,59 +156,44 @@ export default function SupplierRequests() {
   };
 
   return (
-    <div className="space-y-7">
-      {/* 0. Top Animated B2B Procurement & Dispatch Banner */}
-      <SupplierRequestsAnimation />
+    <div className="space-y-4">
+      {/* Top Animated B2B Procurement Banner + Merged Filter/Search Controls */}
+      <SupplierRequestsAnimation>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+            {(["All", "Pending", "Accepted", "Rejected"] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setStatusFilter(tab)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                  statusFilter === tab
+                    ? "bg-[#087F68] text-white shadow-sm"
+                    : "bg-white/90 text-gray-600 border border-[#CFEBE1] hover:bg-white"
+                }`}
+              >
+                {t(tab)} ({counts[tab]})
+              </button>
+            ))}
+          </div>
 
-      {/* Page Title */}
-      <div>
-        <p className="text-sm font-medium text-gray-500">{t("B2B Procurement Queue", "বিটুবি ক্রয়াদেশ সারি")}</p>
-        <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-          {t("Pharmacy Restock Requests", "ফার্মেসি রিস্টক অনুরোধ")}
-        </h1>
-        <p className="text-gray-500 mt-1">
-          {t("Review, approve, and dispatch wholesale pharmaceutical orders.", "পাইকারি ওষুধের অর্ডার পর্যালোচনা, অনুমোদন ও প্রেরণ করুন।")}
-        </p>
-      </div>
-
-      {/* Filter and Search Bar */}
-      <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        {/* Status Filter Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-          {(["All", "Pending", "Accepted", "Rejected"] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setStatusFilter(tab)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
-                statusFilter === tab
-                  ? "bg-[#087F68] text-white shadow-sm"
-                  : "bg-gray-50 text-gray-600 hover:bg-gray-100"
-              }`}
-            >
-              {t(tab)} ({counts[tab]})
-            </button>
-          ))}
+          <div className="flex items-center gap-2 bg-white border border-[#CFEBE1] rounded-xl px-3 py-2 sm:w-80">
+            <Search size={15} className="text-gray-400 shrink-0" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t("Search pharmacy, medicine, or location...", "ফার্মেসি, ওষুধ বা এলাকা খুঁজুন...")}
+              className="bg-transparent outline-none text-xs w-full text-gray-700"
+            />
+          </div>
         </div>
-
-        {/* Search Input */}
-        <div className="flex items-center gap-2 bg-[#F5FAF8] border border-[#EEF2F0] rounded-xl px-3.5 py-2.5 sm:w-80">
-          <Search size={17} className="text-gray-400 shrink-0" />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t("Search pharmacy, medicine, or location...", "ফার্মেসি, ওষুধ বা এলাকা খুঁজুন...")}
-            className="bg-transparent outline-none text-xs w-full text-gray-700"
-          />
-        </div>
-      </div>
+      </SupplierRequestsAnimation>
 
       {/* Orders List */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         {filteredOrders.length === 0 ? (
-          <div className="bg-white border border-[#E7EFEB] rounded-2xl p-12 text-center text-gray-400">
-            <Clock size={36} className="mx-auto mb-2 text-gray-300" />
-            <p className="font-semibold text-gray-600">{t("No requests match your filter.", "আপনার ফিল্টারের সাথে কোনো অনুরোধ মেলেনি।")}</p>
-            <p className="text-xs mt-1">{t("Try clearing your search or switching status tabs.", "অনুসন্ধান পরিষ্কার করুন বা অন্য স্ট্যাটাস ট্যাব দেখুন।")}</p>
+          <div className="bg-white border border-[#E7EFEB] rounded-2xl p-8 text-center text-gray-400">
+            <Clock size={32} className="mx-auto mb-2 text-gray-300" />
+            <p className="font-semibold text-sm text-gray-600">{t("No requests match your filter.", "আপনার ফিল্টারের সাথে কোনো অনুরোধ মেলেনি।")}</p>
           </div>
         ) : (
           filteredOrders.map((order) => {
@@ -217,7 +202,7 @@ export default function SupplierRequests() {
             return (
               <div
                 key={order.id}
-                className="bg-white border border-[#E7EFEB] rounded-2xl p-5 md:p-6 transition hover:shadow-sm"
+                className="bg-white border border-[#E7EFEB] rounded-2xl p-4 transition hover:shadow-sm"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   {/* Left: Pharmacy Info & Item */}

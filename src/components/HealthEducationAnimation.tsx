@@ -5,7 +5,7 @@ import { useLanguage } from "../context/LanguageContext";
 export default function HealthEducationAnimation() {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#EDF8F5] border border-[#BCE8DB] rounded-2xl p-3.5 sm:p-5 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#EDF8F5] border border-[#BCE8DB] rounded-2xl px-4 py-2 sm:px-5 sm:py-2.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
@@ -15,14 +15,14 @@ export default function HealthEducationAnimation() {
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-2.5">
         {/* Left Information Badge */}
-        <div className="space-y-1 text-center md:text-left">
+        <div className="space-y-0.5 text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
-            <GraduationCap size={13} className="text-emerald-700" aria-hidden="true" />
+            <GraduationCap size={12} className="text-emerald-700" aria-hidden="true" />
             <span>{t("Essential Medical Knowledge for Non-Doctors")}</span>
           </div>
-          <h3 className="text-base sm:text-lg font-black text-[#172D2A]">
+          <h3 className="text-sm sm:text-base font-black text-[#172D2A] leading-tight">
             {t("Life-Saving First Aid & WHO Pediatric Vaccination Protocols", "জীবনরক্ষাকারী প্রাথমিক চিকিৎসা ও টিকাদান নির্দেশিকা")}
           </h3>
         </div>
@@ -31,7 +31,7 @@ export default function HealthEducationAnimation() {
         <div className="w-full md:w-auto flex items-center justify-center shrink-0">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[280px] h-[92px] select-none"
+            className="w-full max-w-[200px] h-[62px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >

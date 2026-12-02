@@ -5,7 +5,7 @@ export default function DoctorClinicalAnimation() {
   const { t } = useLanguage();
   return (
     <div
-      className="relative w-full h-24 sm:h-28 rounded-2xl overflow-hidden border border-[#dff5ee] bg-white shadow-xs select-none flex items-center"
+      className="relative w-full h-20 sm:h-24 rounded-2xl overflow-hidden border border-[#dff5ee] bg-white shadow-xs select-none flex items-center"
       style={{ backgroundColor: "#ffffff", borderColor: "#dff5ee" }}
       aria-label="Clinical rounds with attending doctor, mobile ECG telemetry cart, and resident consultant"
     >
@@ -19,20 +19,21 @@ export default function DoctorClinicalAnimation() {
         <div className="h-full w-px bg-[#dff5ee]" />
       </div>
 
-      {/* Clinic Wall Watermark Text */}
-      <div className="absolute top-2.5 left-4 flex items-center gap-2 pointer-events-none">
-        <span className="w-2 h-2 rounded-full bg-[#087f68] animate-ping" />
-        <span className="text-[10px] sm:text-xs font-bold tracking-wider text-[#087f68] uppercase font-mono">
-          {t("Shusrusha Outpatient Wing · Clinical Rounds & Diagnostics")}
-        </span>
-      </div>
+      {/* Clinic Wall Watermark & Status Pill */}
+      <div className="absolute top-2.5 inset-x-3.5 flex items-center justify-between gap-2 pointer-events-none">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-[#087f68] animate-ping shrink-0" />
+          <span className="text-[10px] sm:text-xs font-bold tracking-wider text-[#087f68] uppercase font-mono truncate">
+            {t("Shusrusha Outpatient Wing · Clinical Rounds & Diagnostics")}
+          </span>
+        </div>
 
-      {/* Top-Right Clinic Status Pill */}
-      <div className="hidden sm:flex absolute top-2.5 right-4 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#dff5ee] border border-[#087f68]/20">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#087f68]" />
-        <span className="text-[9px] font-bold text-[#087f68] tracking-wide uppercase">
-          {t("OPD Room 402 · Active")}
-        </span>
+        <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#dff5ee] border border-[#087f68]/20 shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#087f68]" />
+          <span className="text-[9px] font-bold text-[#087f68] tracking-wide uppercase">
+            {t("OPD Room 402 · Active")}
+          </span>
+        </div>
       </div>
 
       {/* Bottom Clinic Floor Track Line */}

@@ -23,7 +23,7 @@ export default function PatientLayout() {
         </main>
       </div>
 
-      <FloatingAIAssistant />
+      <FloatingAIAssistant role="patient" />
       <MobileNavigation />
 
     </div>

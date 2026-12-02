@@ -1,11 +1,12 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { Navigation } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
-export default function AmbulanceTripsAnimation() {
+export default function AmbulanceTripsAnimation({ children }: { children?: ReactNode }) {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#EFF6FF] border border-[#BFDBFE] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
@@ -15,26 +16,23 @@ export default function AmbulanceTripsAnimation() {
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-            <Navigation size={14} className="text-blue-600" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">
+            <Navigation size={13} className="text-blue-600" />
             <span>{t("GPS Emergency Telemetry & Navigation", "GPS জরুরি টেলিমেট্রি ও নেভিগেশন")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-lg font-black text-[#172D2A]">
             {t("Live Dispatches & Green-Wave Transit Corridors", "লাইভ ডিসপ্যাচ ও দ্রুতগামী ট্রানজিট করিডোর")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Real-time turn-by-turn routing, live corridor traffic clearance, hospital handoff status, and government gazetted metered fare records.", "রিয়েল-টাইম রুট নির্দেশনা, করিডোরের যানজট পরিস্থিতি, হাসপাতালে হস্তান্তর এবং সরকারি নির্ধারিত ভাড়ার হিসাব।")}
-          </p>
         </div>
 
         {/* Center / Right Animated GPS Route Waypoints, Pulsing Beacon & Road SVG */}
         <div className="w-full md:w-auto flex items-center justify-center">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[230px] h-[74px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -137,6 +135,12 @@ export default function AmbulanceTripsAnimation() {
           </svg>
         </div>
       </div>
+
+      {children && (
+        <div className="relative z-10 mt-3 pt-2.5 border-t border-[#BFDBFE]/70">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

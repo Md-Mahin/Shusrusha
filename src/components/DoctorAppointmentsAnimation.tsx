@@ -1,40 +1,44 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { Calendar } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
-export default function DoctorAppointmentsAnimation() {
+type DoctorAppointmentsAnimationProps = {
+  children?: ReactNode;
+};
+
+export default function DoctorAppointmentsAnimation({
+  children,
+}: DoctorAppointmentsAnimationProps = {}) {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#FBFBFE] border border-[#DDDDF8] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#FBFBFE] border border-[#DDDDF8] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           backgroundImage: "radial-gradient(#4F46E5 0.75px, transparent 0.75px)",
-          backgroundSize: "20px 20px"
+          backgroundSize: "16px 16px"
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
-            <Calendar size={14} className="text-indigo-600" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">
+            <Calendar size={13} className="text-indigo-600" aria-hidden="true" />
             <span>{t("Consultation Queue & Emergency Triage", "পরামর্শ সারি ও জরুরি ট্রায়াজ")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
-            {t("Out-Patient Bookings & Clinical Triage Matrix", "বহির্বিভাগ বুকিং ও ক্লিনিক্যাল ট্রায়াজ")}
+          <h3 className="text-base sm:text-xl font-black text-[#172D2A] leading-tight">
+            {t("Patient Appointments & Clinical Schedule", "রোগীর অ্যাপয়েন্টমেন্ট ও ক্লিনিক্যাল সময়সূচি")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Real-time emergency priority classification (Red · Yellow · Green), verified appointment slots, and scheduled tele-medicine queues.", "তাৎক্ষণিক জরুরি অগ্রাধিকার বিন্যাস (লাল · হলুদ · সবুজ), যাচাইকৃত অ্যাপয়েন্টমেন্ট স্লট ও টেলি-মেডিসিন তালিকা।")}
-          </p>
         </div>
 
         {/* Center / Right Animated Triage Signal, Appointment Flip-Pad & Token SVG */}
-        <div className="w-full md:w-auto flex items-center justify-center">
+        <div className="w-full md:w-auto flex items-center justify-center shrink-0">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[230px] h-[74px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -153,6 +157,8 @@ export default function DoctorAppointmentsAnimation() {
           </svg>
         </div>
       </div>
+
+      {children}
     </div>
   );
 }

@@ -81,122 +81,116 @@ export default function SupplierDashboard() {
   const pendingCount = requests.filter((r) => r.status === "Pending").length;
 
   return (
-    <div className="space-y-7">
-      {/* Page Title & Status */}
-      <section className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-gray-500">{t("B2B Supply Chain")}</p>
-          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-            {t("Supplier Operations Dashboard")}
-          </h1>
-          <p className="text-gray-500 mt-1">
-            {t("Central depot overview for Dhaka distribution network.")}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2 bg-white border border-[#E7EFEB] px-4 py-2.5 rounded-xl text-sm text-gray-600">
-          <Truck size={17} className="text-[#087F68]" />
-          <span>{t("Active Fleet: 6 Vans Dispatched")}</span>
-        </div>
-      </section>
-
-      {/* Wholesale Depot Forklift & Loading Dock Animation */}
-      <SupplierWarehouseAnimation />
-
-      {/* KPI Overview Grid */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center justify-between">
-            <div className="p-3 bg-orange-50 rounded-xl text-orange-600">
-              <Clock size={22} />
+    <div className="space-y-4">
+      {/* Left Half Animation + Right Half 2x2 KPI Buttons */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-2.5 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#087F68]">{t("B2B Supply Chain")}</p>
+              <h1 className="text-lg sm:text-xl font-bold text-[#172D2A] leading-tight truncate">
+                {t("Supplier Operations Dashboard")}
+              </h1>
             </div>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-orange-50 text-orange-700">
-              {t("Awaiting Action")}
-            </span>
+
+            <div className="inline-flex items-center gap-1.5 bg-[#F5FAF8] border border-[#E7EFEB] px-2.5 py-1.5 rounded-xl text-xs font-medium text-gray-700 shrink-0">
+              <Truck size={14} className="text-[#087F68]" />
+              <span>{t("Active Fleet: 6 Vans Dispatched")}</span>
+            </div>
           </div>
-          <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">{pendingCount}</h3>
-          <p className="text-sm text-gray-500 mt-1">{t("Pending Pharmacy Requests")}</p>
+
+          <SupplierWarehouseAnimation />
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center justify-between">
-            <div className="p-3 bg-green-50 rounded-xl text-[#087F68]">
-              <CheckCircle2 size={22} />
-            </div>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-green-50 text-green-700">
-              {t("98.4% Fill Rate")}
-            </span>
-          </div>
-          <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">142</h3>
-          <p className="text-sm text-gray-500 mt-1">{t("Orders Fulfilled This Month")}</p>
-        </div>
+        <div className="flex flex-col gap-3 h-full">
+          <div className="grid grid-cols-2 gap-3 flex-1">
+            <Link
+              to="/supplier/requests"
+              className="bg-white border border-[#E7EFEB] hover:border-[#087F68]/40 rounded-2xl px-4 py-3 shadow-xs hover:shadow-sm flex items-center justify-between gap-2 transition"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 bg-orange-50 rounded-xl text-orange-600 flex items-center justify-center shrink-0">
+                  <Clock size={17} />
+                </div>
+                <span className="text-xs font-bold text-gray-700 truncate">
+                  {t("Pending Requests")}
+                </span>
+              </div>
+              <span className="text-2xl font-bold text-[#172D2A] shrink-0">{pendingCount}</span>
+            </Link>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center justify-between">
-            <div className="p-3 bg-blue-50 rounded-xl text-blue-600">
-              <Package size={22} />
-            </div>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">
-              {t("In Stock")}
-            </span>
-          </div>
-          <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">48</h3>
-          <p className="text-sm text-gray-500 mt-1">{t("Active Wholesale SKUs")}</p>
-        </div>
+            <Link
+              to="/supplier/requests"
+              className="bg-white border border-[#E7EFEB] hover:border-[#087F68]/40 rounded-2xl px-4 py-3 shadow-xs hover:shadow-sm flex items-center justify-between gap-2 transition"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 bg-green-50 rounded-xl text-[#087F68] flex items-center justify-center shrink-0">
+                  <CheckCircle2 size={17} />
+                </div>
+                <span className="text-xs font-bold text-gray-700 truncate">
+                  {t("Fulfilled Orders")}
+                </span>
+              </div>
+              <span className="text-2xl font-bold text-[#172D2A] shrink-0">142</span>
+            </Link>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center justify-between">
-            <div className="p-3 bg-red-50 rounded-xl text-red-600">
-              <ShieldAlert size={22} />
-            </div>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-red-50 text-red-700">
-              {t("Notice")}
-            </span>
-          </div>
-          <h3 className="text-3xl font-bold mt-4 text-[#172D2A]">{t("1 Batch")}</h3>
-          <p className="text-sm text-gray-500 mt-1">{t("Nearing Expiry (< 60 Days)")}</p>
-        </div>
-      </section>
+            <Link
+              to="/supplier/inventory"
+              className="bg-white border border-[#E7EFEB] hover:border-[#087F68]/40 rounded-2xl px-4 py-3 shadow-xs hover:shadow-sm flex items-center justify-between gap-2 transition"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 bg-blue-50 rounded-xl text-blue-600 flex items-center justify-center shrink-0">
+                  <Package size={17} />
+                </div>
+                <span className="text-xs font-bold text-gray-700 truncate">
+                  {t("Wholesale SKUs")}
+                </span>
+              </div>
+              <span className="text-2xl font-bold text-[#172D2A] shrink-0">48</span>
+            </Link>
 
-      {/* AI Demand Prediction Banner */}
-      <section className="bg-gradient-to-r from-[#087F68] to-[#0D9488] rounded-2xl p-6 text-white relative overflow-hidden">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-green-100">
-              <Sparkles size={16} />
-              <span>{t("Gemini AI Demand Intelligence")}</span>
-            </div>
-            <h3 className="text-xl md:text-2xl font-bold">
-              {t("Saline & Paracetamol Demand Surge Predicted (+140%)")}
-            </h3>
-            <p className="text-sm text-green-100 leading-relaxed">
-              {t("Seasonal rain and humidity trends in Dhaka North (Mirpur, Uttara) indicate acute demand for IV fluids and antipyretics over the next 10 days. Pre-allocate buffer stock now.")}
-            </p>
+            <Link
+              to="/supplier/batch-tracker"
+              className="bg-white border border-[#E7EFEB] hover:border-[#087F68]/40 rounded-2xl px-4 py-3 shadow-xs hover:shadow-sm flex items-center justify-between gap-2 transition"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 bg-red-50 rounded-xl text-red-600 flex items-center justify-center shrink-0">
+                  <ShieldAlert size={17} />
+                </div>
+                <span className="text-xs font-bold text-gray-700 truncate">
+                  {t("Expiring Batches")}
+                </span>
+              </div>
+              <span className="text-2xl font-bold text-red-600 shrink-0">1</span>
+            </Link>
           </div>
 
           <Link
             to="/supplier/demand-ai"
-            className="inline-flex items-center gap-2 bg-white text-[#087F68] font-semibold text-sm px-5 py-3 rounded-xl hover:bg-green-50 transition shrink-0"
+            className="group bg-gradient-to-r from-[#087F68] to-[#0D9488] hover:brightness-105 rounded-2xl px-4 py-3 text-white flex items-center justify-between gap-3 shadow-xs transition"
           >
-            <span>{t("View Demand Forecast")}</span>
-            <ArrowRight size={17} />
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-green-100">
+                <Sparkles size={13} className="shrink-0" />
+                <span>{t("Gemini AI Demand Intelligence")}</span>
+              </div>
+              <p className="text-sm font-bold leading-snug truncate mt-0.5">
+                {t("Saline & Paracetamol Demand Surge Predicted (+140%)")}
+              </p>
+            </div>
+            <ArrowRight size={17} className="shrink-0 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>
       </section>
 
       {/* Main Content Grid: Requests & Fast-Moving Stock */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Recent Restock Requests (2 cols) */}
-        <div className="lg:col-span-2 bg-white border border-[#E7EFEB] rounded-2xl p-6">
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <h2 className="text-xl font-bold text-[#172D2A]">
-                {t("Recent Restock Requests")}
-              </h2>
-              <p className="text-xs text-gray-400 mt-1">
-                {t("Direct wholesale orders from connected pharmacies.")}
-              </p>
-            </div>
+        <div className="lg:col-span-2 bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-3.5">
+            <h2 className="text-base sm:text-lg font-bold text-[#172D2A]">
+              {t("Recent Restock Requests")}
+            </h2>
             <Link
               to="/supplier/requests"
               className="text-xs font-semibold text-[#087F68] hover:underline flex items-center gap-1"
@@ -206,11 +200,11 @@ export default function SupplierDashboard() {
             </Link>
           </div>
 
-          <div className="space-y-3.5">
+          <div className="space-y-2.5">
             {requests.map((req) => (
               <div
                 key={req.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#EEF2F0] hover:border-gray-300 transition"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border border-[#EEF2F0] hover:border-gray-300 transition"
               >
                 <div className="flex items-start gap-3">
                   <div className="p-2.5 rounded-xl bg-[#E5F5EF] text-[#087F68] shrink-0 mt-0.5">
@@ -270,10 +264,10 @@ export default function SupplierDashboard() {
         </div>
 
         {/* Fast-Moving SKUs & Buffer Status */}
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-6 flex flex-col justify-between">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-[#172D2A]">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-base sm:text-lg font-bold text-[#172D2A]">
                 {t("Depot Stock Levels")}
               </h3>
               <Link
@@ -283,11 +277,8 @@ export default function SupplierDashboard() {
                 {t("Manage")}
               </Link>
             </div>
-            <p className="text-xs text-gray-400 mb-5">
-              {t("Current warehouse inventory vs safe buffer capacity.")}
-            </p>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {fastMoving.map((item) => {
                 const percentage = Math.round((item.stock / item.capacity) * 100);
                 const isLow = percentage < 30;
@@ -328,7 +319,7 @@ export default function SupplierDashboard() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#EEF2F0]">
+          <div className="mt-4 pt-3 border-t border-[#EEF2F0]">
             <Link
               to="/supplier/batch-tracker"
               className="flex items-center justify-between text-xs text-gray-600 hover:text-[#087F68] font-medium"

@@ -1,11 +1,12 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { ShieldCheck } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
-export default function SupplierBatchTrackerAnimation() {
+export default function SupplierBatchTrackerAnimation({ children }: { children?: ReactNode }) {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#F0F7FF] border border-[#BAE6FD] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#F0F7FF] border border-[#BAE6FD] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
@@ -15,26 +16,23 @@ export default function SupplierBatchTrackerAnimation() {
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-            <ShieldCheck size={14} className="text-blue-600" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">
+            <ShieldCheck size={13} className="text-blue-600" />
             <span>{t("DGDA Drug Quality & Shelf-Life Compliance", "DGDA ওষুধের মান ও মেয়াদ তদারকি")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-lg font-black text-[#172D2A]">
             {t("Batch QR Barcodes & Expiration Countdown Tracker", "ব্যাচ QR বারকোড ও মেয়াদ গণনা ট্র্যাকার")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Verify factory production lots, track days remaining to shelf expiration, prevent dead stock, and maintain regulatory DGDA compliance.", "কারখানার উৎপাদন ব্যাচ যাচাই, মেয়াদোত্তীর্ণের বাকি দিন পর্যবেক্ষণ ও DGDA নীতিমালা অনুসরণ।")}
-          </p>
         </div>
 
         {/* Center / Right Animated Batch Bottle, Countdown Dial & Laser SVG */}
         <div className="w-full md:w-auto flex items-center justify-center">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[230px] h-[74px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -143,6 +141,12 @@ export default function SupplierBatchTrackerAnimation() {
           </svg>
         </div>
       </div>
+
+      {children && (
+        <div className="relative z-10 mt-3 pt-2.5 border-t border-[#BAE6FD]/70">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

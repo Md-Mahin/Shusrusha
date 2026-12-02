@@ -6,46 +6,50 @@ import { useLanguage } from "../context/LanguageContext";
 export default function AmbulanceReviews() {
   const { t } = useLanguage();
   return (
-    <div className="space-y-6">
-      {/* 0. Top Animated Ambulance Verified Reviews & Trust Banner */}
+    <div className="space-y-4">
+      {/* Top Animated Ambulance Verified Reviews & Trust Banner */}
       <AmbulancePatientReviewsAnimation />
 
-      {/* Ambulance Performance Metrics Banner */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-gray-500 text-xs font-semibold">
-            <span>{t("Overall Service Rating")}</span>
-            <Star size={16} className="text-amber-400 fill-amber-400" />
+      {/* Compact Single-Line Performance Metrics Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+              <Star size={17} className="fill-amber-500" />
+            </div>
+            <span className="text-xs font-medium text-gray-600 truncate">{t("Overall Rating")}</span>
           </div>
-          <div className="text-2xl font-black text-[#172D2A]">4.9 / 5.0</div>
-          <p className="text-[11px] text-[#087F68] font-bold">{t("Based on 92 verified patient dispatches", "৯২টি যাচাইকৃত জরুরি ট্রিপের ভিত্তিতে")}</p>
+          <span className="text-2xl font-bold text-[#172D2A] shrink-0">4.9</span>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-gray-500 text-xs font-semibold">
-            <span>{t("Average Emergency ETA")}</span>
-            <Clock size={16} className="text-blue-500" />
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center shrink-0">
+              <Clock size={17} />
+            </div>
+            <span className="text-xs font-medium text-gray-600 truncate">{t("Avg Emergency ETA")}</span>
           </div>
-          <div className="text-2xl font-black text-[#172D2A]">{t("7.8 Mins", "৭.৮ মিনিট")}</div>
-          <p className="text-[11px] text-blue-600 font-bold">{t("Dhanmondi / DMCH corridor", "ধানমন্ডি / ঢামেক করিডোর")}</p>
+          <span className="text-2xl font-bold text-[#172D2A] shrink-0">7.8m</span>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-gray-500 text-xs font-semibold">
-            <span>{t("Oxygen & Life Support")}</span>
-            <Gauge size={16} className="text-emerald-500" />
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0">
+              <Gauge size={17} />
+            </div>
+            <span className="text-xs font-medium text-gray-600 truncate">{t("Life Support")}</span>
           </div>
-          <div className="text-2xl font-black text-[#172D2A]">{t("100% Pass", "১০০% উত্তীর্ণ")}</div>
-          <p className="text-[11px] text-emerald-600 font-bold">{t("Flowmeters & ventilator certified", "ফ্লোমিটার ও ভেন্টিলেটর সনদপ্রাপ্ত")}</p>
+          <span className="text-2xl font-bold text-[#087F68] shrink-0">100%</span>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-gray-500 text-xs font-semibold">
-            <span>{t("Metered Fare Trust")}</span>
-            <ShieldCheck size={16} className="text-purple-500" />
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center shrink-0">
+              <ShieldCheck size={17} />
+            </div>
+            <span className="text-xs font-medium text-gray-600 truncate">{t("Metered Fare")}</span>
           </div>
-          <div className="text-2xl font-black text-[#172D2A]">{t("Zero Surge", "নির্ধারিত ভাড়া")}</div>
-          <p className="text-[11px] text-purple-600 font-bold">{t("Strict government gazetted rates", "সরকারি নির্ধারিত ভাড়া অনুসরণ")}</p>
+          <span className="text-base font-bold text-purple-700 shrink-0">{t("No Surge")}</span>
         </div>
       </div>
 
@@ -54,11 +58,7 @@ export default function AmbulanceReviews() {
         currentRole="Ambulance"
         lockedCategory="ambulance"
         allowWriteReview={false}
-        title={t("Patient Emergency Feedback & Ratings")}
-        subtitle={t(
-          "Transparent ratings submitted exclusively by patients and emergency callers. Ambulance services are service providers and cannot submit reviews.",
-          "শুধুমাত্র রোগী ও জরুরি কলারদের দেওয়া স্বচ্ছ রেটিং। অ্যাম্বুলেন্স সেবাদানকারীরা কোনো রিভিউ দিতে পারে না।"
-        )}
+        hideHeaderTitle
       />
     </div>
   );

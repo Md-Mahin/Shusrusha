@@ -1,11 +1,12 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { ClipboardList } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
-export default function SupplierRequestsAnimation() {
+export default function SupplierRequestsAnimation({ children }: { children?: ReactNode }) {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#F2FAF7] border border-[#CFEBE1] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#F2FAF7] border border-[#CFEBE1] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
@@ -15,26 +16,23 @@ export default function SupplierRequestsAnimation() {
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
-            <ClipboardList size={14} className="text-[#087F68]" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DFF5EE] text-[#087F68] text-[11px] font-bold">
+            <ClipboardList size={13} className="text-[#087F68]" />
             <span>{t("B2B Procurement Queue & Order Dispatch", "বিটুবি ক্রয়াদেশ সারি ও অর্ডার প্রেরণ")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-lg font-black text-[#172D2A]">
             {t("Pharmacy Restock Inbound & Wholesale Dispatch", "ফার্মেসি রিস্টক অনুরোধ ও পাইকারি প্রেরণ")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Review wholesale restock requisitions from retail model pharmacies, verify depot carton allocation, and trigger batch shipping logistics.", "মডেল ফার্মেসিগুলোর রিস্টক অনুরোধ পর্যালোচনা, ডিপো কার্টন বরাদ্দ যাচাই ও ব্যাচ প্রেরণ পরিচালনা।")}
-          </p>
         </div>
 
         {/* Center / Right Animated Order Clipboard, Stamp & Pallet Truck SVG */}
         <div className="w-full md:w-auto flex items-center justify-center">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[230px] h-[74px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -135,6 +133,12 @@ export default function SupplierRequestsAnimation() {
           </svg>
         </div>
       </div>
+
+      {children && (
+        <div className="relative z-10 mt-3 pt-2.5 border-t border-[#CFEBE1]/70">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

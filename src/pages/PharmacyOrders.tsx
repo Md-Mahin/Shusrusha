@@ -77,65 +77,55 @@ export default function PharmacyOrders() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* 0. Top Animated Pharmacy Dispensing & Orders Banner */}
       <PharmacyOrdersAnimation />
 
-      <div>
-        <p className="text-sm text-gray-500">{t("Pharmacy Management")}</p>
-        <h1 className="text-3xl font-bold text-[#172D2A] mt-1">{t("Orders")}</h1>
-        <p className="text-gray-500 mt-2">{t("Manage customer orders and track their delivery progress.", "গ্রাহকদের অর্ডার পরিচালনা এবং ডেলিভারির অবস্থান দেখুন।")}</p>
-      </div>
-
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         {summary.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-            <Icon size={22} className="text-[#087F68]" />
-            <h2 className="text-3xl font-bold mt-3">{value}</h2>
-            <p className="text-sm text-gray-500 mt-1">{t(`${label} Orders`)}</p>
+          <div key={label} className="bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3 flex items-center justify-between gap-2.5 shadow-xs">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="p-2 rounded-xl bg-emerald-50 text-[#087F68] shrink-0">
+                <Icon size={17} aria-hidden="true" />
+              </div>
+              <p className="text-xs font-bold text-gray-600 whitespace-nowrap truncate">{t(`${label} Orders`)}</p>
+            </div>
+            <h2 className="text-xl font-extrabold text-[#172D2A] tabular-nums shrink-0">{value}</h2>
           </div>
         ))}
       </section>
 
-      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-          <div>
-            <h2 className="text-xl font-bold text-[#172D2A]">{t("Order History")}</h2>
-            <p className="text-sm text-gray-400 mt-1">{t("Sample customer orders for demonstration.", "প্রদর্শনের জন্য নমুনা গ্রাহক অর্ডার তালিকা।")}</p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <label className="flex items-center gap-2 bg-[#F5FAF8] rounded-xl px-4 py-3 sm:w-64">
-              <Search size={18} className="text-gray-400" />
-              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("Search orders...", "অর্ডার খুঁজুন...")} className="bg-transparent outline-none text-sm w-full" />
+      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <h2 className="text-lg font-bold text-[#172D2A]">{t("Order History")}</h2>
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <label className="flex items-center gap-2 bg-[#F5FAF8] border border-[#E7EFEB] rounded-xl px-3.5 py-2 sm:w-64">
+              <Search size={16} className="text-gray-400" aria-hidden="true" />
+              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("Search orders...", "অর্ডার খুঁজুন...")} className="bg-transparent outline-none text-xs sm:text-sm w-full" />
             </label>
             <label className="sr-only" htmlFor="order-status-filter">{t("Filter orders by status", "অবস্থা অনুযায়ী অর্ডার ফিল্টার")}</label>
-            <select id="order-status-filter" value={filter} onChange={(event) => setFilter(event.target.value as OrderFilter)} className="border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white">
+            <select id="order-status-filter" value={filter} onChange={(event) => setFilter(event.target.value as OrderFilter)} className="border border-gray-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white">
               <option value="All">{t("All", "সব")}</option>{statuses.map((status) => <option key={status} value={status}>{t(status)}</option>)}
             </select>
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {filteredOrders.map((order) => (
-            <article key={order.id} className="border border-[#E7EFEB] rounded-xl p-4">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <article key={order.id} className="border border-[#E7EFEB] rounded-xl p-3.5">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="bg-[#E5F5EF] text-[#087F68] p-3 rounded-xl"><ShoppingBag size={22} /></div>
+                  <div className="bg-[#E5F5EF] text-[#087F68] p-2.5 rounded-xl"><ShoppingBag size={20} aria-hidden="true" /></div>
                   <div>
-                    <h3 className="font-bold text-[#172D2A]">{order.id}</h3>
-                    <p className="text-sm text-gray-600 mt-1">{order.customer}</p>
-                    <p className="text-sm text-gray-500 mt-1">{order.medicine} · {order.quantity} {t("units", "টি")}</p>
-                    <p className="text-xs text-gray-400 mt-1">{order.date}</p>
+                    <h3 className="font-bold text-sm text-[#172D2A]">{order.id} · {order.customer}</h3>
+                    <p className="text-xs text-gray-500 mt-0.5">{order.medicine} · {order.quantity} {t("units", "টি")} · {order.date}</p>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="mr-2">
-                    <p className="text-xs text-gray-400">{t("Order total", "মোট মূল্য")}</p>
-                    <p className="font-bold text-[#172D2A]">৳{order.total.toFixed(2)}</p>
-                  </div>
-                  <span className={`text-xs px-3 py-2 rounded-lg font-medium ${statusStyle(order.status)}`}>{t(order.status)}</span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-bold text-sm text-[#172D2A] mr-1">৳{order.total.toFixed(2)}</span>
+                  <span className={`text-xs px-2.5 py-1 rounded-lg font-medium ${statusStyle(order.status)}`}>{t(order.status)}</span>
                   <label className="sr-only" htmlFor={`order-${order.id}-status`}>Update {order.id} status</label>
-                  <select id={`order-${order.id}-status`} value={order.status} onChange={(event) => updateStatus(order.id, event.target.value as OrderStatus)} className="border border-gray-200 rounded-lg p-2 text-xs bg-white">
+                  <select id={`order-${order.id}-status`} value={order.status} onChange={(event) => updateStatus(order.id, event.target.value as OrderStatus)} className="border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs bg-white">
                     {statuses.map((status) => <option key={status} value={status}>{t(status)}</option>)}
                   </select>
                 </div>
@@ -143,11 +133,10 @@ export default function PharmacyOrders() {
             </article>
           ))}
           {filteredOrders.length === 0 && (
-            <div className="text-center py-10 text-gray-400"><XCircle size={28} className="mx-auto mb-2" />{t("No orders match your search and filter.", "আপনার অনুসন্ধান ও ফিল্টারের সাথে কোনো অর্ডার মেলেনি।")}</div>
+            <div className="text-center py-6 text-gray-400 text-xs"><XCircle size={24} className="mx-auto mb-2" />{t("No orders match your search and filter.", "আপনার অনুসন্ধান ও ফিল্টারের সাথে কোনো অর্ডার মেলেনি।")}</div>
           )}
         </div>
       </section>
-      <p className="text-xs text-gray-400">{t("Demo orders only. No real customers, payments, or deliveries are connected. Status changes reset when the page reloads.", "শুধুমাত্র ডেমো অর্ডার। কোনো বাস্তব গ্রাহক, পেমেন্ট বা ডেলিভারি সংযুক্ত নয়। পেজ রিলোড করলে পরিবর্তন রিসেট হবে।")}</p>
     </div>
   );
 }

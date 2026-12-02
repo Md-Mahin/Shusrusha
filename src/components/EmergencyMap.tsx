@@ -29,6 +29,7 @@ export type HospitalInfo = {
   affordable?: boolean;
   testing?: string;
   rating?: number;
+  emergencyFee?: number;
 };
 
 export type AmbulanceInfo = {
@@ -45,6 +46,7 @@ export type AmbulanceInfo = {
   phone: string;
   speed: string;
   estimatedFare: string;
+  rating?: number;
   waypoints: [number, number][];
 };
 
@@ -69,6 +71,7 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     affordable: true,
     testing: "CBC, ECG, X-Ray, CT",
     rating: 4.7,
+    emergencyFee: 500,
   },
   {
     id: "square",
@@ -86,6 +89,7 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     recommended: true,
     testing: "MRI, CT, Troponin, Echo",
     rating: 4.8,
+    emergencyFee: 1500,
   },
   {
     id: "evercare",
@@ -101,7 +105,8 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     eta: "28 mins",
     trafficCondition: "Congested",
     testing: "Full Trauma & Cardiac Lab",
-    rating: 4.8,
+    rating: 4.9,
+    emergencyFee: 2200,
   },
   {
     id: "bsmmu",
@@ -120,6 +125,7 @@ export const DEMO_HOSPITALS: HospitalInfo[] = [
     affordable: true,
     testing: "CBC, PCR, ECG, X-Ray",
     rating: 4.6,
+    emergencyFee: 400,
   },
 ];
 
@@ -279,6 +285,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     phone: "+880 1700-000101",
     speed: "36 km/h",
     estimatedFare: "৳ 1,500",
+    rating: 4.9,
     waypoints: makeBidirectionalPath(ROAD_SQUARE_TO_SHAHBAGH),
   },
   {
@@ -295,6 +302,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     phone: "+880 1800-000204",
     speed: "32 km/h",
     estimatedFare: "৳ 1,000",
+    rating: 4.6,
     waypoints: makeBidirectionalPath(ROAD_SHAHBAGH_TO_DMCH),
   },
   {
@@ -311,6 +319,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     phone: "+880 1900-000309",
     speed: "28 km/h",
     estimatedFare: "৳ 2,200",
+    rating: 4.8,
     waypoints: makeBidirectionalPath(ROAD_FARMGATE_TO_DHANMONDI),
   },
   {
@@ -327,6 +336,7 @@ export const DEMO_AMBULANCES: AmbulanceInfo[] = [
     phone: "+880 1600-000412",
     speed: "30 km/h",
     estimatedFare: "৳ 2,000",
+    rating: 4.7,
     waypoints: makeBidirectionalPath(ROAD_DHANMONDI_TO_SHAHBAGH),
   },
 ];

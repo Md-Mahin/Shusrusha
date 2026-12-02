@@ -239,76 +239,82 @@ export default function SupplierInventory() {
   const lowBufferCount = inventory.filter((i) => i.status === "Low Buffer").length;
 
   return (
-    <div className="space-y-7">
-      {/* 0. Top Animated Wholesale Pallet Racks & Depot Banner */}
-      <SupplierWarehouseInventoryAnimation />
+    <div className="space-y-4">
+      {/* Top Animated Depot Banner with Merged Add SKU Action */}
+      <SupplierWarehouseInventoryAnimation>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs text-gray-600">
+            <span className="font-semibold text-[#172D2A]">{t("Warehouse Operations", "গুদাম পরিচালনা")}</span>
+            <span className="text-gray-300">·</span>
+            <span className="font-semibold text-[#087F68]">
+              {totalSKUs} {t("SKUs")}
+            </span>
+          </div>
 
-      {/* Header */}
-      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-gray-500">{t("Warehouse Operations", "গুদাম পরিচালনা")}</p>
-          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-            {t("Wholesale Depot Inventory", "পাইকারি ডিপো ইনভেন্টরি")}
-          </h1>
-          <p className="text-gray-500 mt-1">
-            {t("Manage bulk medication stocks, DGDA-registered manufacturers, and wholesale pricing.", "বৃহৎ ওষুধের মজুত, নিবন্ধিত প্রস্তুতকারক ও পাইকারি মূল্য পরিচালনা করুন।")}
-          </p>
+          <button
+            onClick={() => {
+              resetForm();
+              setShowModal(true);
+            }}
+            className="px-4 py-2 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition self-start sm:self-auto shadow-sm"
+          >
+            <Plus size={15} />
+            <span>{t("Add Bulk SKU", "নতুন পাইকারি পণ্য")}</span>
+          </button>
+        </div>
+      </SupplierWarehouseInventoryAnimation>
+
+      {/* Compact Single-Line KPI Stats */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 bg-[#E5F5EF] rounded-xl text-[#087F68] flex items-center justify-center shrink-0">
+              <Package size={18} />
+            </div>
+            <span className="text-xs font-medium text-gray-600 truncate">
+              {t("Active SKUs", "সক্রিয় SKU")}
+            </span>
+          </div>
+          <span className="text-2xl font-bold text-[#172D2A] shrink-0">{totalSKUs}</span>
         </div>
 
-        <button
-          onClick={() => {
-            resetForm();
-            setShowModal(true);
-          }}
-          className="px-5 py-3 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white font-semibold text-xs flex items-center justify-center gap-2 transition self-start sm:self-auto shadow-sm"
-        >
-          <Plus size={16} />
-          <span>{t("Add Bulk SKU", "নতুন পাইকারি পণ্য")}</span>
-        </button>
-      </section>
-
-      {/* KPI Stats */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center justify-between text-gray-500 text-xs">
-            <span>{t("ACTIVE SKUS", "সক্রিয় SKU")}</span>
-            <Package size={18} className="text-[#087F68]" />
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 bg-blue-50 rounded-xl text-blue-600 flex items-center justify-center shrink-0">
+              <Boxes size={18} />
+            </div>
+            <span className="text-xs font-medium text-gray-600 truncate">
+              {t("Stock Cartons", "মোট মজুত কার্টন")}
+            </span>
           </div>
-          <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">{totalSKUs}</h3>
-          <p className="text-xs text-gray-400 mt-1">{t("Registered pharmaceuticals", "নিবন্ধিত ফার্মাসিউটিক্যালস")}</p>
-        </div>
-
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center justify-between text-gray-500 text-xs">
-            <span>{t("TOTAL STOCK CARTONS", "মোট মজুত কার্টন")}</span>
-            <Boxes size={18} className="text-blue-600" />
-          </div>
-          <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">
+          <span className="text-2xl font-bold text-[#172D2A] shrink-0">
             {inventory.reduce((sum, item) => sum + item.stockCartons, 0).toLocaleString()}
-          </h3>
-          <p className="text-xs text-gray-400 mt-1">{t("Stored across central depot", "কেন্দ্রীয় ডিপোতে সংরক্ষিত")}</p>
+          </span>
         </div>
 
-        <div className="bg-white border border-[#E7EFEB] rounded-2xl p-5">
-          <div className="flex items-center justify-between text-gray-500 text-xs">
-            <span>{t("LOW BUFFER ALERTS", "কম বাফার সতর্কতা")}</span>
-            <AlertTriangle size={18} className="text-orange-500" />
+        <div className="bg-white border border-[#E7EFEB] rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 bg-orange-50 rounded-xl text-orange-500 flex items-center justify-center shrink-0">
+              <AlertTriangle size={18} />
+            </div>
+            <span className="text-xs font-medium text-gray-600 truncate">
+              {t("Low Buffer Alerts", "কম বাফার সতর্কতা")}
+            </span>
           </div>
-          <h3 className="text-3xl font-bold mt-2 text-[#172D2A]">{lowBufferCount}</h3>
-          <p className="text-xs text-gray-400 mt-1">{t("Require manufacturer restock", "প্রস্তুতকারকের রিস্টক প্রয়োজন")}</p>
+          <span className="text-2xl font-bold text-orange-600 shrink-0">{lowBufferCount}</span>
         </div>
       </section>
 
-      {/* Filter and Search Bar */}
-      <div className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 space-y-3">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      {/* Merged Filter, Search & Inventory Table Card */}
+      <div className="bg-white border border-[#E7EFEB] rounded-2xl overflow-hidden shadow-sm">
+        <div className="p-4 border-b border-[#EEF2F0] flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Category Filter Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setCategoryFilter(cat)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                   categoryFilter === cat
                     ? "bg-[#087F68] text-white shadow-sm"
                     : "bg-gray-50 text-gray-600 hover:bg-gray-100"
@@ -320,8 +326,8 @@ export default function SupplierInventory() {
           </div>
 
           {/* Search Box */}
-          <div className="flex items-center gap-2 bg-[#F5FAF8] border border-[#EEF2F0] rounded-xl px-3.5 py-2.5 sm:w-72">
-            <Search size={16} className="text-gray-400 shrink-0" />
+          <div className="flex items-center gap-2 bg-[#F5FAF8] border border-[#EEF2F0] rounded-xl px-3 py-2 sm:w-72">
+            <Search size={15} className="text-gray-400 shrink-0" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -330,39 +336,36 @@ export default function SupplierInventory() {
             />
           </div>
         </div>
-      </div>
 
-      {/* Inventory Table */}
-      <div className="bg-white border border-[#E7EFEB] rounded-2xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-[#F5FAF8] border-b border-[#E7EFEB] text-gray-500 uppercase font-semibold">
               <tr>
-                <th className="px-5 py-4">{t("Medicine & Generic", "ওষুধ ও জেনেরিক")}</th>
-                <th className="px-4 py-4">{t("Manufacturer", "প্রস্তুতকারক")}</th>
-                <th className="px-4 py-4">{t("Category", "ধরন")}</th>
-                <th className="px-4 py-4">{t("Depot Stock", "ডিপো মজুত")}</th>
-                <th className="px-4 py-4">{t("Wholesale Price", "পাইকারি মূল্য")}</th>
-                <th className="px-4 py-4">MOQ</th>
-                <th className="px-4 py-4 text-right">{t("Actions", "কার্যক্রম")}</th>
+                <th className="px-5 py-3">{t("Medicine & Generic", "ওষুধ ও জেনেরিক")}</th>
+                <th className="px-4 py-3">{t("Manufacturer", "প্রস্তুতকারক")}</th>
+                <th className="px-4 py-3">{t("Category", "ধরন")}</th>
+                <th className="px-4 py-3">{t("Depot Stock", "ডিপো মজুত")}</th>
+                <th className="px-4 py-3">{t("Wholesale Price", "পাইকারি মূল্য")}</th>
+                <th className="px-4 py-3">MOQ</th>
+                <th className="px-4 py-3 text-right">{t("Actions", "কার্যক্রম")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EEF2F0]">
               {filteredInventory.map((item) => (
                 <tr key={item.id} className="hover:bg-gray-50/70 transition">
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-2.5">
                     <p className="font-bold text-[#172D2A] text-sm">{item.name}</p>
-                    <p className="text-gray-400 mt-0.5">{item.generic}</p>
+                    <p className="text-gray-400">{item.generic}</p>
                   </td>
-                  <td className="px-4 py-4 font-medium text-gray-700">
+                  <td className="px-4 py-2.5 font-medium text-gray-700">
                     {item.manufacturer}
                   </td>
-                  <td className="px-4 py-4">
-                    <span className="px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium text-[11px]">
+                  <td className="px-4 py-2.5">
+                    <span className="px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-700 font-medium text-[11px]">
                       {t(item.category)}
                     </span>
                   </td>
-                  <td className="px-4 py-4">
+                  <td className="px-4 py-2.5">
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-gray-800">
                         {item.stockCartons.toLocaleString()} {t("cartons", "কার্টন")}
@@ -380,13 +383,13 @@ export default function SupplierInventory() {
                       </span>
                     </div>
                   </td>
-                  <td className="px-4 py-4 font-semibold text-[#087F68]">
+                  <td className="px-4 py-2.5 font-semibold text-[#087F68]">
                     ৳{item.wholesalePrice} <span className="text-gray-400 font-normal">/ {t("unit", "ইউনিট")}</span>
                   </td>
-                  <td className="px-4 py-4 text-gray-600 font-medium">
+                  <td className="px-4 py-2.5 text-gray-600 font-medium">
                     {item.moq} {t("boxes", "বক্স")}
                   </td>
-                  <td className="px-4 py-4 text-right">
+                  <td className="px-4 py-2.5 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => handleEdit(item)}

@@ -3,13 +3,13 @@ import {
   LayoutDashboard,
   Calendar,
   FileText,
-  Star,
   Settings,
   LogOut,
   Stethoscope
 } from "lucide-react";
 import Topbar from "../components/Topbar";
 import PortalNavigation from "../components/PortalNavigation";
+import FloatingAIAssistant from "../components/FloatingAIAssistant";
 import logo from "../assets/Logo.jpg";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -17,7 +17,6 @@ const doctorLinks = [
   { name: "Clinical Dashboard", path: "/doctor", icon: LayoutDashboard },
   { name: "Appointments & Triage", path: "/doctor/appointments", icon: Calendar },
   { name: "E-Prescriptions", path: "/doctor/prescriptions", icon: FileText },
-  { name: "Reviews & Quality", path: "/doctor/reviews", icon: Star },
 ];
 
 export default function DoctorLayout() {
@@ -115,10 +114,12 @@ export default function DoctorLayout() {
           <PortalNavigation />
         </div>
 
-        <main className="p-5 pb-24 md:p-8 max-w-[1600px] mx-auto">
+        <main className="p-4 pb-20 md:p-6 max-w-[1600px] mx-auto">
           <Outlet />
         </main>
       </div>
+
+      <FloatingAIAssistant role="doctor" />
     </div>
   );
 }

@@ -108,19 +108,20 @@ export default function CheckupBookingAnimation() {
             </g>
 
             {/* 3. FLOATING TRANSPARENT FEE TAG (Right) */}
-            <motion.g
-              transform="translate(274, 34)"
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <rect x="0" y="0" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2" />
-              <text x="42" y="17" textAnchor="middle" fill="#2563EB" fontSize="8" fontWeight="800" fontFamily="sans-serif">
-                VISIT FEE
-              </text>
-              <text x="42" y="33" textAnchor="middle" fill="#172D2A" fontSize="13" fontWeight="900" fontFamily="sans-serif">
-                ৳ 800
-              </text>
-            </motion.g>
+            <g transform="translate(274, 34)">
+              <motion.g
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <rect x="0" y="0" width="84" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2" />
+                <text x="42" y="17" textAnchor="middle" fill="#2563EB" fontSize="8" fontWeight="800" fontFamily="sans-serif">
+                  VISIT FEE
+                </text>
+                <text x="42" y="33" textAnchor="middle" fill="#172D2A" fontSize="13" fontWeight="900" fontFamily="sans-serif">
+                  ৳ 800
+                </text>
+              </motion.g>
+            </g>
           </svg>
         </div>
       </div>

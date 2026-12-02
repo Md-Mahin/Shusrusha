@@ -312,7 +312,7 @@ export default function FirstAidMinimap() {
   const isLocked = !!lockedHotspotId;
 
   return (
-    <section className="bg-white border border-[#E7EFEB] rounded-3xl p-5 sm:p-7 shadow-xs space-y-6 relative overflow-hidden">
+    <section className="bg-white border border-[#E7EFEB] rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3 relative overflow-hidden">
       {/* Background ambient medical grid */}
       <div
         className="absolute inset-0 pointer-events-none opacity-40"
@@ -325,23 +325,20 @@ export default function FirstAidMinimap() {
       {/* ---------------------------------------------------- */}
       {/* 1. HEADER & CONTROLS                                 */}
       {/* ---------------------------------------------------- */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-5">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DFF5EE] text-[#087F68] text-xs font-bold">
-            <Crosshair size={14} className="animate-spin" style={{ animationDuration: "12s" }} />
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-gray-100 pb-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DFF5EE] text-[#087F68] text-[11px] font-bold">
+            <Crosshair size={12} className="animate-spin" style={{ animationDuration: "12s" }} />
             <span>{t("Interactive Isometric Minimap", "ইন্টারেক্টিভ মিনিম্যাপ")}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#087F68] animate-ping" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#172D2A] tracking-tight flex items-center gap-2">
+          <h2 className="text-lg sm:text-xl font-black text-[#172D2A] tracking-tight">
             {t("First Aid Emergency Response Minimap", "প্রাথমিক চিকিৎসা ও জরুরি মিনিম্যাপ")}
           </h2>
-          <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">
-            {t("Hover to preview or click any pin to lock into illustrated step-by-step first aid protocols and critical precautions.", "প্রিভিউ দেখতে হোভার করুন অথবা ধাপে ধাপে প্রাথমিক চিকিৎসা নির্দেশনা দেখতে যেকোনো পিনে ক্লিক করে লক করুন।")}
-          </p>
         </div>
 
         {/* Filter Badges */}
-        <div className="flex items-center flex-wrap gap-1.5 text-xs font-bold">
+        <div className="flex items-center flex-wrap gap-1.5 text-[11px] font-bold">
           {[
             { id: "all", label: t("All Scenarios (13)", "সকল দৃশ্যপট (১৩)"), icon: Layers },
             { id: "cpr", label: t("Airway & CPR", "শ্বাসনালী ও CPR"), icon: HeartPulse, color: "text-rose-600" },
@@ -355,13 +352,13 @@ export default function FirstAidMinimap() {
               <button
                 key={tab.id}
                 onClick={() => setFilterCategory(tab.id as typeof filterCategory)}
-                className={`px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg transition flex items-center gap-1 cursor-pointer ${
                   isSelected
                     ? "bg-[#087F68] text-white shadow-xs"
                     : "bg-gray-50 hover:bg-gray-100 text-gray-600 border border-gray-200"
                 }`}
               >
-                <Icon size={13} className={isSelected ? "text-white" : tab.color} />
+                <Icon size={12} className={isSelected ? "text-white" : tab.color} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -372,7 +369,7 @@ export default function FirstAidMinimap() {
       {/* ---------------------------------------------------- */}
       {/* 2. MINIMAP VISUAL CANVAS & DOCKED INSPECTOR GRID     */}
       {/* ---------------------------------------------------- */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Interactive Map Visual Stage (Left 7 Cols) */}
         <div
           className="lg:col-span-7 bg-white rounded-2xl border border-gray-200 shadow-inner overflow-hidden relative group select-none flex flex-col"

@@ -74,7 +74,14 @@ export default function HealthEducation() {
       <HealthEducationAnimation />
 
       {/* ======================================================== */}
-      {/* 1 & 2. REDUCED HERO DIV (LEFT) + CATEGORY REDIRECTS (RIGHT) */}
+      {/* 1. ANIMATED FIRST AID MINIMAP                             */}
+      {/* ======================================================== */}
+      <div id="first-aid-minimap-section" className="scroll-mt-6">
+        <FirstAidMinimap />
+      </div>
+
+      {/* ======================================================== */}
+      {/* 2. REDUCED HERO DIV (LEFT) + CATEGORY REDIRECTS (RIGHT)  */}
       {/* ======================================================== */}
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-4 items-stretch">
         {/* Reduced Green Hero Div */}
@@ -147,13 +154,6 @@ export default function HealthEducation() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* ======================================================== */}
-      {/* 2.5. ANIMATED FIRST AID MINIMAP                         */}
-      {/* ======================================================== */}
-      <div id="first-aid-minimap-section" className="pt-1 sm:pt-2 scroll-mt-6">
-        <FirstAidMinimap />
       </div>
 
       {/* ======================================================== */}

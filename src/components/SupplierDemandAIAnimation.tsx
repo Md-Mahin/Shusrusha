@@ -1,11 +1,12 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { BrainCircuit } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
-export default function SupplierDemandAIAnimation() {
+export default function SupplierDemandAIAnimation({ children }: { children?: ReactNode }) {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#FAF5FF] border border-[#E9D5FF] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#FAF5FF] border border-[#E9D5FF] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
@@ -15,26 +16,23 @@ export default function SupplierDemandAIAnimation() {
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">
-            <BrainCircuit size={14} className="text-purple-600" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-bold">
+            <BrainCircuit size={13} className="text-purple-600" />
             <span>{t("Epidemiological Predictive Engine", "রোগতাত্ত্বিক পূর্বাভাস ইঞ্জিন")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-lg font-black text-[#172D2A]">
             {t("Gemini AI Demand Forecast & Outbreak Modeling", "Gemini AI চাহিদা পূর্বাভাস ও প্রাদুর্ভাব মডেলিং")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Machine learning projection of dengue IV fluid surges, winter asthma bronchodilator spikes, and automated wholesale stockout prevention.", "ডেঙ্গু IV স্যালাইন ও শীতকালীন হাঁপানির ওষুধের চাহিদা পূর্বাভাস এবং স্বয়ংক্রিয় স্টক-আউট প্রতিরোধ।")}
-          </p>
         </div>
 
         {/* Center / Right Animated AI Surge Curve, Neural Nodes & Sparkles SVG */}
         <div className="w-full md:w-auto flex items-center justify-center">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[230px] h-[74px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -166,6 +164,12 @@ export default function SupplierDemandAIAnimation() {
           </svg>
         </div>
       </div>
+
+      {children && (
+        <div className="relative z-10 mt-3 pt-2.5 border-t border-[#E9D5FF]/70">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

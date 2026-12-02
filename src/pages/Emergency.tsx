@@ -23,9 +23,14 @@ import EmergencyMap, {
   type HospitalInfo
 } from "../components/EmergencyMap";
 import EmergencyRadarAnimation from "../components/EmergencyRadarAnimation";
+import PatientSortBar, { type PatientSortKey } from "../components/PatientSortBar";
 import { useLanguage } from "../context/LanguageContext";
 
 type HospitalPreference = "available" | "icu" | "ccu" | "recommended" | "affordable";
+
+function parseFareAmount(estimatedFare: string): number {
+  return Number(estimatedFare.replace(/[^0-9.]/g, "")) || 0;
+}
 
 export default function Emergency() {
   const { t } = useLanguage();
@@ -35,8 +40,10 @@ export default function Emergency() {
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [locationMode, setLocationMode] = useState<"demo" | "gps">("demo");
   const [hospitalPrefs, setHospitalPrefs] = useState<HospitalPreference[]>([]);
+  const [hospitalSort, setHospitalSort] = useState<PatientSortKey>("default");
   const [ambulanceFilter, setAmbulanceFilter] = useState<"all" | "available">("all");
   const [preferredTiers, setPreferredTiers] = useState<AmbulanceTier[]>([]);
+  const [ambulanceSort, setAmbulanceSort] = useState<PatientSortKey>("default");
 
   const toggleHospitalPref = (pref: HospitalPreference) => {
     setHospitalPrefs((prev) =>
@@ -74,12 +81,22 @@ export default function Emergency() {
         return true;
       })
       .sort((a, b) => {
+        if (hospitalSort === "distance") return a.distanceKm - b.distanceKm;
+        if (hospitalSort === "price-asc") {
+          return (a.hospital.emergencyFee ?? 9999) - (b.hospital.emergencyFee ?? 9999);
+        }
+        if (hospitalSort === "price-desc") {
+          return (b.hospital.emergencyFee ?? 0) - (a.hospital.emergencyFee ?? 0);
+        }
+        if (hospitalSort === "rating") {
+          return (b.hospital.rating ?? 0) - (a.hospital.rating ?? 0);
+        }
         const aAvail = a.hospital.status === "Available" ? 0 : 1;
         const bAvail = b.hospital.status === "Available" ? 0 : 1;
         if (aAvail !== bAvail) return aAvail - bAvail;
         return a.distanceKm - b.distanceKm;
       });
-  }, [hospitalPrefs, userLocation]);
+  }, [hospitalPrefs, hospitalSort, userLocation]);
 
   const displayedAmbulances = useMemo(() => {
     const origin = userLocation ?? SOS_LOCATION;
@@ -97,12 +114,22 @@ export default function Emergency() {
         return true;
       })
       .sort((a, b) => {
+        if (ambulanceSort === "distance") return a.distanceKm - b.distanceKm;
+        if (ambulanceSort === "price-asc") {
+          return parseFareAmount(a.amb.estimatedFare) - parseFareAmount(b.amb.estimatedFare);
+        }
+        if (ambulanceSort === "price-desc") {
+          return parseFareAmount(b.amb.estimatedFare) - parseFareAmount(a.amb.estimatedFare);
+        }
+        if (ambulanceSort === "rating") {
+          return (b.amb.rating ?? 0) - (a.amb.rating ?? 0);
+        }
         if (a.amb.isAvailable !== b.amb.isAvailable) {
           return a.amb.isAvailable ? -1 : 1;
         }
         return a.distanceKm - b.distanceKm;
       });
-  }, [ambulanceFilter, preferredTiers, userLocation]);
+  }, [ambulanceFilter, ambulanceSort, preferredTiers, userLocation]);
 
   const scrollToRadar = () => {
     const mapElement = document.getElementById("emergency-radar-section");
@@ -295,6 +322,12 @@ export default function Emergency() {
                   );
                 })}
               </div>
+
+              <PatientSortBar
+                value={hospitalSort}
+                onChange={setHospitalSort}
+                ariaLabel="Hospital sort options"
+              />
             </div>
 
             {displayedHospitals.length === 0 ? (
@@ -312,7 +345,7 @@ export default function Emergency() {
               </div>
             ) : (
               <div className="space-y-3">
-                {displayedHospitals.map(({ hospital }: { hospital: HospitalInfo }) => {
+                {displayedHospitals.map(({ hospital, distanceKm }: { hospital: HospitalInfo; distanceKm: number }) => {
                   const isAvailable = hospital.status === "Available";
                   const isFocused = focusedHospitalId === hospital.id;
 
@@ -374,6 +407,14 @@ export default function Emergency() {
                               ৳ {t("Affordable", "সাশ্রয়ী")}
                             </span>
                           )}
+                          {hospital.emergencyFee !== undefined && (
+                            <span className="text-[11px] font-semibold bg-emerald-50 text-[#087F68] border border-emerald-200 px-2 py-0.5 rounded-md">
+                              {t("ER Fee:", "ভর্তি ফি:")} ৳{hospital.emergencyFee.toLocaleString()}
+                            </span>
+                          )}
+                          <span className="text-[11px] font-semibold bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md">
+                            {distanceKm.toFixed(1)} km
+                          </span>
                           {hospital.rating && (
                             <span className="text-[11px] font-bold text-amber-600 px-1">
                               ★ {hospital.rating}
@@ -498,6 +539,12 @@ export default function Emergency() {
                   );
                 })}
               </div>
+
+              <PatientSortBar
+                value={ambulanceSort}
+                onChange={setAmbulanceSort}
+                ariaLabel="Ambulance sort options"
+              />
             </div>
 
             {displayedAmbulances.length === 0 ? (
@@ -518,7 +565,7 @@ export default function Emergency() {
               </div>
             ) : (
               <div className="space-y-3">
-                {displayedAmbulances.map(({ amb, tier }) => {
+                {displayedAmbulances.map(({ amb, tier, distanceKm }) => {
                   const isSelected = focusedAmbulanceId === amb.id;
                   return (
                     <div
@@ -548,8 +595,20 @@ export default function Emergency() {
 
                       {/* Stacked Minimal Details Under Name */}
                       <div className="space-y-1 text-xs text-gray-600">
-                        <p className="text-gray-500">
-                          {amb.plateNumber} · {t("Fare:", "ভাড়া:")} <span className="font-bold text-[#087F68]">{amb.estimatedFare}</span>
+                        <p className="text-gray-500 flex flex-wrap items-center gap-x-1.5">
+                          <span>{amb.plateNumber}</span>
+                          <span>·</span>
+                          <span>
+                            {t("Fare:", "ভাড়া:")} <span className="font-bold text-[#087F68]">{amb.estimatedFare}</span>
+                          </span>
+                          <span>·</span>
+                          <span className="font-semibold text-gray-700">{distanceKm.toFixed(1)} km</span>
+                          {amb.rating && (
+                            <>
+                              <span>·</span>
+                              <span className="font-bold text-amber-600">★ {amb.rating}</span>
+                            </>
+                          )}
                         </p>
                         <p>
                           {t("Driver:", "চালক:")} <span className="font-semibold text-gray-800">{amb.driverName}</span>

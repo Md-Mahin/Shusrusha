@@ -5,36 +5,33 @@ import { useLanguage } from "../context/LanguageContext";
 export default function PharmacyOrdersAnimation() {
   const { t } = useLanguage();
   return (
-    <div className="w-full bg-[#EDF8F5] border border-[#BCE8DB] rounded-3xl p-4 sm:p-6 overflow-hidden relative shadow-2xs">
+    <div className="w-full bg-[#EDF8F5] border border-[#BCE8DB] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 overflow-hidden relative shadow-2xs">
       {/* Background ambient medical particles */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           backgroundImage: "radial-gradient(#087F68 0.75px, transparent 0.75px)",
-          backgroundSize: "20px 20px"
+          backgroundSize: "16px 16px"
         }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Information Badge */}
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-            <ShoppingBag size={14} className="text-emerald-700" />
+        <div className="space-y-1 text-center md:text-left">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+            <ShoppingBag size={13} className="text-emerald-700" aria-hidden="true" />
             <span>{t("Prescription Dispensing & Order Fulfillment", "প্রেসক্রিপশন বিতরণ ও অর্ডার সম্পন্নকরণ")}</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-[#172D2A]">
+          <h3 className="text-base sm:text-xl font-black text-[#172D2A] leading-tight">
             {t("Customer Medicine Bagging & Dispatch Counter", "গ্রাহকের ওষুধ প্যাকিং ও ডিসপ্যাচ কাউন্টার")}
           </h3>
-          <p className="text-xs text-gray-600 max-w-md">
-            {t("Review incoming patient prescriptions, verify digital payment receipts, pack sealed medicine bags, and coordinate courier dispatches.", "রোগীর প্রেসক্রিপশন যাচাই, ডিজিটাল পেমেন্ট নিশ্চিতকরণ, ওষুধ প্যাকিং ও কুরিয়ার ডেলিভারি সমন্বয়।")}
-          </p>
         </div>
 
         {/* Center / Right Animated Pharmacy Bag, Medicine Dispense & Receipt SVG */}
-        <div className="w-full md:w-auto flex items-center justify-center">
+        <div className="w-full md:w-auto flex items-center justify-center shrink-0">
           <svg
             viewBox="0 0 380 140"
-            className="w-full max-w-[360px] h-[120px] select-none"
+            className="w-full max-w-[230px] h-[74px] select-none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >

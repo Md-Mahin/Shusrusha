@@ -2,9 +2,7 @@ import { useState } from "react";
 import SupplierDemandAIAnimation from "../components/SupplierDemandAIAnimation";
 import { useLanguage } from "../context/LanguageContext";
 import {
-  BrainCircuit,
   CheckCircle2,
-  LineChart,
   MapPin,
   Pill,
   Sparkles,
@@ -95,92 +93,67 @@ export default function SupplierDemandAI() {
   });
 
   return (
-    <div className="space-y-7">
-      {/* 0. Top Animated AI Epidemiological Surge Forecast Banner */}
-      <SupplierDemandAIAnimation />
-
-      {/* Page Title */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#087F68]">
-            <BrainCircuit size={15} />
-            <span>{t("Epidemiological Predictive Engine", "রোগতাত্ত্বিক পূর্বাভাস ইঞ্জিন")}</span>
+    <div className="space-y-4">
+      {/* Top Animated AI Forecast Banner with Merged Model Status, Filters & CTA */}
+      <SupplierDemandAIAnimation>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-[#172D2A]">
+              {t("Shusrusha HealthCast v2.4", "পূর্বাভাস মডেল: Shusrusha HealthCast v2.4")}
+            </span>
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-green-100 text-[#087F68]">
+              {t("Confidence: 94.2%", "নির্ভরযোগ্যতা: ৯৪.২%")}
+            </span>
           </div>
-          <h1 className="text-3xl font-bold text-[#172D2A] mt-1">
-            {t("Gemini AI Demand Forecast")}
-          </h1>
-          <p className="text-gray-500 mt-1">
-            {t("Real-time consumption modeling trained on seasonal patterns and pharmacy stockouts.", "মৌসুমি ধারা ও ফার্মেসির মজুতের ভিত্তিতে লাইভ চাহিদা পূর্বাভাস।")}
-          </p>
-        </div>
 
-        <button
-          onClick={handleGeneratePO}
-          className="px-5 py-3 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm self-start sm:self-auto"
-        >
-          <Sparkles size={16} />
-          <span>{t("Auto-Draft Manufacturer PO")}</span>
-        </button>
-      </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5">
+              {(["All", "Critical", "Stable"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+                    activeTab === tab
+                      ? "bg-[#087F68] text-white shadow-sm"
+                      : "bg-white text-gray-600 border border-[#E9D5FF] hover:bg-purple-50"
+                  }`}
+                >
+                  {tab === "All" ? t("All", "সব") : tab === "Critical" ? t("Critical", "সংকটপূর্ণ") : t("Stable", "স্থিতিশীল")}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={handleGeneratePO}
+              className="px-4 py-1.5 rounded-xl bg-[#087F68] hover:bg-[#066352] text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
+            >
+              <Sparkles size={14} />
+              <span>{t("Auto-Draft Manufacturer PO")}</span>
+            </button>
+          </div>
+        </div>
+      </SupplierDemandAIAnimation>
 
       {poGenerated && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-3 animate-in fade-in">
-          <CheckCircle2 className="text-[#087F68] shrink-0" size={20} />
+        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center gap-3 animate-in fade-in">
+          <CheckCircle2 className="text-[#087F68] shrink-0" size={18} />
           <div>
             <p className="font-semibold text-xs text-[#172D2A]">
               {t("Manufacturer Reorder Drafted via Gemini AI!", "Gemini AI-এর মাধ্যমে প্রস্তুতকারকের রিঅর্ডার খসড়া তৈরি হয়েছে!")}
             </p>
-            <p className="text-[11px] text-gray-600 mt-0.5">
-              {t("Drafted 1,200 cartons Normal Saline (Beximco) + 600 cartons Napa Extend based on predicted demand curve.", "চাহিদার পূর্বাভাস অনুযায়ী 1,200 কার্টন Normal Saline (Beximco) + 600 কার্টন Napa Extend-এর খসড়া তৈরি হয়েছে।")}
+            <p className="text-[11px] text-gray-600">
+              {t("Drafted 1,200 cartons Normal Saline (Beximco) + 600 cartons Napa Extend.", "চাহিদা অনুযায়ী 1,200 কার্টন Normal Saline + 600 কার্টন Napa Extend-এর খসড়া তৈরি হয়েছে।")}
             </p>
           </div>
         </div>
       )}
 
-      {/* Model Health / Accuracy Banner */}
-      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="p-3 bg-gradient-to-br from-green-500 to-teal-600 text-white rounded-xl shadow-sm">
-            <LineChart size={24} />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-bold text-sm text-[#172D2A]">
-                {t("Predictive Model: Shusrusha HealthCast v2.4", "পূর্বাভাস মডেল: Shusrusha HealthCast v2.4")}
-              </h3>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-[#087F68]">
-                {t("Confidence: 94.2%", "নির্ভরযোগ্যতা: ৯৪.২%")}
-              </span>
-            </div>
-            <p className="text-xs text-gray-500 mt-1">
-              {t("Data streams: 42 Dhaka retail pharmacy POS logs, weather forecast APIs, and historic seasonal outbreak records.", "তথ্যসূত্র: ঢাকার ৪২টি খুচরা ফার্মেসির POS লগ, আবহাওয়া পূর্বাভাস API এবং পূর্ববর্তী মৌসুমি প্রাদুর্ভাবের রেকর্ড।")}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 self-start md:self-center">
-          {(["All", "Critical", "Stable"] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
-                activeTab === tab
-                  ? "bg-[#087F68] text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-              }`}
-            >
-              {tab === "All" ? t("All", "সব") : tab === "Critical" ? t("Critical", "সংকটপূর্ণ") : t("Stable", "স্থিতিশীল")}
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Surge Predictions Cards Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredInsights.map((insight) => (
           <div
             key={insight.id}
-            className="bg-white border border-[#E7EFEB] rounded-2xl p-6 space-y-4 hover:shadow-sm transition"
+            className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5 space-y-3 hover:shadow-sm transition"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -254,17 +227,12 @@ export default function SupplierDemandAI() {
       </section>
 
       {/* Cluster Pressure Breakdown */}
-      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-6">
-        <div className="mb-5">
-          <h3 className="text-lg font-bold text-[#172D2A]">
-            {t("Dhaka Regional Pharmacy Demand Pressure", "ঢাকা আঞ্চলিক ফার্মেসি চাহিদার চাপ")}
-          </h3>
-          <p className="text-xs text-gray-400 mt-1">
-            {t("Real-time aggregate consumption pressure calculated across local pharmacy orders.", "স্থানীয় ফার্মেসি অর্ডারগুলোর ভিত্তিতে হিসাবকৃত লাইভ চাহিদার চাপ।")}
-          </p>
-        </div>
+      <section className="bg-white border border-[#E7EFEB] rounded-2xl p-4 sm:p-5">
+        <h3 className="text-base sm:text-lg font-bold text-[#172D2A] mb-3.5">
+          {t("Dhaka Regional Pharmacy Demand Pressure", "ঢাকা আঞ্চলিক ফার্মেসি চাহিদার চাপ")}
+        </h3>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {clusterPressure.map((cluster) => (
             <div key={cluster.zone} className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
