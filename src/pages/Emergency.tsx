@@ -26,10 +26,19 @@ import EmergencyRadarAnimation from "../components/EmergencyRadarAnimation";
 import PatientSortBar, { type PatientSortKey } from "../components/PatientSortBar";
 import { useLanguage } from "../context/LanguageContext";
 
-type HospitalPreference = "available" | "icu" | "ccu" | "recommended" | "affordable";
-
 function parseFareAmount(estimatedFare: string): number {
   return Number(estimatedFare.replace(/[^0-9.]/g, "")) || 0;
+}
+
+/** Scores hospital suitability using underlying medical criteria: Available, ICU, CCU, Recommended, and Affordable. */
+function getHospitalMedicalScore(hospital: HospitalInfo): number {
+  let score = 0;
+  if (hospital.status === "Available") score += 4;
+  if (hospital.icu > 0) score += 2;
+  if (hospital.ccu > 0) score += 1;
+  if (hospital.recommended) score += 2;
+  if (hospital.affordable) score += 1;
+  return score;
 }
 
 export default function Emergency() {
@@ -39,17 +48,10 @@ export default function Emergency() {
   const [focusedAmbulanceId, setFocusedAmbulanceId] = useState<string | null>(null);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [locationMode, setLocationMode] = useState<"demo" | "gps">("demo");
-  const [hospitalPrefs, setHospitalPrefs] = useState<HospitalPreference[]>([]);
   const [hospitalSort, setHospitalSort] = useState<PatientSortKey>("default");
   const [ambulanceFilter, setAmbulanceFilter] = useState<"all" | "available">("all");
   const [preferredTiers, setPreferredTiers] = useState<AmbulanceTier[]>([]);
   const [ambulanceSort, setAmbulanceSort] = useState<PatientSortKey>("default");
-
-  const toggleHospitalPref = (pref: HospitalPreference) => {
-    setHospitalPrefs((prev) =>
-      prev.includes(pref) ? prev.filter((item) => item !== pref) : [...prev, pref]
-    );
-  };
 
   const toggleTierPreference = (tier: AmbulanceTier) => {
     setPreferredTiers((prev) =>
@@ -57,46 +59,29 @@ export default function Emergency() {
     );
   };
 
-  const hospitalPrefOptions: { id: HospitalPreference; label: string }[] = [
-    { id: "available", label: t("Available", "উপলব্ধ") },
-    { id: "icu", label: t("ICU", "আইসিইউ") },
-    { id: "ccu", label: t("CCU", "সিসিইউ") },
-    { id: "recommended", label: t("Recommended", "সুপারিশকৃত") },
-    { id: "affordable", label: t("Affordable", "সাশ্রয়ী") },
-  ];
-
-  // Default sort: Available & nearest first; apply preferences when selected
+  // Underlying sort uses Available, ICU, CCU, Recommended, Affordable suitability + nearest distance
   const displayedHospitals = useMemo(() => {
     const origin = userLocation ?? SOS_LOCATION;
     return DEMO_HOSPITALS.map((hospital) => ({
       hospital,
       distanceKm: getGpsDistance(origin, hospital.coordinates),
-    }))
-      .filter(({ hospital }) => {
-        if (hospitalPrefs.includes("available") && hospital.status !== "Available") return false;
-        if (hospitalPrefs.includes("icu") && hospital.icu <= 0) return false;
-        if (hospitalPrefs.includes("ccu") && hospital.ccu <= 0) return false;
-        if (hospitalPrefs.includes("recommended") && !hospital.recommended) return false;
-        if (hospitalPrefs.includes("affordable") && !hospital.affordable) return false;
-        return true;
-      })
-      .sort((a, b) => {
-        if (hospitalSort === "distance") return a.distanceKm - b.distanceKm;
-        if (hospitalSort === "price-asc") {
-          return (a.hospital.emergencyFee ?? 9999) - (b.hospital.emergencyFee ?? 9999);
-        }
-        if (hospitalSort === "price-desc") {
-          return (b.hospital.emergencyFee ?? 0) - (a.hospital.emergencyFee ?? 0);
-        }
-        if (hospitalSort === "rating") {
-          return (b.hospital.rating ?? 0) - (a.hospital.rating ?? 0);
-        }
-        const aAvail = a.hospital.status === "Available" ? 0 : 1;
-        const bAvail = b.hospital.status === "Available" ? 0 : 1;
-        if (aAvail !== bAvail) return aAvail - bAvail;
-        return a.distanceKm - b.distanceKm;
-      });
-  }, [hospitalPrefs, hospitalSort, userLocation]);
+      medicalScore: getHospitalMedicalScore(hospital),
+    })).sort((a, b) => {
+      const scoreDiff = b.medicalScore - a.medicalScore;
+      if (hospitalSort === "distance") return a.distanceKm - b.distanceKm || scoreDiff;
+      if (hospitalSort === "price-asc") {
+        return (a.hospital.emergencyFee ?? 9999) - (b.hospital.emergencyFee ?? 9999) || scoreDiff;
+      }
+      if (hospitalSort === "price-desc") {
+        return (b.hospital.emergencyFee ?? 0) - (a.hospital.emergencyFee ?? 0) || scoreDiff;
+      }
+      if (hospitalSort === "rating") {
+        return (b.hospital.rating ?? 0) - (a.hospital.rating ?? 0) || scoreDiff;
+      }
+      if (scoreDiff !== 0) return scoreDiff;
+      return a.distanceKm - b.distanceKm;
+    });
+  }, [hospitalSort, userLocation]);
 
   const displayedAmbulances = useMemo(() => {
     const origin = userLocation ?? SOS_LOCATION;
@@ -286,43 +271,6 @@ export default function Emergency() {
                 )}
               </div>
 
-              <div
-                role="group"
-                aria-label={t("Hospital preferences", "হাসপাতাল পছন্দসমূহ")}
-                className="flex flex-wrap items-center gap-1.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => setHospitalPrefs([])}
-                  aria-pressed={hospitalPrefs.length === 0}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                    hospitalPrefs.length === 0
-                      ? "bg-[#087F68] text-white shadow-xs"
-                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                  }`}
-                >
-                  {t("Default", "ডিফল্ট")}
-                </button>
-                {hospitalPrefOptions.map((option) => {
-                  const active = hospitalPrefs.includes(option.id);
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      onClick={() => toggleHospitalPref(option.id)}
-                      aria-pressed={active}
-                      className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                        active
-                          ? "bg-[#087F68] text-white shadow-xs"
-                          : "bg-[#F5FAF8] text-[#087F68] border border-[#D5EADB] hover:bg-emerald-50"
-                      }`}
-                    >
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-
               <PatientSortBar
                 value={hospitalSort}
                 onChange={setHospitalSort}
@@ -330,22 +278,8 @@ export default function Emergency() {
               />
             </div>
 
-            {displayedHospitals.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50/70 p-6 text-center space-y-2">
-                <p className="text-sm font-semibold text-gray-700">
-                  {t("No hospitals match all selected preferences.", "নির্বাচিত সব পছন্দের সাথে কোনো হাসপাতাল পাওয়া যায়নি।")}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setHospitalPrefs([])}
-                  className="px-3 py-1.5 rounded-lg bg-[#087F68] hover:bg-[#066553] text-white text-xs font-semibold transition cursor-pointer"
-                >
-                  {t("Reset Preferences", "পছন্দ রিসেট করুন")}
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {displayedHospitals.map(({ hospital, distanceKm }: { hospital: HospitalInfo; distanceKm: number }) => {
+            <div className="space-y-3">
+              {displayedHospitals.map(({ hospital, distanceKm }: { hospital: HospitalInfo; distanceKm: number }) => {
                   const isAvailable = hospital.status === "Available";
                   const isFocused = focusedHospitalId === hospital.id;
 
@@ -421,11 +355,6 @@ export default function Emergency() {
                             </span>
                           )}
                         </div>
-                        {hospital.testing && (
-                          <p className="text-xs text-gray-500">
-                            {t("Tests:", "টেস্ট:")} <span className="text-gray-700 font-medium">{hospital.testing}</span>
-                          </p>
-                        )}
                       </div>
 
                       {/* Compact Action Row */}
@@ -464,8 +393,7 @@ export default function Emergency() {
                     </div>
                   );
                 })}
-              </div>
-            )}
+            </div>
           </section>
 
           {/* Right Column: Tracked Fleet: Ongoing Ambulances */}

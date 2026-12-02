@@ -45,10 +45,10 @@ export default function PatientDashboard() {
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch">
         <HospitalTransitAnimation className="h-24 sm:h-28 lg:h-full lg:min-h-[120px]" />
 
-        <div className="bg-[#087F68] rounded-3xl p-5 md:px-6 md:py-5 text-white relative overflow-hidden flex flex-col justify-center">
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="text-[15px] xl:text-base font-bold leading-snug whitespace-nowrap text-white">
+        <div className="bg-[#087F68] rounded-3xl p-4 sm:p-5 md:px-6 text-white relative overflow-hidden flex flex-col justify-center">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+            <div className="max-w-full">
+              <h3 className="text-[15px] sm:text-base font-bold leading-snug whitespace-nowrap text-white">
                 {t("Need medical help?")}
               </h3>
               <p className="text-xs font-medium text-gray-300 mt-0.5">
@@ -56,7 +56,7 @@ export default function PatientDashboard() {
               </p>
             </div>
 
-            <div className="relative shrink-0 self-start sm:self-auto">
+            <div className="relative shrink-0">
               {/* Ambient glowing dragon's-breath halo */}
               <div
                 aria-hidden="true"
@@ -76,10 +76,10 @@ export default function PatientDashboard() {
 
                 <Link
                   to="/patient/emergency"
-                  className="relative z-10 inline-flex items-center gap-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-base md:text-lg px-5 py-3 rounded-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="relative z-10 inline-flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-sm xl:text-base px-4 py-2.5 xl:px-5 xl:py-3 rounded-[13px] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   {t("Get Emergency Help")}
-                  <ArrowUpRight size={20} strokeWidth={2.5} />
+                  <ArrowUpRight size={18} strokeWidth={2.5} />
                 </Link>
               </div>
             </div>

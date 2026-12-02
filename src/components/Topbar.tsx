@@ -138,7 +138,7 @@ export default function Topbar({
                   : "text-gray-500 font-semibold"
               }`}
             >
-              BN
+              বাংলা
             </span>
             <span className="text-gray-300 px-0.5 select-none">/</span>
             <span

@@ -89,13 +89,12 @@ export default function FloatingAIAssistant({ role }: { role?: PortalRole }) {
         aria-expanded={isOpen}
         aria-controls={dialogId}
         aria-label={t(config.titleEn, config.titleBn)}
-        className="fixed bottom-20 md:bottom-6 right-5 md:right-6 z-40 inline-flex items-center gap-2.5 bg-[#087F68] hover:bg-[#066855] text-white font-bold text-sm px-4 py-3.5 rounded-full shadow-[0_10px_28px_rgba(8,127,104,0.35)] border border-white/20 transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#087F68]"
+        className="fixed bottom-20 md:bottom-6 right-5 md:right-6 z-40 inline-flex items-center justify-center w-14 h-14 bg-[#087F68] hover:bg-[#066855] text-white rounded-full shadow-[0_10px_28px_rgba(8,127,104,0.35)] border border-white/20 transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#087F68]"
       >
-        <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-white/15">
-          <Bot size={18} />
-          <Sparkles size={10} className="absolute -top-0.5 -right-0.5 text-amber-300" />
+        <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/15">
+          <Bot size={20} aria-hidden="true" />
+          <Sparkles size={11} aria-hidden="true" className="absolute -top-0.5 -right-0.5 text-amber-300" />
         </span>
-        <span className="pr-1">{t(config.titleEn, config.titleBn)}</span>
       </button>
 
       <dialog

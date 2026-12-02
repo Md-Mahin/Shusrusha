@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Droplets,
@@ -8,6 +8,7 @@ import {
   Search,
   Send,
   Building2,
+  Eye,
   X
 } from "lucide-react";
 import BloodPumpingAnimation from "../components/BloodPumpingAnimation";
@@ -138,7 +139,59 @@ export default function BloodBank() {
   const [selectedComponent, setSelectedComponent] = useState<string>("All");
   const [search, setSearch] = useState("");
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  const [selectedDonor, setSelectedDonor] = useState<Donor | null>(null);
   const [broadcastToast, setBroadcastToast] = useState<string | null>(null);
+  const detailsDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = detailsDialogRef.current;
+    if (!dialog) return;
+
+    if (selectedDonor) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [selectedDonor]);
+
+  useEffect(() => {
+    const dialog = detailsDialogRef.current;
+    if (!dialog) return;
+
+    const handleNativeClose = () => {
+      dialog.returnValue = "";
+      setSelectedDonor(null);
+    };
+    dialog.addEventListener("close", handleNativeClose);
+
+    // Fallback light-dismiss only when native closedby attribute is unsupported
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e: PointerEvent) => {
+        const rect = dialog.getBoundingClientRect();
+        return e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+      };
+      const onPointerDown = (e: PointerEvent) => {
+        pressedOutside = isOutside(e);
+      };
+      const onPointerUp = (e: PointerEvent) => {
+        if (pressedOutside && isOutside(e)) dialog.close();
+      };
+      dialog.addEventListener("pointerdown", onPointerDown);
+      dialog.addEventListener("pointerup", onPointerUp);
+      return () => {
+        dialog.removeEventListener("close", handleNativeClose);
+        dialog.removeEventListener("pointerdown", onPointerDown);
+        dialog.removeEventListener("pointerup", onPointerUp);
+      };
+    }
+
+    return () => {
+      dialog.removeEventListener("close", handleNativeClose);
+    };
+  }, []);
 
   // Filter Donors based on patient requirements
   const filteredDonors = DONORS.filter((d) => {
@@ -322,38 +375,21 @@ export default function BloodBank() {
                   key={donor.id}
                   className="bg-gray-50/50 border border-[#E7EFEB] rounded-2xl p-3.5 space-y-2.5 hover:border-rose-300 hover:bg-white transition flex flex-col justify-between"
                 >
-                  <div className="space-y-2">
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="min-w-0">
-                        <h4 className="font-extrabold text-sm text-[#172D2A] truncate">{donor.name}</h4>
-                        <p className="text-[11px] text-gray-500 flex items-center gap-1 mt-0.5">
-                          <MapPin size={11} className="text-rose-500 shrink-0" aria-hidden="true" />
-                          <span className="truncate">{donor.location} ({t(donor.distance)})</span>
-                        </p>
-                      </div>
-
-                      <span className="w-9 h-9 rounded-xl bg-rose-600 text-white font-black text-xs flex items-center justify-center shadow-xs shrink-0">
-                        {donor.bloodGroup}
-                      </span>
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0">
+                      <h4 className="font-extrabold text-sm text-[#172D2A] truncate">{donor.name}</h4>
+                      <p className="text-[11px] text-gray-500 flex items-center gap-1 mt-0.5">
+                        <MapPin size={11} className="text-rose-500 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{donor.location} ({t(donor.distance)})</span>
+                      </p>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-white border border-gray-100 text-[11px] text-gray-600 space-y-1">
-                      <div className="flex justify-between gap-2">
-                        <span className="text-gray-400">{t("Component:", "উপাদান:")}</span>
-                        <span className="font-bold text-[#087F68]">{donor.componentType}</span>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <span className="text-gray-400">{t("Donations:", "মোট রক্তদান:")}</span>
-                        <span className="font-bold text-gray-800">{donor.donationsCount} {t("Times", "বার")}</span>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <span className="text-gray-400">{t("Last Donated:", "সর্বশেষ দান:")}</span>
-                        <span className="font-bold text-emerald-600 truncate">{t(donor.lastDonated)} ({t("Eligible", "যোগ্য")})</span>
-                      </div>
-                    </div>
+                    <span className="w-9 h-9 rounded-xl bg-rose-600 text-white font-black text-xs flex items-center justify-center shadow-xs shrink-0">
+                      {donor.bloodGroup}
+                    </span>
                   </div>
 
-                  <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                  <div className="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                         donor.availableStatus === "Available Now"
@@ -364,13 +400,24 @@ export default function BloodBank() {
                       ● {donor.availableStatus === "Available Now" ? t("Available Now", "এখনই উপলব্ধ") : donor.availableStatus === "On Standby" ? t("On Standby", "প্রস্তুত আছেন") : t("Unavailable", "অনুপলব্ধ")}
                     </span>
 
-                    <a
-                      href={`tel:${donor.phone}`}
-                      className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-xs shrink-0"
-                    >
-                      <PhoneCall size={12} aria-hidden="true" />
-                      <span>{t("Call Donor", "কল করুন")}</span>
-                    </a>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDonor(donor)}
+                        className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 font-bold text-xs transition inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Eye size={12} aria-hidden="true" />
+                        <span>{t("Details", "বিস্তারিত")}</span>
+                      </button>
+
+                      <a
+                        href={`tel:${donor.phone}`}
+                        className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-xs shrink-0"
+                      >
+                        <PhoneCall size={12} aria-hidden="true" />
+                        <span>{t("Call Donor", "কল করুন")}</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -545,6 +592,85 @@ export default function BloodBank() {
           </div>
         )}
       </AnimatePresence>
+
+      {/* 7. NATIVE MODAL DIALOG: VOLUNTEER DONOR DETAILS */}
+      <dialog
+        ref={detailsDialogRef}
+        aria-labelledby="donor-details-title"
+        {...({ closedby: "any" } as Record<string, unknown>)}
+        className="m-auto w-[min(92vw,420px)] max-h-[88vh] rounded-3xl bg-white p-0 shadow-2xl border border-[#E7EFEB] overflow-hidden text-left"
+      >
+        {selectedDonor && (
+          <div className="flex flex-col">
+            <div className="px-5 py-4 border-b border-gray-100 flex items-start justify-between gap-3 bg-rose-50/60">
+              <div className="flex items-start gap-3 min-w-0">
+                <span className="w-10 h-10 rounded-xl bg-rose-600 text-white font-black text-sm flex items-center justify-center shadow-xs shrink-0">
+                  {selectedDonor.bloodGroup}
+                </span>
+                <div className="min-w-0">
+                  <h1 id="donor-details-title" className="font-extrabold text-base text-[#172D2A] truncate">
+                    {selectedDonor.name}
+                  </h1>
+                  <p className="text-[11px] text-gray-500 flex items-center gap-1 mt-0.5">
+                    <MapPin size={11} className="text-rose-500 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{selectedDonor.location} ({t(selectedDonor.distance)})</span>
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                autoFocus
+                onClick={() => detailsDialogRef.current?.close()}
+                aria-label={t("Close details", "বিস্তারিত বন্ধ করুন")}
+                className="p-1.5 rounded-xl bg-white hover:bg-gray-100 text-gray-500 hover:text-gray-800 border border-gray-200 cursor-pointer shrink-0"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-3">
+              <dl className="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 text-xs text-gray-600 space-y-2.5">
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-gray-400 font-medium">{t("Component:", "উপাদান:")}</dt>
+                  <dd className="font-bold text-[#087F68]">{selectedDonor.componentType}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 pt-2 border-t border-gray-100">
+                  <dt className="text-gray-400 font-medium">{t("Donations:", "মোট রক্তদান:")}</dt>
+                  <dd className="font-bold text-gray-800">{selectedDonor.donationsCount} {t("Times", "বার")}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 pt-2 border-t border-gray-100">
+                  <dt className="text-gray-400 font-medium">{t("Last Donated:", "সর্বশেষ দান:")}</dt>
+                  <dd className="font-bold text-emerald-600">
+                    {t(selectedDonor.lastDonated)} ({t(selectedDonor.eligible ? "Eligible" : "Ineligible", selectedDonor.eligible ? "যোগ্য" : "যোগ্য নয়")})
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 pt-2 border-t border-gray-100">
+                  <dt className="text-gray-400 font-medium">{t("Phone:", "ফোন:")}</dt>
+                  <dd className="font-bold text-gray-800">{selectedDonor.phone}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="px-5 py-3.5 border-t border-gray-100 flex items-center justify-end gap-2 bg-white">
+              <button
+                type="button"
+                onClick={() => detailsDialogRef.current?.close()}
+                className="px-4 py-2 rounded-xl border border-gray-200 text-gray-700 font-bold text-xs hover:bg-gray-50 cursor-pointer"
+              >
+                {t("Close", "বন্ধ করুন")}
+              </button>
+              <a
+                href={`tel:${selectedDonor.phone}`}
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-xs"
+              >
+                <PhoneCall size={13} aria-hidden="true" />
+                <span>{t("Call Donor", "কল করুন")}</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }
