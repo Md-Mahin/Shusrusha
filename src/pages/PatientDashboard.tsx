@@ -46,12 +46,15 @@ export default function PatientDashboard() {
         <HospitalTransitAnimation className="h-24 sm:h-28 lg:h-full lg:min-h-[120px]" />
 
         <div className="bg-[#087F68] rounded-3xl p-5 md:px-6 md:py-5 text-white relative overflow-hidden flex flex-col justify-center">
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <h3 className="text-xl xl:text-2xl font-bold leading-snug">
-              {t("Need medical help?")}
-              <br />
-              {t("We're here for you.")}
-            </h3>
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="text-[15px] xl:text-base font-bold leading-snug whitespace-nowrap text-white">
+                {t("Need medical help?")}
+              </h3>
+              <p className="text-xs font-medium text-gray-300 mt-0.5">
+                {t("We're here for you.")}
+              </p>
+            </div>
 
             <div className="relative shrink-0 self-start sm:self-auto">
               {/* Ambient glowing dragon's-breath halo */}
